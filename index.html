@@ -95,6 +95,40 @@
   .turn-pill{ font-size:9.5px; font-weight:900; letter-spacing:.1em; padding:3px 9px; border-radius:999px; flex:none;
     background:var(--panel2); color:var(--ink-faint); border:1px solid var(--hair); text-transform:uppercase; }
   .turn-pill.on{ background:var(--gold-grad); color:var(--on-gold); border-color:var(--gold-deep); }
+
+  /* ---------- turn timer (ring chip + panel bar) ---------- */
+  .timer-chip{ display:inline-flex; align-items:center; gap:4px; flex:none;
+    background:rgba(5,7,15,.6); color:#ffe98a; border:1px solid var(--gold-mid);
+    border-radius:999px; padding:1px 7px 1px 3px; font-family:"Cinzel",Georgia,serif;
+    font-weight:900; font-size:12.5px; line-height:1; min-height:22px; }
+  .timer-chip svg{ width:18px; height:18px; transform:rotate(-90deg); flex:none; }
+  .timer-chip .timer-track{ fill:none; stroke:rgba(246,215,118,.28); stroke-width:3; }
+  .timer-chip .timer-ring{ fill:none; stroke:var(--gold-hi); stroke-width:3; stroke-linecap:round; }
+  .timer-chip.warn{ color:#fff; background:#8a2b1d; border-color:#f08a80;
+    animation:timer-pulse 1s ease-in-out infinite; }
+  .timer-chip.warn .timer-ring{ stroke:#ffb4a8; }
+  .timer-chip.danger{ background:#b91c1c; border-color:#fff;
+    animation:timer-pulse-strong .5s ease-in-out infinite; }
+  @keyframes timer-pulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.09);} }
+  @keyframes timer-pulse-strong{
+    0%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(248,113,113,.65);}
+    50%{ transform:scale(1.16); box-shadow:0 0 0 6px rgba(248,113,113,0);} }
+  .turn-timer-bar{ position:absolute; left:8px; right:8px; bottom:3px; height:4px;
+    border-radius:999px; background:rgba(122,101,40,.35); overflow:hidden;
+    pointer-events:none; z-index:6; }
+  .turn-timer-bar i{ display:block; height:100%; width:100%;
+    border-radius:999px; background:var(--gold-grad); }
+  .turn-timer-bar.warn i{ background:#f97316; }
+  .turn-timer-bar.danger i{ background:#ef4444; }
+  .zone{ position:relative; }
+  .zone > .turn-timer-bar{ left:2px; right:2px; bottom:-3px; }
+  #pill-you{ display:inline-flex; align-items:center; gap:6px; }
+  #pill-you .timer-chip{ background:rgba(23,17,6,.28); color:inherit;
+    border-color:rgba(122,95,16,.65); }
+  #pill-you .timer-chip.warn, #pill-you .timer-chip.danger{ color:#fff; }
+  @media (prefers-reduced-motion: reduce){
+    .timer-chip.warn, .timer-chip.danger{ animation:none; }
+  }
   .zone-note{ margin-left:auto; font-size:11.5px; font-weight:700; color:var(--ink-faint); text-align:right; flex:none; }
 
   #opponents{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
@@ -1609,6 +1643,7 @@
       <div class="zone-note">Empty your stock pile to win the round</div>
     </div>
     <div class="row" id="player-row"></div>
+    <div class="turn-timer-bar" id="my-timer-bar" data-turn-timer-bar hidden><i></i></div>
   </section>
   <div class="hand" id="hand"></div>
 
@@ -1747,6 +1782,14 @@
           <button data-diff="normal" class="on">Normal</button>
           <button data-diff="hard">Hard</button>
         </div>
+        <label class="field-label">Turn timer</label>
+        <div class="seg" id="seg-create-timer">
+          <button data-timer="30">30s<small>fast</small></button>
+          <button data-timer="60" class="on">60s<small>normal</small></button>
+          <button data-timer="90">90s<small>relaxed</small></button>
+          <button data-timer="0">Off<small>no limit</small></button>
+        </div>
+        <div class="field-note">Time runs out: a card is auto-discarded and the turn passes. Three timeouts and a CPU takes that seat. CPU turns are never timed.</div>
         <label class="field-label" for="input-create-pass">Room password (optional)</label>
         <input class="text-input" id="input-create-pass" type="password" maxlength="40" placeholder="Blank = open room" autocomplete="off" />
         <button class="btn primary" id="btn-create-room">Create Room</button>
@@ -1941,6 +1984,14 @@
           <button data-diff="normal" class="on">Normal<small>solid</small></button>
           <button data-diff="hard">Hard<small>ruthless</small></button>
         </div>
+        <label class="field-label">Turn timer (your turns only)</label>
+        <div class="seg" id="seg-solo-timer">
+          <button data-timer="0" class="on">Off<small>default</small></button>
+          <button data-timer="30">30s<small>fast</small></button>
+          <button data-timer="60">60s<small>normal</small></button>
+          <button data-timer="90">90s<small>relaxed</small></button>
+        </div>
+        <div class="field-note">Optional for solo and campaign. CPU turns are never timed.</div>
         <button class="btn primary" id="btn-start-solo">▶ Start Game</button>
       </div>
     </div>
@@ -2036,6 +2087,13 @@
         <button data-diff="easy">Easy</button>
         <button data-diff="normal">Normal</button>
         <button data-diff="hard">Hard</button>
+      </div>
+      <label class="field-label">Turn timer</label>
+      <div class="seg" id="seg-lobby-timer">
+        <button data-timer="30">30s<small>fast</small></button>
+        <button data-timer="60" class="on">60s<small>normal</small></button>
+        <button data-timer="90">90s<small>relaxed</small></button>
+        <button data-timer="0">Off<small>no limit</small></button>
       </div>
       <div id="lobby-pass-host" hidden>
         <label class="field-label" for="input-lobby-pass">Room password</label>
@@ -2141,6 +2199,7 @@
       <li>To end your turn, tap a hand card, then tap one of your <b>discard piles</b>. Stack discards in falling order (9 on 10, 8 on 9…) so they play off in a run later.</li>
       <li><b>See under your cards:</b> tap the 🔍 on any of your discard piles to fan the whole stack out — every card underneath, top to bottom. Tapping a pile whose top card can't play yet opens the same view.</li>
       <li><b>Online:</b> pick an open room in the server browser, or create your own — public or private, 2–6 players, optional password, CPU can fill empty seats. Everyone readies up, then the host starts. If someone drops out mid-game, their seat is held for a minute, then a CPU takes over so the game goes on.</li>
+      <li><b>Turn timer:</b> online rooms run <b>60 seconds per turn</b> unless the host picks 30s, 90s or Off when creating the room or in the lobby. The countdown ring sits on the active player's panel. Time out and a hand card is auto-discarded (your highest, never a wild if you have another card) and the turn passes — three timeouts in a game and a CPU takes over that seat. CPU turns are never timed. Solo and campaign timers are optional in setup and off by default.</li>
       <li><b>Home screen:</b> <span class="home-tip-text"></span></li>
       <li><b>Wins &amp; losses:</b> sign in (Profile) to track your record. Online matches count toward your record for signed-in players — any stock size counts the same; solo and campaign games do not count.</li>
       <li><b>Scoring:</b> round winner gets 25 points + 5 for each card left in every other player's stock pile.</li>
@@ -2270,11 +2329,11 @@ var WAKE_HINT_MS = 3000;      /* after this, show "waking the server" */
 
 var mode = "solo";            /* 'solo' | 'online' */
 var state = null;
-var settings = { stock: 20, difficulty: "normal", opponents: 1 };
+var settings = { stock: 20, difficulty: "normal", opponents: 1, turnTimer: 0 };
 var onlineStock = 20;
 /* room settings chosen by the host (create screen defaults, lobby-editable) */
-var createSettings = { isPublic: true, maxPlayers: 4, stock: 20, fillCpu: true, cpuDiff: "normal" };
-var roomSettings = { isPublic: true, maxPlayers: 4, stock: 20, fillCpu: true, locked: false, cpuDiff: "normal" };
+var createSettings = { isPublic: true, maxPlayers: 4, stock: 20, fillCpu: true, cpuDiff: "normal", turnTimer: 60 };
+var roomSettings = { isPublic: true, maxPlayers: 4, stock: 20, fillCpu: true, locked: false, cpuDiff: "normal", turnTimer: 60 };
 var roomPass = "";            /* host only, memory only — never shown back */
 var authToken = null;
 var authProfile = null;       /* {username,games,wins,losses,googleLinked,createdAt} */
@@ -2310,6 +2369,18 @@ var pendingSeq = null;
 var pendingPayload = null;
 var pendingResends = 0;
 var turnCounter = 0;
+/* turn timer: authority (host / solo) owns turnDeadline (epoch ms);
+   guests only display the deadline synced in host views. */
+var turnDeadline = null;
+var turnTimerSeat = -1;
+var turnLimit = 0;
+var timeoutCounts = [];
+var lastTimeoutEvent = null;
+var seenTimeoutEventId = null;
+var turnTimerInterval = null;
+var turnTimerLastTickAt = 0;
+var lastTimerTickSecond = null;
+var turnTimeoutHandling = false;
 
 function $(id){ return document.getElementById(id); }
 function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
@@ -2436,6 +2507,7 @@ function dealRound(playerDefs, stockSize){
   selected = null; hintMove = null; undoStack = []; lastPlayed = null;
   busy = false; consecutivePasses = 0; pendingIntent = false;
   turnCounter = 0;
+  clearTurnTimer(); lastTimeoutEvent = null;
   playSound("shuffle");
 }
 function startSoloMatch(){
@@ -2445,6 +2517,7 @@ function startSoloMatch(){
   scores = []; roundWins = [];
   for (var i = 0; i < n; i++){ scores.push(0); roundWins.push(0); }
   roundsPlayed = 0;
+  timeoutCounts = [];
   startSoloRound();
 }
 function startSoloRound(){
@@ -2473,7 +2546,9 @@ function startOnlineRound(){
   message = "Round " + roundsPlayed + " — " +
     (state.turn === mySeat ? "you start!" : playerName(state.turn) + " starts.");
   if (net.isHost) systemChat("Game started — round " + roundsPlayed + ", " +
-    seats.length + " players, " + stockLabel(onlineStock) + (recordedGame ? ", recorded match." : "."));
+    seats.length + " players, " + stockLabel(onlineStock) + ", " +
+    turnTimerLabel(roomSettings.turnTimer).toLowerCase() +
+    (recordedGame ? ", recorded match." : "."));
   broadcastViews();
   beginTurn();
   animateDeal();
@@ -2569,6 +2644,7 @@ function endRound(winner, note){
   scores[winner] += pts;
   roundWins[winner]++;
   selected = null; hintMove = null; busy = false;
+  clearTurnTimer();
   message = (note ? note + " " : "") +
     (winner === mySeat ? "🎉 You emptied your stock pile — round won!"
                        : playerName(winner) + " emptied their stock pile first.");
@@ -2591,8 +2667,9 @@ function beginTurn(){
     lastPresenceStatus = presenceStatus();
     sendPresence();
   }
-  if (!state || state.over) { render(); return; }
+  if (!state || state.over) { clearTurnTimer(); render(); return; }
   if (drawUpTo(state.turn) > 0 && state.turn === mySeat) playSound("draw");
+  startTurnTimer(state.turn); /* CPU seats and timer-off rooms get no deadline */
   render();
   if (mode === "online" && net.isHost) broadcastViews();
   afterTurnStart();
@@ -2643,6 +2720,179 @@ function checkStranded(p){
     return true;
   }
   return false;
+}
+
+/* ---------------- turn timer ----------------
+   Online: host-authoritative. The host sets an epoch-ms deadline at the
+   start of each human turn and syncs it in every view; guests display
+   only and never enforce. Reconnecting mid-turn re-sends the original
+   deadline, so the clock never resets. Solo/campaign: optional, off by
+   default, and paused while the menu/settings overlay is open. */
+function normalizeTurnTimer(v, fallback){
+  var n = parseInt(v, 10);
+  return [0, 30, 60, 90].indexOf(n) !== -1 ? n : fallback;
+}
+function turnTimerLabel(v){
+  var n = normalizeTurnTimer(v, 60);
+  return n ? n + "s turns" : "No turn timer";
+}
+function currentTurnLimit(){
+  return mode === "online"
+    ? normalizeTurnTimer(roomSettings.turnTimer, 60)
+    : normalizeTurnTimer(settings.turnTimer, 0);
+}
+function clearTurnTimer(){
+  turnDeadline = null;
+  turnTimerSeat = -1;
+  lastTimerTickSecond = null;
+}
+function ensureTurnTimerTicker(){
+  if (turnTimerInterval) return;
+  turnTimerInterval = setInterval(turnTimerTick, 100);
+}
+function startTurnTimer(p){
+  var limit = currentTurnLimit();
+  turnLimit = limit;
+  if (!state || state.over || !limit || isCpuSeat(p)){ clearTurnTimer(); return; }
+  turnTimerSeat = p;
+  turnDeadline = Date.now() + limit * 1000;
+  lastTimerTickSecond = null;
+  ensureTurnTimerTicker();
+}
+function turnTimerActiveFor(p){
+  return !!(state && !state.over && turnDeadline && turnLimit > 0 &&
+            turnTimerSeat === p && state.turn === p);
+}
+function turnTimerChipHtml(p){
+  if (!turnTimerActiveFor(p)) return "";
+  var rem = Math.max(0, turnDeadline - Date.now());
+  var secs = Math.ceil(rem / 1000);
+  var frac = Math.max(0, Math.min(1, rem / (turnLimit * 1000)));
+  var cls = secs <= 3 ? " danger" : secs <= 10 ? " warn" : "";
+  var circ = 50.27;
+  return '<span class="timer-chip' + cls + '" data-turn-timer-chip role="timer" ' +
+    'aria-label="' + secs + ' seconds left this turn">' +
+    '<svg viewBox="0 0 20 20" aria-hidden="true">' +
+    '<circle class="timer-track" cx="10" cy="10" r="8"></circle>' +
+    '<circle class="timer-ring" data-timer-ring cx="10" cy="10" r="8" ' +
+    'stroke-dasharray="' + circ + '" stroke-dashoffset="' +
+    (circ * (1 - frac)).toFixed(2) + '"></circle></svg>' +
+    '<span data-timer-secs>' + secs + 's</span></span>';
+}
+function turnTimerBarHtml(p){
+  if (!turnTimerActiveFor(p)) return "";
+  var rem = Math.max(0, turnDeadline - Date.now());
+  var secs = Math.ceil(rem / 1000);
+  var frac = Math.max(0, Math.min(1, rem / (turnLimit * 1000)));
+  var cls = secs <= 3 ? " danger" : secs <= 10 ? " warn" : "";
+  return '<div class="turn-timer-bar' + cls + '" data-turn-timer-bar aria-hidden="true">' +
+    '<i style="width:' + (frac * 100).toFixed(1) + '%"></i></div>';
+}
+function updateTurnTimerDisplay(){
+  var myBar = $("my-timer-bar");
+  if (!turnDeadline || !state || state.over){
+    if (myBar) myBar.hidden = true;
+    return;
+  }
+  var rem = Math.max(0, turnDeadline - Date.now());
+  var secs = Math.ceil(rem / 1000);
+  var frac = turnLimit ? Math.max(0, Math.min(1, rem / (turnLimit * 1000))) : 0;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-turn-timer-chip]"),
+    function(chip){
+      chip.classList.toggle("warn", secs <= 10 && secs > 3);
+      chip.classList.toggle("danger", secs <= 3);
+      var secsEl = chip.querySelector("[data-timer-secs]");
+      if (secsEl && secsEl.textContent !== secs + "s"){
+        secsEl.textContent = secs + "s";
+        chip.setAttribute("aria-label", secs + " seconds left this turn");
+      }
+      var ring = chip.querySelector("[data-timer-ring]");
+      if (ring) ring.setAttribute("stroke-dashoffset", (50.27 * (1 - frac)).toFixed(2));
+    });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-turn-timer-bar]"),
+    function(bar){
+      bar.classList.toggle("warn", secs <= 10 && secs > 3);
+      bar.classList.toggle("danger", secs <= 3);
+      var fill = bar.querySelector("i");
+      if (fill) fill.style.width = (frac * 100).toFixed(1) + "%";
+    });
+}
+function turnTimerTick(){
+  var now = Date.now();
+  var dt = turnTimerLastTickAt ? now - turnTimerLastTickAt : 0;
+  turnTimerLastTickAt = now;
+  if (!turnDeadline || !state || state.over) return;
+  if (mode === "solo" && (!$("overlay-start").hidden || document.hidden)){
+    turnDeadline += dt; /* solo/campaign clock pauses in menus / background */
+    updateTurnTimerDisplay();
+    return;
+  }
+  updateTurnTimerDisplay();
+  var rem = turnDeadline - now;
+  if (rem > 0){
+    var secs = Math.ceil(rem / 1000);
+    if (secs <= 10 && secs !== lastTimerTickSecond){
+      lastTimerTickSecond = secs;
+      playSound(secs <= 3 ? "tickUrgent" : "tick",
+        turnTimerSeat === mySeat ? 1 : 0.55);
+    }
+    return;
+  }
+  if (!isAuthority()) return; /* guests display only — host view will arrive */
+  if (busy){ turnDeadline = now + 250; return; }
+  handleTurnTimeout(turnTimerSeat);
+}
+function timeoutDiscardChoice(p){
+  var pl = state && state.players[p];
+  if (!pl || !pl.hand.length) return null;
+  var bestIdx = -1, bestVal = -1;
+  pl.hand.forEach(function(v, i){
+    if (v !== WILD && v > bestVal){ bestVal = v; bestIdx = i; }
+  });
+  if (bestIdx === -1) bestIdx = 0; /* hand is all wilds — no alternative */
+  var pile = 0;
+  for (var i = 1; i < 4; i++)
+    if (pl.discards[i].length < pl.discards[pile].length) pile = i;
+  return { handIndex: bestIdx, pile: pile, value: pl.hand[bestIdx] };
+}
+function handleTurnTimeout(p){
+  if (turnTimeoutHandling || !state || state.over ||
+      state.turn !== p || isCpuSeat(p)) return;
+  turnTimeoutHandling = true;
+  try{
+    clearTurnTimer();
+    timeoutCounts[p] = (timeoutCounts[p] || 0) + 1;
+    var count = timeoutCounts[p];
+    var name = playerName(p);
+    lastTimeoutEvent = {
+      id: Date.now() + "-" + p + "-" + count + "-" +
+          Math.random().toString(36).slice(2, 7),
+      seat: p, count: count, at: Date.now()
+    };
+    toast("Time up — turn passed");
+    playSound("timeout", p === mySeat ? 1 : 0.7);
+    if (mode === "online" && net.isHost)
+      systemChat("⏱ Time up — " + name + "'s turn passed (timeout " + count + " of 3).");
+    selected = null; hintMove = null;
+    var choice = timeoutDiscardChoice(p);
+    if (choice){
+      var err = doIntent(p, { action: "discard",
+        handIndex: choice.handIndex, pile: choice.pile });
+      if (err){
+        message = "Time up — " + name + "'s turn passed.";
+        advanceTurn();
+      }
+    } else {
+      message = "Time up — " + name + "'s turn passed.";
+      consecutivePasses = 0;
+      advanceTurn(); /* empty hand: just pass, even with stock plays open */
+    }
+    if (mode === "online" && count >= 3 && seats[p] && !seats[p].cpu &&
+        state && !state.over)
+      convertSeatToCpu(p, name + " timed out 3 times — CPU takes over their seat.");
+  } finally {
+    turnTimeoutHandling = false;
+  }
 }
 
 /* ---------------- validated actions (authority) ---------------- */
@@ -3230,7 +3480,7 @@ function snapshot(){
 }
 function humanCanAct(){
   return state && !state.over && state.turn === mySeat && !busy && !pendingIntent &&
-    (mode === "solo" || net.connected);
+    !isCpuSeat(mySeat) && (mode === "solo" || net.connected);
 }
 function submitIntent(intent){
   if (tutorialPending){
@@ -3584,7 +3834,7 @@ function playFileSound(kind, scale){
 }
 var synthCooldowns = { tap:45, button:45, select:55, deal:70, flip:90,
   illegal:190, error:190, turn:650, invite:850, star:130, chat:350,
-  ready:220, draw:110, discard:90 };
+  ready:220, draw:110, discard:90, tick:850, tickUrgent:850, timeout:900 };
 var synthLastAt = {};
 var lastUiSoundAt = 0;
 function playSound(kind, scale){
@@ -3633,6 +3883,9 @@ function playSound(kind, scale){
     else if (kind === "error") tone(196, 0, 0.16, "sawtooth", 0.045);
     else if (kind === "wild"){ tone(1047, 0, 0.12, "triangle"); tone(1568, 0.08, 0.2, "triangle", 0.1); }
     else if (kind === "win"){ [523,659,784,1047,1319,1568].forEach(function(f,i){ tone(f, i*0.11, 0.3, "triangle", 0.13); }); }
+    else if (kind === "tick") tone(988, 0, 0.05, "sine", 0.035);
+    else if (kind === "tickUrgent"){ tone(1319, 0, 0.07, "sine", 0.07); tone(1319, 0.09, 0.07, "sine", 0.055); }
+    else if (kind === "timeout"){ tone(660, 0, 0.14, "triangle", 0.09); tone(440, 0.13, 0.2, "triangle", 0.09); }
     else if (kind === "lose"){ [440,392,330,262,196].forEach(function(f,i){ tone(f, i*0.15, 0.32, "sine", 0.09); }); }
   }catch(e){ /* no audio, no problem */ }
 }
@@ -3782,7 +4035,10 @@ function render(){
       seatRecordTag(i) + ' <span class="opp-score">' + (scores[i] || 0) + '</span></span>' +
       (pl.isHost ? crownBadge() : "") +
       (pl.cpu && mode === "online" ? '<span class="badge">CPU</span>' : "") +
-      (away ? '<span class="opp-away">reconnecting…</span>' : "") + '</div>';
+      (mode === "online" && timeoutCounts[i]
+        ? '<span class="badge" title="Timeouts">⏱' + timeoutCounts[i] + '/3</span>' : "") +
+      (away ? '<span class="opp-away">reconnecting…</span>' : "") +
+      turnTimerChipHtml(i) + '</div>';
     oppHtml += '<div class="opp-discards">';
     for (var d = 0; d < 4; d++){
       var dp = pl.discards[d];
@@ -3805,6 +4061,7 @@ function render(){
                        : slotEl("opp", "✓", "EMPTY")) +
       '</div></div><span class="stock-count">' +
       (pl.stock.length < 10 ? "0" : "") + pl.stock.length + '</span></div>';
+    oppHtml += turnTimerBarHtml(i);
     oppHtml += '</section>';
   }
   $("opponents").innerHTML = oppHtml;
@@ -3847,9 +4104,14 @@ function render(){
   var me = state.players[mySeat];
   $("my-name").innerHTML = esc(mode === "solo" ? "You" : me.name) +
     (mode === "online" ? seatRecordTag(mySeat) : "") +
+    (me.cpu && mode === "online" ? ' <span class="badge">CPU</span>' : "") +
+    (mode === "online" && timeoutCounts[mySeat]
+      ? ' <span class="badge" title="Timeouts">⏱' + timeoutCounts[mySeat] + '/3</span>' : "") +
     ' <span class="my-score">' + (scores[mySeat] || 0) + '</span>';
   $("my-avatar").textContent = initialOf(mode === "solo" ? "You" : me.name);
-  $("pill-you").textContent = state.turn === mySeat && !state.over ? "Your turn" : "Waiting";
+  $("pill-you").innerHTML =
+    (state.turn === mySeat && !state.over ? "Your turn" : "Waiting") +
+    turnTimerChipHtml(mySeat);
   $("pill-you").className = "turn-pill" + (state.turn === mySeat && !state.over ? " on" : "");
 
   html = "";
@@ -3949,6 +4211,8 @@ function render(){
   $("btn-skip-cpu").hidden = !canSkip;
   if (canSkip) $("btn-skip-cpu").textContent = "Skip " + playerName(state.turn) + " to CPU";
 
+  $("my-timer-bar").hidden = !turnTimerActiveFor(mySeat);
+  updateTurnTimerDisplay();
   prevHandLen = me.hand.length;
   prevStockKey = stockKey;
   prevStockCount = me.stock.length;
@@ -4470,7 +4734,8 @@ function connect(roomCode, isReconnect, opts){
     if (lastConnect.pass) url += "&pass=" + encodeURIComponent(lastConnect.pass);
   } else if (opts.create){
     url += "&public=" + (opts.create.isPublic ? "1" : "0") +
-      "&max=" + opts.create.maxPlayers + "&stock=" + opts.create.stock;
+      "&max=" + opts.create.maxPlayers + "&stock=" + opts.create.stock +
+      "&timer=" + normalizeTurnTimer(opts.create.turnTimer, 60);
     if (opts.create.pass) url += "&pass=" + encodeURIComponent(opts.create.pass);
   }
   if (authToken) url += "&token=" + encodeURIComponent(authToken);
@@ -4618,7 +4883,8 @@ function onWelcome(msg){
     var cs = (lastConnect && lastConnect.create) || createSettings;
     roomSettings = { isPublic: !!cs.isPublic, maxPlayers: cs.maxPlayers,
       stock: cs.stock, fillCpu: !!cs.fillCpu, locked: !!cs.pass,
-      cpuDiff: cs.cpuDiff || "normal" };
+      cpuDiff: cs.cpuDiff || "normal",
+      turnTimer: normalizeTurnTimer(cs.turnTimer, 60) };
     onlineStock = cs.stock;
     roomPass = cs.pass || "";
     seats = [{ peerId: net.id, name: myName, isHost: true, connected: true, cpu: false,
@@ -4654,7 +4920,9 @@ function onWelcome(msg){
         maxPlayers: [2, 3, 4, 5, 6].indexOf(msg.meta.maxPlayers) !== -1 ? msg.meta.maxPlayers : 4,
         stock: msg.meta.stock || 20,
         fillCpu: roomSettings.fillCpu,
-        locked: !!msg.meta.locked
+        locked: !!msg.meta.locked,
+        cpuDiff: roomSettings.cpuDiff || "normal",
+        turnTimer: normalizeTurnTimer(msg.meta.turnTimer, 60)
       };
       onlineStock = roomSettings.stock;
     }
@@ -4734,6 +5002,7 @@ function convertSeatToCpu(idx, note){
   if (!seat || seat.cpu) return;
   seat.cpu = true; seat.connected = false;
   clearTimeout(seat.holdTimer);
+  if (idx === turnTimerSeat) clearTurnTimer(); /* CPU turns are never timed */
   if (state && state.players[idx]) state.players[idx].cpu = true;
   message = note || (seat.name + " left — CPU takes over their seat.");
   toast(message);
@@ -4805,9 +5074,14 @@ function onRelayData(from, data){
       stock: onlineStock,
       fillCpu: data.fillCpu !== false,
       locked: !!data.locked,
-      cpuDiff: data.cpuDiff || roomSettings.cpuDiff || "normal"
+      cpuDiff: data.cpuDiff || roomSettings.cpuDiff || "normal",
+      turnTimer: normalizeTurnTimer(data.turnTimer,
+        normalizeTurnTimer(roomSettings.turnTimer, 60))
     };
-    if (Array.isArray(data.seats)) seats = data.seats.map(seatFromMeta);
+    if (Array.isArray(data.seats)){
+      seats = data.seats.map(seatFromMeta);
+      timeoutCounts = seats.map(function(x){ return x.timeouts || 0; });
+    }
     if (data.started === false){
       var wasStarted = net.started;
       net.started = false;
@@ -4866,7 +5140,13 @@ function onRelayData(from, data){
   }
 }
 function hostOnHello(from, data){
-  var name = uniqueSeatName(cleanName(data.name), from);
+  /* a held seat reclaiming with its token keeps its exact name (and its
+     original turn deadline — broadcastViews re-sends it unchanged) */
+  var heldByToken = (net.started && data.token) ? seats.findIndex(function(s){
+    return !s.isHost && !s.cpu && s.token && s.token === data.token;
+  }) : -1;
+  var name = heldByToken !== -1 ? seats[heldByToken].name
+    : uniqueSeatName(cleanName(data.name), from);
   var idx = seats.findIndex(function(s){ return s.peerId === from; });
   if (idx !== -1){
     seats[idx].name = name;
@@ -4957,9 +5237,10 @@ function hostOnIntent(from, intent, seq){
 
 /* ---- host broadcasts ---- */
 function seatsMeta(){
-  return seats.map(function(s){
+  return seats.map(function(s, i){
     return { peerId: s.peerId, name: s.name, isHost: !!s.isHost,
              connected: !!s.connected, cpu: !!s.cpu, ready: !!s.ready,
+             timeouts: timeoutCounts[i] || 0,
              username: s.username || null,
              wins: s.username ? (s.wins | 0) : null, losses: s.username ? (s.losses | 0) : null };
   });
@@ -4967,6 +5248,7 @@ function seatsMeta(){
 function seatFromMeta(s){
   return { peerId: s.peerId, name: s.name, isHost: !!s.isHost,
            connected: s.connected !== false, cpu: !!s.cpu, ready: !!s.ready,
+           timeouts: s.timeouts | 0,
            username: s.username || null,
            wins: s.username ? (s.wins | 0) : null, losses: s.username ? (s.losses | 0) : null, token: null };
 }
@@ -4976,7 +5258,8 @@ function broadcastLobby(){
               stock: onlineStock, started: net.started, seats: seatsMeta(),
               isPublic: roomSettings.isPublic, maxPlayers: roomSettings.maxPlayers,
               fillCpu: roomSettings.fillCpu, locked: roomSettings.locked,
-              cpuDiff: roomSettings.cpuDiff });
+              cpuDiff: roomSettings.cpuDiff,
+              turnTimer: normalizeTurnTimer(roomSettings.turnTimer, 60) });
 }
 function placeholderPile(pile){
   var out = pile.map(function(){ return -1; });
@@ -5008,7 +5291,11 @@ function buildView(forSeat){
     state: viewState, scores: scores.slice(), roundWins: roundWins.slice(),
     roundsPlayed: roundsPlayed, log: message, seats: seatsMeta(),
     endInfo: state.over ? lastEndInfo : null,
-    recorded: recordedGame, gameId: currentGameId, recordState: recordState
+    recorded: recordedGame, gameId: currentGameId, recordState: recordState,
+    turnTimer: normalizeTurnTimer(roomSettings.turnTimer, 60),
+    turnDeadline: turnDeadline, turnSeat: turnTimerSeat, turnLimit: turnLimit,
+    timeoutCounts: timeoutCounts.slice(), timeoutEvent: lastTimeoutEvent,
+    sentAt: Date.now()
   };
 }
 function broadcastViews(){
@@ -5042,6 +5329,23 @@ function guestOnView(data){
   currentGameId = data.gameId || currentGameId;
   recordState = data.recordState || recordState;
   if (Array.isArray(data.seats)) seats = data.seats.map(seatFromMeta);
+  roomSettings.turnTimer = normalizeTurnTimer(data.turnTimer,
+    normalizeTurnTimer(roomSettings.turnTimer, 60));
+  turnLimit = normalizeTurnTimer(data.turnLimit, roomSettings.turnTimer);
+  if (data.turnDeadline && data.turnSeat >= 0){
+    var clockOffset = data.sentAt ? data.sentAt - Date.now() : 0;
+    var syncedDeadline = data.turnDeadline - clockOffset;
+    if (turnTimerSeat !== data.turnSeat || !turnDeadline ||
+        Math.abs(syncedDeadline - turnDeadline) > 1000)
+      lastTimerTickSecond = null;
+    turnDeadline = syncedDeadline; /* original deadline — reconnect keeps it */
+    turnTimerSeat = data.turnSeat;
+    ensureTurnTimerTicker();
+  } else {
+    clearTurnTimer();
+  }
+  if (Array.isArray(data.timeoutCounts))
+    timeoutCounts = data.timeoutCounts.slice();
   if (pendingSeq !== null && typeof data.ackSeq === "number" && data.ackSeq >= pendingSeq){
     pendingIntent = false; pendingSeq = null; pendingPayload = null;
     clearTimeout(pendingTimer);
@@ -5056,6 +5360,15 @@ function guestOnView(data){
     message = "👋 Your turn! Drag or tap a glowing card onto a building pile. " +
       "Tap 🔍 on your discards to see underneath. Discard a hand card to end your turn.";
   render();
+  if (data.timeoutEvent && data.timeoutEvent.id &&
+      data.timeoutEvent.id !== seenTimeoutEventId){
+    seenTimeoutEventId = data.timeoutEvent.id;
+    var eventAge = (data.sentAt || Date.now()) - (data.timeoutEvent.at || 0);
+    if (eventAge < 15000){
+      toast("Time up — turn passed");
+      playSound("timeout", data.timeoutEvent.seat === mySeat ? 1 : 0.7);
+    }
+  }
   /* animate what changed so remote moves never teleport */
   var newRound = roundsPlayed !== prevRounds || (prevOver && !state.over);
   if (newRound && !state.over) animateDeal();
@@ -5112,6 +5425,7 @@ function renderLobby(){
       ? "🌐 Listed in server browser" : "🔒 Private — code only") + "</span>" +
     '<span class="lobby-badge">' + (roomSettings.locked
       ? "🔒 Password protected" : "Open room") + "</span>" +
+    '<span class="lobby-badge">⏱ ' + turnTimerLabel(roomSettings.turnTimer) + "</span>" +
     '<span class="lobby-badge' + (recorded ? " recorded" : "") + '">' + (recorded
       ? "Recorded match · online matches count toward your record"
       : "Sign in to track your wins — online matches count toward your record") + "</span>";
@@ -5157,6 +5471,8 @@ function renderLobby(){
   setSeg("seg-online-stock", "data-stock", onlineStock, !net.isHost);
   setSeg("seg-lobby-fill", "data-fill", roomSettings.fillCpu ? "on" : "off", !net.isHost);
   setSeg("seg-lobby-cpudiff", "data-diff", roomSettings.cpuDiff || "normal", !net.isHost);
+  setSeg("seg-lobby-timer", "data-timer",
+    normalizeTurnTimer(roomSettings.turnTimer, 60), !net.isHost);
   $("lobby-pass-host").hidden = !net.isHost;
   if (net.isHost){
     $("btn-lobby-pass-clear").hidden = !roomSettings.locked;
@@ -5244,6 +5560,8 @@ function startOnlineMatch(){
     if (!seat.isHost && !seat.cpu && seat.peerId && seat.token)
       sendRelay({ kind: "seat-token", to: seat.peerId, token: seat.token });
   });
+  timeoutCounts = seats.map(function(){ return 0; });
+  lastTimeoutEvent = null;
   scores = seats.map(function(){ return 0; });
   roundWins = seats.map(function(){ return 0; });
   roundsPlayed = 0;
@@ -5257,6 +5575,7 @@ function startOnlineMatch(){
 function backToLobby(){
   if (!net.isHost || mode !== "online") return;
   gameToken++;
+  clearTurnTimer(); timeoutCounts = [];
   busy = false;
   seats = seats.filter(function(seat){ return !seat.cpu && seat.connected; });
   resetReady();
@@ -5289,9 +5608,10 @@ function resetToMenu(){
   net.hostPeerId = null; hostGone = false;
   mode = "solo"; mySeat = 0;
   gameToken++;
+  clearTurnTimer(); timeoutCounts = [];
   busy = false; pendingIntent = false;
   roomPass = "";
-  roomSettings = { isPublic: true, maxPlayers: 4, stock: 20, fillCpu: true, locked: false };
+  roomSettings = { isPublic: true, maxPlayers: 4, stock: 20, fillCpu: true, locked: false, cpuDiff: "normal", turnTimer: 60 };
   recordedGame = false; recordState = null; currentGameId = null;
   stopBrowserRefresh();
   closeChat();
@@ -5642,7 +5962,9 @@ function renderRooms(rooms){
       '<div class="room-host">' + (locked ? "🔒 " : "") + esc(r.host || "Host") +
         recordTag(r.hostWins, r.hostLosses) + "</div>" +
       '<div class="room-meta">' + players + "/" + max + " players · " +
-        stockLabel(r.stock) + " · room " + code + "</div></div>" +
+        stockLabel(r.stock) + " · ⏱ " +
+        turnTimerLabel(normalizeTurnTimer(r.turnTimer, 60)) +
+        " · room " + code + "</div></div>" +
       '<button type="button" class="btn primary room-join" data-join-room="' + code +
         '" data-locked="' + (locked ? "1" : "") + '"' + (full ? " disabled" : "") + ">" +
         (full ? "FULL" : "JOIN") + "</button></div>";
@@ -5816,6 +6138,7 @@ function sendMeta(status, extra){
     public: !!roomSettings.isPublic,
     maxPlayers: roomSettings.maxPlayers,
     stock: onlineStock,
+    turnTimer: normalizeTurnTimer(roomSettings.turnTimer, 60),
     status: status || (net.started ? "in-game" : "lobby")
   };
   if (extra) Object.keys(extra).forEach(function(k){ msg[k] = extra[k]; });
@@ -6656,7 +6979,8 @@ $("btn-create-room").addEventListener("click", function(){
     origin: "create",
     create: { isPublic: createSettings.isPublic, maxPlayers: createSettings.maxPlayers,
               stock: createSettings.stock, fillCpu: createSettings.fillCpu,
-              cpuDiff: createSettings.cpuDiff, pass: pass }
+              cpuDiff: createSettings.cpuDiff,
+              turnTimer: createSettings.turnTimer, pass: pass }
   });
 });
 $("btn-join").addEventListener("click", function(){
@@ -6821,6 +7145,10 @@ segWire("seg-opponents", "data-opp", function(v){
 segWire("seg-diff", "data-diff", function(v){
   settings.difficulty = v; storeSet("crownpile-solo-diff", v);
 });
+segWire("seg-solo-timer", "data-timer", function(v){
+  settings.turnTimer = normalizeTurnTimer(v, 0);
+  storeSet("crownpile-solo-timer", String(settings.turnTimer));
+});
 segWire("seg-create-vis", "data-vis", function(v){ createSettings.isPublic = v === "public"; saveCreateSettings(); });
 segWire("seg-create-max", "data-max", function(v){
   createSettings.maxPlayers = parseInt(v, 10);
@@ -6829,6 +7157,9 @@ segWire("seg-create-max", "data-max", function(v){
 segWire("seg-create-stock", "data-stock", function(v){ setCreateStock(parseInt(v, 10)); });
 segWire("seg-create-fill", "data-fill", function(v){ createSettings.fillCpu = v === "on"; saveCreateSettings(); });
 segWire("seg-create-cpudiff", "data-diff", function(v){ createSettings.cpuDiff = v; saveCreateSettings(); });
+segWire("seg-create-timer", "data-timer", function(v){
+  createSettings.turnTimer = normalizeTurnTimer(v, 60); saveCreateSettings();
+});
 segWire("seg-lobby-vis", "data-vis", function(v){
   if (!net.isHost){ renderLobby(); return; }
   roomSettings.isPublic = v === "public";
@@ -6858,6 +7189,13 @@ segWire("seg-lobby-cpudiff", "data-diff", function(v){
   if (!net.isHost){ renderLobby(); return; }
   roomSettings.cpuDiff = v;
   hostSettingChanged("CPU difficulty " + v);
+});
+segWire("seg-lobby-timer", "data-timer", function(v){
+  if (!net.isHost){ renderLobby(); return; }
+  roomSettings.turnTimer = normalizeTurnTimer(v, 60);
+  hostSettingChanged(roomSettings.turnTimer
+    ? "turn timer " + roomSettings.turnTimer + " seconds"
+    : "turn timer off");
 });
 segWire("seg-lobby-fill", "data-fill", function(v){
   if (!net.isHost){ renderLobby(); return; }
@@ -6979,6 +7317,8 @@ function matchModifiers(m){
   });
   if (m.opps.length > 1) mods.push(m.opps.length + " opponents at the table");
   mods.push("★★ at " + m.star2 + "+ opponent stock left · ★★★ at " + m.star3 + "+");
+  if (settings.turnTimer)
+    mods.push("Turn timer: " + settings.turnTimer + "s for your turns (CPU turns untimed)");
   mods.push("Core rules identical — build 1–12, empty your stock to win");
   return mods;
 }
@@ -7029,11 +7369,30 @@ function renderCampaign(){
     '<ul class="modifier-list">' +
       matchModifiers(m).map(function(x){ return "<li>" + esc(x) + "</li>"; }).join("") +
     "</ul>" +
+    '<label class="field-label">Turn timer (your turns only — CPU turns are never timed)</label>' +
+    '<div class="seg" id="seg-campaign-timer">' +
+    [0, 30, 60, 90].map(function(v){
+      return '<button type="button" data-timer="' + v + '"' +
+        (settings.turnTimer === v ? ' class="on"' : '') + '>' +
+        (v ? v + 's' : 'Off') + '<small>' +
+        (v === 0 ? 'default' : v === 60 ? 'normal' : 'per turn') +
+        '</small></button>';
+    }).join("") + '</div>' +
     '<button class="btn primary" id="btn-campaign-start" style="width:100%;min-height:54px;margin-top:14px">' +
       (stars ? "Replay Match ▶" : "Start Match ▶") + "</button>";
   $("btn-campaign-start").addEventListener("click", function(){
     startCampaignMatch(campaignSelected);
   });
+  Array.prototype.forEach.call(
+    document.querySelectorAll("#seg-campaign-timer button"), function(btn){
+      btn.addEventListener("click", function(){
+        settings.turnTimer = normalizeTurnTimer(btn.getAttribute("data-timer"), 0);
+        storeSet("crownpile-solo-timer", String(settings.turnTimer));
+        setSeg("seg-solo-timer", "data-timer", settings.turnTimer, false);
+        playSound("tap");
+        renderCampaign();
+      });
+    });
 }
 function startCampaignMatch(idx){
   if (idx >= campaignProgress.unlocked) return;
@@ -7048,6 +7407,7 @@ function startCampaignMatch(idx){
   var defs = [{ name: "You", stock: m.playerStock }].concat(m.opps.map(function(o){
     return { name: o.name, cpu: true, stock: o.stock, diff: o.diff };
   }));
+  timeoutCounts = defs.map(function(){ return 0; });
   dealRound(defs, m.playerStock);
   message = matchTitle(idx) + " — " +
     (state.turn === 0 ? "you start! Empty your stock to win."
@@ -7188,6 +7548,7 @@ function loadPersistedDefaults(){
       if (typeof cs.stock === "number") createSettings.stock = clampStock(cs.stock, createSettings.maxPlayers);
       if (typeof cs.fillCpu === "boolean") createSettings.fillCpu = cs.fillCpu;
       if (["easy","normal","hard"].indexOf(cs.cpuDiff) !== -1) createSettings.cpuDiff = cs.cpuDiff;
+      createSettings.turnTimer = normalizeTurnTimer(cs.turnTimer, 60);
     }
   }catch(e){}
   var so = parseInt(storeGet("crownpile-solo-opponents"), 10);
@@ -7196,14 +7557,17 @@ function loadPersistedDefaults(){
   if (!isNaN(ss)) settings.stock = clampStock(ss, settings.opponents + 1);
   var sd = storeGet("crownpile-solo-diff");
   if (["easy","normal","hard"].indexOf(sd) !== -1) settings.difficulty = sd;
+  settings.turnTimer = normalizeTurnTimer(storeGet("crownpile-solo-timer"), 0);
   setSeg("seg-create-vis", "data-vis", createSettings.isPublic ? "public" : "private", false);
   setSeg("seg-create-max", "data-max", createSettings.maxPlayers, false);
   setSeg("seg-create-stock", "data-stock", createSettings.stock, false);
   setSeg("seg-create-fill", "data-fill", createSettings.fillCpu ? "on" : "off", false);
   setSeg("seg-create-cpudiff", "data-diff", createSettings.cpuDiff, false);
+  setSeg("seg-create-timer", "data-timer", createSettings.turnTimer, false);
   setSeg("seg-stock", "data-stock", settings.stock, false);
   setSeg("seg-opponents", "data-opp", settings.opponents, false);
   setSeg("seg-diff", "data-diff", settings.difficulty, false);
+  setSeg("seg-solo-timer", "data-timer", settings.turnTimer, false);
   syncAllStockControls();
 }
 
@@ -7293,6 +7657,7 @@ $("btn-home-tip-close").addEventListener("click", function(e){
 /* ---------------- init ---------------- */
 function dealBackdrop(){
   mode = "solo"; mySeat = 0;
+  clearTurnTimer(); timeoutCounts = [];
   scores = [0, 0]; roundWins = [0, 0];
   var deck = buildDeck();
   state = {
