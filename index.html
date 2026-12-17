@@ -435,6 +435,105 @@
   .menu-credit{ text-align:center; color:var(--ink-faint); font-size:12px; font-weight:700; margin:16px 0 0; }
   .vol-slider{ width:100%; accent-color:var(--gold); height:36px; cursor:pointer; }
 
+  /* ---------- tournaments ---------- */
+  .event-card{
+    margin-top:12px; text-align:left; border-radius:16px; padding:16px 16px 14px;
+    background:linear-gradient(180deg, var(--accent-soft), var(--panel2));
+    border:2px solid var(--gold-mid);
+    box-shadow:0 10px 28px rgba(90,70,20,.22), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .ev-title{ font-family:"Cinzel Decorative","Cinzel",Georgia,serif; font-weight:900;
+    font-size:clamp(19px,5.4vw,24px); letter-spacing:.03em; color:var(--ink); text-align:center; }
+  .ev-when{ text-align:center; font-weight:900; color:var(--gold-hi); font-size:15.5px; margin-top:3px; }
+  .ev-when .ev-local{ display:block; font-size:12px; font-weight:700; color:var(--ink-faint); margin-top:1px; }
+  .ev-count{ text-align:center; font-family:"Cinzel",Georgia,serif; font-weight:900;
+    font-size:17px; color:var(--ink); margin-top:7px; }
+  .ev-count.live{ color:var(--danger); }
+  .ev-line{ text-align:center; font-weight:700; color:var(--ink-soft); font-size:13.5px; margin-top:5px; line-height:1.4; }
+  .ev-prize{ text-align:center; font-weight:900; color:var(--ink); font-size:15.5px; margin-top:8px; line-height:1.35; }
+  .ev-players-head{ margin-top:13px; font-family:"Cinzel",Georgia,serif; font-weight:800;
+    letter-spacing:.08em; text-transform:uppercase; font-size:12px; color:var(--gold-hi);
+    display:flex; justify-content:space-between; align-items:baseline; }
+  .ev-players-head b{ font-size:16px; color:var(--ink); }
+  .ev-players{ margin:7px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px;
+    max-height:190px; overflow:auto; }
+  .ev-players li{ display:flex; align-items:center; gap:9px; background:var(--panel);
+    border:1px solid var(--hair); border-radius:10px; padding:6px 11px; font-weight:800;
+    color:var(--ink); font-size:14px; min-height:36px; }
+  .ev-players li .ev-num{ font-family:"Cinzel",Georgia,serif; font-weight:900; color:var(--gold-hi);
+    min-width:26px; text-align:right; flex:none; }
+  .ev-players li .ev-pname{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ev-players li.me{ border:1.5px solid var(--gold-mid); }
+  .ev-players li.empty{ justify-content:center; color:var(--ink-faint); font-weight:700; border-style:dashed; background:transparent; }
+  .ev-signup{ display:flex; gap:8px; margin-top:12px; }
+  .ev-signup .text-input{ flex:1 1 0; min-width:0; }
+  .sheet .ev-signup .btn.primary{ flex:none; width:auto; min-height:52px; margin-top:0;
+    padding:0 18px; font-size:16px; }
+  .sheet .ev-signup .btn.primary:only-child{ flex:1 1 auto; width:100%; }
+  .ev-mine{ margin-top:12px; text-align:center; font-weight:900; color:var(--success); font-size:15px; }
+  .ev-mine .btn{ width:100%; margin-top:8px; min-height:46px; }
+  .ev-status{ min-height:18px; margin-top:7px; font-size:13px; font-weight:700; color:var(--gold-hi); text-align:center; }
+  .ev-status.error{ color:var(--danger); }
+  .ev-actions{ display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .sheet .ev-actions .btn{ flex:1 1 150px; width:auto; min-height:50px; margin-top:0;
+    font-size:15px; display:grid; place-items:center; text-decoration:none; }
+  .ev-fine{ text-align:center; font-size:12px; font-weight:700; color:var(--ink-faint); margin-top:9px; }
+  .btn.discord-btn{ background:#5865f2; color:#fff; border:1px solid #4752c4; }
+  #overlay-tourney{ z-index:52; }
+  #overlay-tourney .sheet{ width:min(920px,100%); }
+  .tourney-meta{ font-weight:800; color:var(--ink-soft); font-size:14px; margin-top:2px; line-height:1.5; }
+  .tourney-meta b{ color:var(--ink); }
+  .tourney-status{ font-family:"Cinzel",Georgia,serif; font-weight:900; font-size:17px; color:var(--gold-hi); margin-top:6px; }
+  .entrant-list{ display:flex; flex-direction:column; gap:6px; margin-top:10px; text-align:left; }
+  .entrant{ display:flex; align-items:center; gap:9px; background:var(--panel2); border:1px solid var(--hair);
+    border-radius:12px; padding:7px 12px; min-height:46px; }
+  .entrant.me{ border:1.5px solid var(--gold-mid); }
+  .entrant.out{ opacity:.5; }
+  .entrant .e-name{ font-weight:800; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .entrant .e-sub{ margin-left:auto; font-size:11.5px; font-weight:800; color:var(--ink-faint); flex:none; text-align:right; }
+  .entrant .e-check{ color:var(--success); font-weight:900; flex:none; }
+  .entrant .e-remove{ flex:none; min-height:36px; padding:0 10px; font-size:12.5px; }
+  .presence-dot{ width:9px; height:9px; border-radius:50%; background:var(--ink-faint); flex:none; }
+  .presence-dot.on{ background:var(--success); }
+  .bracket-tabs{ display:flex; gap:6px; margin-top:14px; flex-wrap:wrap; justify-content:center; }
+  .bracket-tabs button{ min-height:42px; padding:0 14px; border-radius:999px; cursor:pointer;
+    background:var(--panel2); border:1px solid var(--hair-strong); color:var(--ink);
+    font-family:"Cinzel",Georgia,serif; font-weight:800; font-size:13px; letter-spacing:.05em; }
+  .bracket-tabs button.on{ background:var(--gold-grad); color:var(--on-gold); border-color:var(--gold-deep); }
+  .bracket-cols{ margin-top:10px; text-align:left; }
+  .bracket-round{ display:none; }
+  .bracket-round.on{ display:block; }
+  .bracket-round h3{ font-family:"Cinzel",Georgia,serif; color:var(--gold-hi); font-size:15px;
+    letter-spacing:.1em; text-transform:uppercase; margin:6px 0 8px; text-align:center; }
+  .match-card{ background:var(--panel2); border:1px solid var(--hair); border-radius:14px;
+    padding:10px 13px; margin-bottom:9px; }
+  .match-card.mine{ border:2px solid var(--gold-mid); box-shadow:0 8px 22px rgba(90,70,20,.25); }
+  .match-card.disputed{ border:2px solid var(--danger); }
+  .match-row{ display:flex; align-items:center; gap:9px; padding:4px 0; font-weight:800; color:var(--ink); }
+  .match-row .avatar{ width:27px; height:27px; font-size:12.5px; }
+  .match-row .m-name{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .match-row.winner{ color:var(--gold-hi); }
+  .match-row.loser{ opacity:.48; }
+  .match-row.tbd{ color:var(--ink-faint); font-weight:700; }
+  .match-status{ font-size:12.5px; font-weight:800; color:var(--ink-faint); margin-top:5px; }
+  .match-status.live{ color:var(--danger); }
+  .match-actions{ display:flex; gap:8px; margin-top:9px; flex-wrap:wrap; }
+  .sheet .match-actions .btn{ flex:1 1 130px; width:auto; min-height:46px; margin-top:0; font-size:14.5px; }
+  #overlay-tourney .chat-form .btn{ width:auto; }
+  @media (orientation:landscape) and (min-width:760px){
+    .bracket-tabs{ display:none; }
+    .bracket-cols{ display:flex; gap:12px; align-items:flex-start; overflow-x:auto; padding-bottom:4px; }
+    .bracket-round{ display:block; flex:1 1 0; min-width:205px; }
+  }
+  .tourney-chat{ margin-top:14px; text-align:left; }
+  .tourney-chat .chat-messages{ max-height:170px; }
+  .champion-box{ margin-top:14px; border:2px solid var(--gold-mid); border-radius:16px; padding:18px 14px;
+    background:linear-gradient(180deg, var(--accent-soft), var(--panel2)); }
+  .champion-name{ font-family:"Cinzel Decorative","Cinzel",Georgia,serif; font-weight:900;
+    font-size:clamp(26px,7vw,38px); color:var(--ink); line-height:1.15; overflow-wrap:anywhere; }
+  .champion-path{ text-align:left; margin:12px auto 0; max-width:380px; color:var(--ink-soft);
+    font-weight:700; font-size:14px; line-height:1.65; }
+
   /* ---------- radio ---------- */
   .radio-bar{
     display:flex; align-items:stretch; gap:8px; margin-top:16px;
@@ -1703,9 +1802,11 @@
         <button class="profile-chip" id="btn-profile-chip">Playing as guest — sign in to track your wins</button>
       </div>
       <div class="menu-right">
+        <div data-event-card></div>
         <button class="btn primary menu-btn" id="btn-go-online">Play Online</button>
         <button class="btn primary menu-btn" id="btn-go-solo">Play vs CPU</button>
         <button class="btn primary menu-btn" id="btn-go-campaign">👑 Campaign</button>
+        <button class="btn primary menu-btn" id="btn-go-tourney">🏆 Tournaments</button>
         <button class="btn menu-btn secondary" id="btn-go-friends">👥 Friends<span class="chat-badge" id="friends-badge" hidden>0</span></button>
         <button class="btn menu-btn secondary" id="btn-go-profile">Profile</button>
         <button class="btn menu-btn secondary" id="btn-go-leaderboard">Leaderboard</button>
@@ -1931,6 +2032,76 @@
       <div class="field-note" style="margin-top:10px">Stars: ★ win · ★★ / ★★★ win with opponents' combined stock left at or above the match thresholds shown on its card. Campaign matches do not count toward your online record.</div>
     </div>
 
+    <!-- tournaments -->
+    <div class="menu-screen" id="screen-tourney" hidden>
+      <button class="btn back-btn" data-screen="main">‹ Back</button>
+      <h2>🏆 Tournaments</h2>
+      <p>Single elimination, 1v1 matches. Win your match, advance, take the crown.</p>
+      <div data-event-card></div>
+      <button class="btn primary menu-btn" id="btn-tourney-return" hidden>↩ Return to Tournament Lobby</button>
+      <div class="menu-section">
+        <div class="opt-title">Join a Tournament</div>
+        <label class="field-label" for="input-name-tourney-join">Your name</label>
+        <input class="text-input name-input" id="input-name-tourney-join" maxlength="16" placeholder="e.g. Inaam" autocomplete="name" />
+        <div class="field-note name-note"></div>
+        <div class="join-row">
+          <input class="text-input" id="input-tourney-code" maxlength="5" placeholder="CODE" aria-label="Tournament code" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+          <button class="btn" id="btn-tourney-join">Join</button>
+        </div>
+        <div class="menu-status" id="tourney-join-status"></div>
+      </div>
+      <div class="menu-section">
+        <div class="opt-title">Create a Tournament</div>
+        <label class="field-label" for="input-name-tourney-create">Your name</label>
+        <input class="text-input name-input" id="input-name-tourney-create" maxlength="16" placeholder="e.g. Inaam" autocomplete="name" />
+        <div class="field-note name-note"></div>
+        <label class="field-label" for="input-tourney-name">Tournament name</label>
+        <input class="text-input" id="input-tourney-name" maxlength="40" value="Crown Tournament" autocomplete="off" />
+        <label class="field-label">Max players</label>
+        <div class="seg" id="seg-tourney-cap">
+          <button data-cap="4">4</button>
+          <button data-cap="8" class="on">8</button>
+          <button data-cap="16">16</button>
+          <button data-cap="25">25</button>
+          <button data-cap="32">32</button>
+        </div>
+        <label class="field-label">Are you playing?</label>
+        <div class="seg" id="seg-tourney-playing">
+          <button data-playing="yes" class="on">Yes<small>I'm in the bracket</small></button>
+          <button data-playing="no">Organizer only<small>I run it, don't play</small></button>
+        </div>
+        <label class="field-label">Visibility</label>
+        <div class="seg" id="seg-tourney-vis">
+          <button data-vis="public" class="on">Public<small>anyone with the code</small></button>
+          <button data-vis="private">Private<small>code only</small></button>
+        </div>
+        <label class="field-label">Start</label>
+        <div class="seg" id="seg-tourney-start">
+          <button data-start="manual" class="on">Manual<small>lock when ready</small></button>
+          <button data-start="scheduled">Scheduled<small>pick a time</small></button>
+        </div>
+        <div id="tourney-scheduled-wrap" hidden>
+          <label class="field-label" for="input-tourney-when">Scheduled start</label>
+          <input class="text-input" id="input-tourney-when" type="datetime-local" />
+        </div>
+        <label class="field-label" for="input-tourney-prize">Prize (optional)</label>
+        <input class="text-input" id="input-tourney-prize" maxlength="90" placeholder="e.g. $50 prize — paid via PayPal, or e-transfer if you're in Canada" autocomplete="off" />
+        <div class="field-note">Tournament standard, locked: <b>1v1 · stock 20 · 60 seconds a turn</b>. Three timeouts in a match = forfeit. No CPU stand-ins, ever. Tournament lobbies never appear in the server browser — players join with the code.</div>
+        <button class="btn primary" id="btn-tourney-create">Create Tournament</button>
+        <div class="menu-status" id="tourney-create-status"></div>
+      </div>
+      <div class="menu-section">
+        <div class="opt-title">How It Works</div>
+        <ul class="rules-list">
+          <li><b>Check in</b> in the lobby, then the organizer locks the draw. Names are shuffled at random — if the field isn't a power of two, some players get a first-round <b>bye</b>.</li>
+          <li>When your match is called you have <b>2 minutes</b> to join it, or your opponent advances by walkover.</li>
+          <li>Every match is <b>1v1, stock 20, 60 seconds a turn</b>. First to empty their stock wins and advances. Lose once and you're out.</li>
+          <li><b>Three timeouts</b> in a match, or dropping out and not returning within a minute, is a forfeit — no CPU takes your seat.</li>
+          <li>Everyone else watches the bracket live in the lobby. Last player standing takes the crown 👑</li>
+        </ul>
+      </div>
+    </div>
+
     <!-- guest invite landing -->
     <div class="menu-screen" id="screen-guest" hidden>
       <div class="crown" id="crown-guest"></div>
@@ -2112,6 +2283,49 @@
   </div>
 </div>
 
+<!-- TOURNAMENT LOBBY / BRACKET -->
+<div class="overlay" id="overlay-tourney" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Tournament lobby">
+    <h2 id="tourney-title">Tournament</h2>
+    <div class="room-code-label">Tournament Code</div>
+    <div class="room-code" id="tourney-code">·····</div>
+    <div class="lobby-actions">
+      <button class="btn" id="btn-tourney-copy">Copy Code</button>
+      <a class="btn discord-btn" id="btn-tourney-discord" target="_blank" rel="noopener" hidden style="display:grid;place-items:center;text-decoration:none">Join the Discord</a>
+      <button class="btn" id="btn-tourney-hide">Hide</button>
+    </div>
+    <div class="tourney-status" id="tourney-status-line">Check-in open</div>
+    <div class="tourney-meta" id="tourney-meta"></div>
+    <div id="tourney-champion"></div>
+    <div class="menu-section" id="tourney-entrants-section">
+      <div class="opt-title" id="tourney-entrants-title">Players</div>
+      <div class="entrant-list" id="tourney-entrants"></div>
+      <div id="tourney-reserves-wrap" hidden>
+        <div class="opt-title" style="margin-top:14px">Reserves — first in if a spot opens</div>
+        <div class="entrant-list" id="tourney-reserves"></div>
+      </div>
+      <div class="field-note" id="tourney-spectators" style="margin-top:8px"></div>
+      <button class="btn primary" id="btn-tourney-checkin" hidden>✓ CHECKED IN</button>
+      <button class="btn primary" id="btn-tourney-lock" hidden>🔒 LOCK &amp; DRAW BRACKET</button>
+      <button class="btn primary" id="btn-tourney-runback" hidden>↻ RUN IT BACK</button>
+      <div class="menu-status" id="tourney-lobby-status"></div>
+    </div>
+    <div id="tourney-bracket-wrap" hidden>
+      <div class="bracket-tabs" id="tourney-tabs"></div>
+      <div class="bracket-cols" id="tourney-bracket"></div>
+    </div>
+    <div class="tourney-chat">
+      <div class="opt-title">Tournament Chat</div>
+      <div class="chat-messages" id="tourney-chat-messages"></div>
+      <form class="chat-form" id="tourney-chat-form" style="margin-top:8px">
+        <input class="text-input" id="input-tourney-chat" maxlength="200" placeholder="Message the tournament…" autocomplete="off" />
+        <button class="btn primary" type="submit" style="margin-top:0">Send</button>
+      </form>
+    </div>
+    <button class="btn ghost danger" id="btn-tourney-leave">Leave Tournament</button>
+  </div>
+</div>
+
 <!-- CONNECTING / CONNECTION ERROR -->
 <div class="overlay" id="overlay-conn" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="Connection">
@@ -2266,6 +2480,7 @@
     <div class="standings" id="end-standings"></div>
     <div class="end-stars" id="end-stars" hidden></div>
     <div class="end-record" id="end-record"></div>
+    <button class="btn primary" id="btn-end-tourney" hidden>🏆 Return to Tournament</button>
     <button class="btn primary" id="btn-next-round">Next Round ▶</button>
     <button class="btn ghost" id="btn-end-lobby" hidden>Back to Lobby</button>
     <button class="btn ghost" id="btn-end-retry" hidden>Retry Match</button>
@@ -2534,8 +2749,10 @@ function startSoloRound(){
 function startOnlineRound(){
   if (net.isHost){
     recordedGame = isRecordedSetup();
-    currentGameId = (net.room || "room") + "-" + (roundsPlayed + 1) + "-" +
-      Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    currentGameId = (typeof tourneyMatch !== "undefined" && tourneyMatch)
+      ? tourneyMatch.tourneyCode + "-" + tourneyMatch.matchId
+      : (net.room || "room") + "-" + (roundsPlayed + 1) + "-" +
+        Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     recordState = recordedGame ? { status: "pending", records: {} } : null;
     sendMeta("in-game");
   }
@@ -2552,6 +2769,8 @@ function startOnlineRound(){
   broadcastViews();
   beginTurn();
   animateDeal();
+  if (net.isHost && typeof tourneyMatch !== "undefined" && tourneyMatch)
+    tourneyMatchStarted();
 }
 
 function drawUpTo(p){
@@ -2645,9 +2864,9 @@ function endRound(winner, note){
   roundWins[winner]++;
   selected = null; hintMove = null; busy = false;
   clearTurnTimer();
-  message = (note ? note + " " : "") +
-    (winner === mySeat ? "🎉 You emptied your stock pile — round won!"
-                       : playerName(winner) + " emptied their stock pile first.");
+  message = note ? note
+    : (winner === mySeat ? "🎉 You emptied your stock pile — round won!"
+                         : playerName(winner) + " emptied their stock pile first.");
   playSound(winner === mySeat ? "win" : "lose");
   recordRoundResult(winner);
   recordCampaignResult(winner);
@@ -2657,6 +2876,10 @@ function endRound(winner, note){
     broadcastViews();
   }
   if (mode === "online") submitMatchRecord(winner);
+  if (mode === "online" && typeof tourneyMatch !== "undefined" && tourneyMatch &&
+      seats[winner] && seats[1 - winner])
+    reportTourneyResult(seats[winner].name, seats[1 - winner].name,
+      tourneyMatch.forfeitHow || "played");
   showEndOverlay(pts, leftTotal);
 }
 
@@ -2888,8 +3111,13 @@ function handleTurnTimeout(p){
       advanceTurn(); /* empty hand: just pass, even with stock plays open */
     }
     if (mode === "online" && count >= 3 && seats[p] && !seats[p].cpu &&
-        state && !state.over)
-      convertSeatToCpu(p, name + " timed out 3 times — CPU takes over their seat.");
+        state && !state.over){
+      if (typeof tourneyMatch !== "undefined" && tourneyMatch){
+        tourneyMatch.forfeitHow = "forfeit";
+        endRound(1 - p, name + " timed out 3 times — match forfeited.");
+      } else
+        convertSeatToCpu(p, name + " timed out 3 times — CPU takes over their seat.");
+    }
   } finally {
     turnTimeoutHandling = false;
   }
@@ -4630,6 +4858,21 @@ function showEndOverlay(pts, leftTotal){
   $("end-wait").hidden = hostControls;
   $("btn-end-menu").textContent = campaignCurrent !== null ? "Back to Map"
     : mode === "online" ? "Leave Room" : "Change Settings / New Match";
+  var inTourneyMatch = typeof tourneyMatch !== "undefined" && !!tourneyMatch;
+  $("btn-end-tourney").hidden = !inTourneyMatch;
+  if (inTourneyMatch){
+    $("btn-next-round").hidden = true;
+    $("btn-end-lobby").hidden = true;
+    $("btn-end-menu").hidden = true;
+    $("end-wait").hidden = true;
+    $("end-title").textContent = winner === mySeat ? "You Win the Match!" :
+      playerName(winner) + " Wins the Match";
+    $("end-detail").textContent = winner === mySeat
+      ? "You advance in the tournament 👑 Head back to the bracket."
+      : "You're out of the tournament — head back to watch the bracket.";
+  } else {
+    $("btn-end-menu").hidden = false;
+  }
   var endSheet = document.querySelector("#overlay-end .sheet");
   if (endSheet) endSheet.classList.toggle("defeat", winner !== mySeat);
   var token = gameToken;
@@ -4713,7 +4956,9 @@ function connect(roomCode, isReconnect, opts){
     myName = cleanName(typed || myName);
     storeSet("crownpile-name", myName);
   }
-  syncNameInputs(myName);
+  if (typeof tourneyMatch !== "undefined" && tourneyMatch && tourneyMatch.myName)
+    myName = tourneyMatch.myName; /* seat name must match the bracket name */
+  else syncNameInputs(myName);
   if (!isReconnect) clearChat();
   closePassPrompt();
   lastConnect = { room: roomCode || null, reconnect: !!isReconnect,
@@ -4770,6 +5015,10 @@ function returnToJoinOrigin(origin, guestStatus){
     if (guestStatus) renderGuestScreen(guestStatus, true);
   }
   else if (origin === "invite") showMenu("main");
+  else if (origin === "tourney"){
+    if (typeof tourney !== "undefined" && tourney && tourney.active) openTourneyLobby();
+    else showMenu("tourney");
+  }
   else showMenu("online");
 }
 function connFailed(text){
@@ -4901,6 +5150,7 @@ function onWelcome(msg){
     renderLobby();
     $("overlay-lobby").hidden = false;
     playSound("play");
+    if (typeof tourneyMatch !== "undefined" && tourneyMatch) tourneyMatchWelcomed();
   } else {
     seats = (msg.peers || []).map(function(p, pi){
       return { peerId: p.id, name: cleanName(p.name), isHost: !!p.host || pi === 0, connected: true,
@@ -4945,6 +5195,8 @@ function onWelcome(msg){
       renderLobby();
       $("overlay-lobby").hidden = false;
     }
+    if (typeof tourneyMatch !== "undefined" && tourneyMatch && !net.awaitingView)
+      tourneyMatchWelcomed();
   }
 }
 function onPeerJoined(msg){
@@ -5000,6 +5252,14 @@ function seatDropped(idx){
 function convertSeatToCpu(idx, note){
   var seat = seats[idx];
   if (!seat || seat.cpu) return;
+  if (typeof tourneyMatch !== "undefined" && tourneyMatch){
+    /* tournament matches never get a CPU stand-in: it's a forfeit */
+    if (state && !state.over){
+      tourneyMatch.forfeitHow = "forfeit";
+      endRound(1 - idx, seat.name + " left — match forfeited.");
+    }
+    return;
+  }
   seat.cpu = true; seat.connected = false;
   clearTimeout(seat.holdTimer);
   if (idx === turnTimerSeat) clearTurnTimer(); /* CPU turns are never timed */
@@ -5013,6 +5273,9 @@ function convertSeatToCpu(idx, note){
   if (state && !state.over && state.turn === idx && !busy) runCpuTurn(idx);
 }
 function hostLeft(text){
+  if (typeof tourneyMatch !== "undefined" && tourneyMatch && !tourneyMatch.reported &&
+      state && !state.over)
+    reportTourneyResult(tourneyMatch.myName, tourneyMatch.oppName, "forfeit");
   hostGone = true;
   net.intentional = true;
   if (net.ws){ try{ net.ws.close(); }catch(e){} }
@@ -5034,6 +5297,9 @@ function onRelayData(from, data){
         systemChat(seats[rIdx].name + (seats[rIdx].ready ? " is ready ✓" : " is not ready."));
         broadcastLobby();
         renderLobby();
+        if (typeof tourneyMatch !== "undefined" && tourneyMatch &&
+            humanSeats().length >= 2 && allGuestsReady() && !net.started)
+          startOnlineMatch(); /* tournament match: both in = go */
       }
     }
     else if (data.kind === "chat"){
@@ -5402,7 +5668,14 @@ function guestOnView(data){
   if (!state.over && state.turn === mySeat &&
       state.players[mySeat].hand.length > prevHand && prevHand > 0)
     playSound("draw");
+  if (!state.over && typeof tourneyMatch !== "undefined" && tourneyMatch &&
+      !tourneyMatch.startedAt)
+    tourneyMatchStarted();
   if (state.over) recordRoundResult(state.winner);
+  if (state.over && typeof tourneyMatch !== "undefined" && tourneyMatch &&
+      !tourneyMatch.reported && seats[state.winner] && seats[1 - state.winner])
+    reportTourneyResult(seats[state.winner].name, seats[1 - state.winner].name,
+      (timeoutCounts[1 - state.winner] || 0) >= 3 ? "forfeit" : "played");
   if (state.over && lastEndInfo) showEndOverlay(lastEndInfo.pts, lastEndInfo.leftTotal);
   else if (state.turn === mySeat && prevTurn !== mySeat) playSound("turn");
 }
@@ -5590,9 +5863,14 @@ function backToLobby(){
   systemChat("Back in the lobby — ready up for another game.");
 }
 function leaveOnline(){
+  if (typeof tourneyMatch !== "undefined" && tourneyMatch && !tourneyMatch.reported &&
+      net.started && state && !state.over)
+    reportTourneyResult(tourneyMatch.oppName, tourneyMatch.myName, "forfeit");
   if (net.connected){
-    if (net.isHost) sendRelay({ kind: "game-ended", reason: "The host left, so the game has ended." });
-    else if (net.started) sendRelay({ kind: "bye" });
+    if (net.isHost && !(typeof tourneyMatch !== "undefined" && tourneyMatch && state && state.over))
+      sendRelay({ kind: "game-ended", reason: "The host left, so the game has ended." });
+    else if (net.started && !(typeof tourneyMatch !== "undefined" && tourneyMatch && state && state.over))
+      sendRelay({ kind: "bye" });
     sendRaw({ type: "build12:leave" });
   }
   net.intentional = true;
@@ -5613,6 +5891,11 @@ function resetToMenu(){
   roomPass = "";
   roomSettings = { isPublic: true, maxPlayers: 4, stock: 20, fillCpu: true, locked: false, cpuDiff: "normal", turnTimer: 60 };
   recordedGame = false; recordState = null; currentGameId = null;
+  if (typeof tourneyMatch !== "undefined" && tourneyMatch){
+    clearInterval(tourneyMatch.scoreTimer);
+    tourneyMatch = null;
+    pendingCall = null;
+  }
   stopBrowserRefresh();
   closeChat();
   clearChat();
@@ -5620,7 +5903,15 @@ function resetToMenu(){
   $("overlay-lobby").hidden = true;
   $("overlay-end").hidden = true;
   dealBackdrop();
-  showMenu("main");
+  if (typeof tourneyReturnPending !== "undefined" && tourneyReturnPending &&
+      typeof tourney !== "undefined" && tourney && tourney.active){
+    tourneyReturnPending = false;
+    $("overlay-start").hidden = true;
+    openTourneyLobby();
+  } else {
+    tourneyReturnPending = false;
+    showMenu("main");
+  }
   render();
 }
 function inviteUrl(){
@@ -5742,6 +6033,7 @@ function renderAuth(){
     $("btn-link-google").hidden = !!p.googleLinked;
   }
   applyNameLock();
+  if (typeof renderEventCards === "function") renderEventCards();
 }
 function applyNameLock(){
   var locked = !!(authProfile && authToken);
@@ -6531,10 +6823,1696 @@ $("input-guest-name").addEventListener("keydown", function(e){
 });
 
 
+/* ================= tournaments =================
+   Saturday Night Crown event card + sign-up (server API), and a
+   single-elimination tournament mode on the dumb relay: a tournament
+   lobby room (tourney=1, cap 40, unlisted) coordinated by its creator,
+   matches in private 2-player sub-rooms on the normal online protocol.
+   The lobby connection (tNet) stays up while a match runs on `net`. */
+var TOURNAMENT_DISCORD_URL = "https://discord.gg/atbE4fqAHw";
+var EVENT_START_MS = Date.parse("2026-12-20T01:00:00Z");   /* Sat Dec 19, 8:00 PM EST */
+var EVENT_CHECKIN_MS = Date.parse("2026-12-20T00:30:00Z"); /* 7:30 PM EST */
+var EVENT_LOCK_MS = Date.parse("2026-12-20T00:55:00Z");    /* 7:55 PM EST */
+var EVENT_CAP = 25;
+var EVENT_PRIZE = "$50 prize — paid via PayPal, or e-transfer if you're in Canada";
+
+/* ---- Saturday sign-up list (GET /tournament, POST signup/withdraw) ---- */
+var eventSignup = { loaded: false, loading: false, error: false, players: [],
+                    cap: EVENT_CAP, lobbyCode: "", serverSaysMine: false, busy: false };
+function mySignupName(){
+  if (authProfile && authToken) return authProfile.username;
+  return storeGet("crownpile-tourney-signup-name") || "";
+}
+function amSignedUp(){
+  if (eventSignup.serverSaysMine) return true;
+  var mine = mySignupName().toLowerCase();
+  if (!mine) return false;
+  return eventSignup.players.some(function(p){ return p.toLowerCase() === mine; });
+}
+/* [tourney-test:start] pure parsing of the sign-up API shapes */
+function parseSignupData(data){
+  var out = { players: [], cap: EVENT_CAP, lobbyCode: "", mine: false };
+  if (!data) return out;
+  var list = Array.isArray(data) ? data
+    : (data.players || data.signups || data.entrants || data.roster || data.list || []);
+  if (Array.isArray(list)){
+    list.forEach(function(row){
+      var name = typeof row === "string" ? row
+        : (row && (row.name || row.username || row.displayName || row.account)) || "";
+      name = String(name).trim().slice(0, 24);
+      if (name) out.players.push(name);
+      if (row && (row.me || row.you || row.mine)) out.mine = true;
+    });
+  }
+  var cap = parseInt(data.cap || data.maxPlayers || data.capacity || data.limit, 10);
+  if (cap > 0) out.cap = cap;
+  var code = String(data.lobbyCode || data.roomCode || data.room || data.code || "")
+    .toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length === 5) out.lobbyCode = code;
+  if (data.signedUp || data.isSignedUp || data.registered || data.me || data.you) out.mine = true;
+  return out;
+}
+/* [tourney-test:end] */
+function applySignupData(data){
+  var parsed = parseSignupData(data);
+  eventSignup.players = parsed.players;
+  eventSignup.cap = parsed.cap || EVENT_CAP;
+  if (parsed.lobbyCode) eventSignup.lobbyCode = parsed.lobbyCode;
+  eventSignup.serverSaysMine = parsed.mine;
+  eventSignup.loaded = true;
+  eventSignup.error = false;
+  renderEventCards();
+}
+function fetchEventSignup(){
+  if (eventSignup.loading) return;
+  eventSignup.loading = true;
+  apiFetch("/tournament").then(function(data){
+    eventSignup.loading = false;
+    applySignupData(data);
+  }).catch(function(){
+    eventSignup.loading = false;
+    eventSignup.error = true;
+    renderEventCards();
+  });
+}
+function eventCardStatus(text, isError){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ev-status]"), function(el){
+    el.textContent = text || "";
+    el.className = "ev-status" + (isError ? " error" : "");
+  });
+}
+function signupForEvent(cardEl){
+  if (eventSignup.busy) return;
+  var name;
+  if (authProfile && authToken) name = authProfile.username;
+  else {
+    var input = cardEl ? cardEl.querySelector("[data-ev-name]") : null;
+    name = cleanName(input ? input.value : "");
+    if (!input || !input.value.trim()){
+      eventCardStatus("Type your name first, then tap SIGN UP.", true);
+      if (input) try{ input.focus(); }catch(e){}
+      return;
+    }
+  }
+  eventSignup.busy = true;
+  eventCardStatus("Signing you up…");
+  renderEventCards();
+  apiFetch("/tournament/signup", { method: "POST", body: { name: name } })
+    .then(function(data){
+      eventSignup.busy = false;
+      if (!(authProfile && authToken))
+        storeSet("crownpile-tourney-signup-name", name);
+      playSound("ready");
+      toast("🏆 You're in! " + name + " is on the Saturday Night Crown list.");
+      if (data && (data.players || data.signups || data.entrants)) applySignupData(data);
+      else fetchEventSignup();
+      eventCardStatus("You're in — see you Saturday. Check-in opens 7:30 PM EST.");
+    }).catch(function(err){
+      eventSignup.busy = false;
+      renderEventCards();
+      var code = String((err && err.code) || "");
+      if (/FULL/i.test(code))
+        eventCardStatus("The tournament is full — all " + eventSignup.cap + " spots are taken.", true);
+      else if (/ALREADY|DUPLICATE|EXISTS/i.test(code)){
+        if (!(authProfile && authToken))
+          storeSet("crownpile-tourney-signup-name", name);
+        eventCardStatus("You're already on the list — see you Saturday!");
+        fetchEventSignup();
+      } else if (code === "NETWORK")
+        eventCardStatus("Couldn't reach the server — it may be waking up. Tap SIGN UP again in a moment.", true);
+      else
+        eventCardStatus("Sign-up didn't go through (" + (code || "error") + "). Try again.", true);
+    });
+}
+function withdrawFromEvent(){
+  if (eventSignup.busy) return;
+  var name = mySignupName();
+  eventSignup.busy = true;
+  eventCardStatus("Withdrawing…");
+  renderEventCards();
+  apiFetch("/tournament/withdraw", { method: "POST", body: { name: name } })
+    .then(function(data){
+      eventSignup.busy = false;
+      storeRemove("crownpile-tourney-signup-name");
+      eventSignup.serverSaysMine = false;
+      toast("Withdrawn — your spot goes to the next player.");
+      if (data && (data.players || data.signups || data.entrants)) applySignupData(data);
+      else fetchEventSignup();
+      eventCardStatus("Withdrawn. Changed your mind? Sign up again while spots last.");
+    }).catch(function(err){
+      eventSignup.busy = false;
+      renderEventCards();
+      eventCardStatus(String((err && err.code) || "") === "NETWORK"
+        ? "Couldn't reach the server — try again in a moment."
+        : "Withdraw didn't go through — try again.", true);
+    });
+}
+function eventCountdownText(now){
+  now = now || Date.now();
+  if (now < EVENT_CHECKIN_MS){
+    var ms = EVENT_START_MS - now;
+    var d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000),
+        m = Math.floor(ms % 3600000 / 60000);
+    return "Starts in " + (d ? d + "d " : "") + h + "h " + m + "m";
+  }
+  if (now < EVENT_LOCK_MS) return "Check-in open — be in the lobby by 7:55 PM EST";
+  if (now < EVENT_START_MS) return "Check-in locked — first matches at 8:00 PM EST";
+  if (now < EVENT_START_MS + 12 * 3600000) return "🔴 LIVE NOW — tournament in progress";
+  return "This tournament has finished — thanks for playing!";
+}
+function buildEventCard(el){
+  el.className = "event-card";
+  el.innerHTML =
+    '<div class="ev-title">👑 SATURDAY NIGHT CROWN</div>' +
+    '<div class="ev-when">Saturday Dec 19 · 8:00 PM EST' +
+      '<span class="ev-local" data-ev-local></span></div>' +
+    '<div class="ev-count" data-ev-countdown></div>' +
+    '<div class="ev-line">Free to enter — limited spaces (25 max, first come first served)</div>' +
+    '<div class="ev-line">Single elimination · 1v1 · Stock 20 · 60 seconds a turn</div>' +
+    '<div class="ev-prize">🏆 ' + esc(EVENT_PRIZE) + '</div>' +
+    '<div class="ev-line">Check-in opens 7:30 PM — be in the lobby by 7:55 PM or lose your spot.</div>' +
+    '<div class="ev-players-head"><span>Players signed up</span><b data-ev-count>–/25</b></div>' +
+    '<ol class="ev-players" data-ev-list></ol>' +
+    '<div class="ev-signup" data-ev-signup-row>' +
+      '<input class="text-input name-input" data-ev-name maxlength="16" placeholder="Your name" autocomplete="name" aria-label="Your name for sign-up" />' +
+      '<button type="button" class="btn primary" data-ev-signup>SIGN UP</button>' +
+    '</div>' +
+    '<div class="ev-mine" data-ev-mine hidden>✓ You\'re in — see you Saturday!' +
+      '<button type="button" class="btn" data-ev-withdraw>Withdraw</button></div>' +
+    '<div class="ev-status" data-ev-status></div>' +
+    '<div class="ev-actions">' +
+      '<button type="button" class="btn primary" data-ev-enter>ENTER TOURNAMENT</button>' +
+      (TOURNAMENT_DISCORD_URL
+        ? '<a class="btn discord-btn" data-ev-discord href="' + esc(TOURNAMENT_DISCORD_URL) +
+          '" target="_blank" rel="noopener">JOIN THE DISCORD</a>' : "") +
+    '</div>' +
+    '<div class="ev-fine">Prize paid by the organizer outside the game.</div>';
+  var nameInput = el.querySelector("[data-ev-name]");
+  nameInput.addEventListener("input", function(){
+    if (authProfile && authToken) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".name-input"), function(other){
+      if (other !== nameInput) other.value = nameInput.value;
+    });
+  });
+  nameInput.addEventListener("keydown", function(e){
+    if (e.key === "Enter") signupForEvent(el);
+  });
+  el.querySelector("[data-ev-signup]").addEventListener("click", function(){
+    playSound("tap"); signupForEvent(el);
+  });
+  el.querySelector("[data-ev-withdraw]").addEventListener("click", function(){
+    playSound("tap"); withdrawFromEvent();
+  });
+  el.querySelector("[data-ev-enter]").addEventListener("click", function(){
+    playSound("tap"); enterEventTournament();
+  });
+  var local = new Date(EVENT_START_MS).toLocaleString(undefined,
+    { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  el.querySelector("[data-ev-local]").textContent = "Your time: " + local;
+}
+function renderEventCards(){
+  var now = Date.now();
+  var mine = amSignedUp();
+  var myLower = mySignupName().toLowerCase();
+  var full = eventSignup.loaded && eventSignup.players.length >= eventSignup.cap;
+  var closed = now >= EVENT_LOCK_MS;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-event-card]"), function(el){
+    if (!el.querySelector("[data-ev-countdown]")) buildEventCard(el);
+    var count = el.querySelector("[data-ev-countdown]");
+    count.textContent = eventCountdownText(now);
+    count.className = "ev-count" + (now >= EVENT_START_MS && now < EVENT_START_MS + 12 * 3600000 ? " live" : "");
+    el.querySelector("[data-ev-count]").textContent =
+      (eventSignup.loaded ? eventSignup.players.length : "–") + "/" + eventSignup.cap;
+    var list = el.querySelector("[data-ev-list]");
+    if (!eventSignup.loaded && eventSignup.error){
+      list.innerHTML = '<li class="empty">Couldn\'t load the player list — ' +
+        '<button type="button" class="link-btn" data-ev-retry>tap to retry</button></li>';
+      var retry = list.querySelector("[data-ev-retry]");
+      if (retry) retry.addEventListener("click", fetchEventSignup);
+    } else if (!eventSignup.loaded){
+      list.innerHTML = '<li class="empty">Loading the player list…</li>';
+    } else if (!eventSignup.players.length){
+      list.innerHTML = '<li class="empty">No players yet — be the first to sign up!</li>';
+    } else {
+      list.innerHTML = eventSignup.players.map(function(p, i){
+        var isMe = myLower && p.toLowerCase() === myLower;
+        return '<li' + (isMe ? ' class="me"' : "") + '><span class="ev-num">' + (i + 1) +
+          '.</span><span class="ev-pname">' + esc(p) + (isMe ? " (you)" : "") + "</span></li>";
+      }).join("");
+    }
+    var row = el.querySelector("[data-ev-signup-row]");
+    var mineBox = el.querySelector("[data-ev-mine]");
+    row.hidden = mine;
+    mineBox.hidden = !mine;
+    var input = el.querySelector("[data-ev-name]");
+    if (authProfile && authToken){
+      input.hidden = true;
+    } else {
+      input.hidden = false;
+      if (document.activeElement !== input && !input.value)
+        input.value = storeGet("crownpile-name") || "";
+    }
+    var btn = el.querySelector("[data-ev-signup]");
+    btn.disabled = eventSignup.busy || full || closed;
+    btn.textContent = closed ? "SIGN-UPS CLOSED"
+      : full ? "TOURNAMENT FULL — " + eventSignup.cap + "/" + eventSignup.cap
+      : eventSignup.busy ? "SIGNING UP…" : "🏆 SIGN UP";
+    el.querySelector("[data-ev-withdraw]").disabled = eventSignup.busy;
+    el.querySelector("[data-ev-enter]").textContent =
+      now >= EVENT_START_MS ? "WATCH THE BRACKET" : "ENTER TOURNAMENT";
+  });
+}
+function enterEventTournament(){
+  if (tourney && tourney.active){ openTourneyLobby(); return; }
+  if (eventSignup.lobbyCode){
+    joinTournament(eventSignup.lobbyCode);
+    return;
+  }
+  showMenu("tourney");
+  var st = $("tourney-join-status");
+  if (st){
+    st.className = "menu-status";
+    st.textContent = Date.now() >= EVENT_CHECKIN_MS
+      ? "Enter the tournament code from the Discord to check in."
+      : "The lobby opens for check-in Saturday 7:30 PM EST — the code will be in the Discord. Sign up above to claim your spot.";
+  }
+}
+setInterval(function(){
+  var menuVisible = !$("overlay-start").hidden;
+  if (menuVisible && (!$("screen-main").hidden || !$("screen-tourney").hidden)){
+    renderEventCards(); /* countdown + list */
+  }
+}, 20000);
+setInterval(function(){
+  if (!$("overlay-start").hidden &&
+      (!$("screen-main").hidden || !$("screen-tourney").hidden))
+    fetchEventSignup();
+}, 15000);
+
+/* ---- bracket math (pure; harness-tested) ---- */
+/* [tourney-test:start] */
+function tourneyBracketSize(n){
+  var s = 2;
+  while (s < n) s *= 2;
+  return s;
+}
+function mulberry32(seed){
+  var a = seed >>> 0;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function seededShuffle(names, seed){
+  var rand = mulberry32(seed);
+  var out = names.slice();
+  for (var i = out.length - 1; i > 0; i--){
+    var j = Math.floor(rand() * (i + 1));
+    var t = out[i]; out[i] = out[j]; out[j] = t;
+  }
+  return out;
+}
+/* names = shuffled draw order. First `byes` names get a first-round bye,
+   each in its own match (never bye-vs-bye). Returns all matches for all
+   rounds; later rounds fill in as winners advance. */
+function buildBracket(names){
+  var n = names.length;
+  var size = tourneyBracketSize(Math.max(2, n));
+  var rounds = Math.round(Math.log(size) / Math.LN2);
+  var byes = size - n;
+  var matches = [];
+  var rest = names.slice(byes);
+  var ri = 0;
+  for (var slot = 0; slot < size / 2; slot++){
+    var m = { matchId: "r1m" + (slot + 1), round: 1, slot: slot,
+              a: null, b: null, winner: null, how: null, state: "waiting",
+              score: null, calledAt: 0, joinBy: 0, extended: false, reports: {} };
+    if (slot < byes){
+      m.a = names[slot];
+      m.winner = names[slot];
+      m.how = "bye";
+      m.state = "bye";
+    } else {
+      m.a = rest[ri++] || null;
+      m.b = rest[ri++] || null;
+    }
+    matches.push(m);
+  }
+  for (var r = 2; r <= rounds; r++){
+    for (var s2 = 0; s2 < size / Math.pow(2, r); s2++){
+      matches.push({ matchId: "r" + r + "m" + (s2 + 1), round: r, slot: s2,
+                     a: null, b: null, winner: null, how: null, state: "waiting",
+                     score: null, calledAt: 0, joinBy: 0, extended: false, reports: {} });
+    }
+  }
+  /* feed bye winners into round 2 right away */
+  matches.forEach(function(m){
+    if (m.state === "bye") feedWinner(matches, m);
+  });
+  return { size: size, rounds: rounds, byes: byes, matches: matches };
+}
+function feedWinner(matches, m){
+  if (!m.winner) return null;
+  var next = null;
+  matches.forEach(function(x){
+    if (x.round === m.round + 1 && x.slot === Math.floor(m.slot / 2)) next = x;
+  });
+  if (!next) return null; /* that was the final */
+  if (m.slot % 2 === 0) next.a = m.winner; else next.b = m.winner;
+  return next;
+}
+function roundLabel(round, totalRounds){
+  var fromEnd = totalRounds - round;
+  if (fromEnd === 0) return "Final";
+  if (fromEnd === 1) return "Semifinals";
+  if (fromEnd === 2) return "Quarterfinals";
+  return "Round " + round;
+}
+function roundTabLabel(round, totalRounds){
+  var fromEnd = totalRounds - round;
+  if (fromEnd === 0) return "F";
+  if (fromEnd === 1) return "SF";
+  if (fromEnd === 2) return "QF";
+  return "R" + round;
+}
+/* [tourney-test:end] */
+if (typeof window !== "undefined")
+  window.CrownTourney = { buildBracket: buildBracket, seededShuffle: seededShuffle,
+                          bracketSize: tourneyBracketSize, parseSignupData: parseSignupData };
+
+/* ---- tournament lobby state ---- */
+var tourney = null;       /* full lobby state (coordinator-authoritative) */
+var tNet = { ws: null, id: null, code: null, isCoord: false, connected: false,
+             intentional: false, keepalive: null, reconnects: 0, coordPeerId: null };
+var myTourneyName = "";
+var tourneyMatch = null;  /* my live match sub-room context */
+var tourneyReturnPending = false;
+var tourneyChat = [];
+var tourneyTabRound = 1;
+var tourneyTickTimer = null;
+var pendingCall = null;   /* t-call addressed to me, not yet acted on */
+var tourneyCreateOpts = { cap: 8, playing: true, isPublic: true, scheduledAt: 0 };
+
+function tourneyDisplayName(){
+  if (authProfile && authToken) return authProfile.username;
+  var typed = "";
+  Array.prototype.forEach.call(document.querySelectorAll(".name-input"), function(input){
+    if (!typed && input.value.trim()) typed = input.value;
+  });
+  return cleanName(typed || storeGet("crownpile-name") || myName);
+}
+function tSend(data){ 
+  if (tNet.ws && tNet.ws.readyState === 1){
+    try{ tNet.ws.send(JSON.stringify({ type: "build12:msg", data: data })); }catch(e){}
+  }
+}
+function tourneyEntrant(name){
+  if (!tourney || !name) return null;
+  var lower = String(name).toLowerCase();
+  return tourney.entrants.filter(function(e){ return e.name.toLowerCase() === lower; })[0] ||
+         tourney.reserves.filter(function(e){ return e.name.toLowerCase() === lower; })[0] || null;
+}
+function myEntrant(){ return tourneyEntrant(myTourneyName); }
+function persistTourney(){
+  if (tourney && tourney.code)
+    storeSet("crownpile-tourney-" + tourney.code, JSON.stringify(tourney));
+}
+function tourneyNotice(text, broadcast){
+  tourneyChat.push({ system: true, text: text, ts: Date.now() });
+  if (tourneyChat.length > 100) tourneyChat = tourneyChat.slice(-100);
+  renderTourneyChat();
+  if (broadcast && tNet.isCoord) tSend({ kind: "t-notice", text: text });
+}
+function broadcastTourneyState(){
+  if (!tNet.isCoord || !tourney) return;
+  persistTourney();
+  var safe = JSON.parse(JSON.stringify(tourney));
+  safe.bracket.forEach(function(m){ delete m.pass; }); /* match passwords never broadcast */
+  tSend({ kind: "t-state", state: safe });
+  renderTourneyLobby();
+}
+function openTourneyLobby(){
+  $("overlay-start").hidden = true;
+  $("overlay-tourney").hidden = false;
+  renderTourneyLobby();
+}
+function closeTourneyLobby(){
+  $("overlay-tourney").hidden = true;
+}
+
+/* ---- connect / create / join the lobby room ---- */
+function createTournament(){
+  var name = String($("input-tourney-name").value || "").trim().slice(0, 40) || "Crown Tournament";
+  var prize = String($("input-tourney-prize").value || "").trim().slice(0, 90);
+  if (!prize && /saturday/i.test(name)) prize = EVENT_PRIZE;
+  var when = 0;
+  if (tourneyCreateOpts.scheduledAt === -1){
+    var v = $("input-tourney-when").value;
+    when = v ? Date.parse(v) : 0;
+    if (!when || isNaN(when)){
+      tourneyScreenStatus("create", "Pick the scheduled start time first.", true);
+      return;
+    }
+  }
+  tourneyConnect(null, { name: name, prize: prize, cap: tourneyCreateOpts.cap,
+    playing: tourneyCreateOpts.playing, isPublic: tourneyCreateOpts.isPublic,
+    scheduledAt: when });
+}
+function joinTournament(code){
+  code = cleanCode(code);
+  if (code.length !== 5){
+    tourneyScreenStatus("join", "Enter the 5-letter tournament code.", true);
+    return;
+  }
+  tourneyConnect(code, null);
+}
+function tourneyScreenStatus(which, text, isError){
+  var el = $(which === "create" ? "tourney-create-status" : "tourney-join-status");
+  if (!el) return;
+  el.textContent = text || "";
+  el.className = "menu-status" + (isError ? " error" : "");
+}
+function tourneyConnect(code, createOpts, isReconnect){
+  myTourneyName = tourneyDisplayName();
+  if (!isReconnect){
+    tourneyChat = [];
+    pendingCall = null;
+  }
+  tNet.intentional = false;
+  tNet.code = code || tNet.code;
+  var statusWhich = createOpts ? "create" : "join";
+  if (!isReconnect)
+    tourneyScreenStatus(statusWhich,
+      code ? "Joining tournament " + code + "…" : "Creating your tournament…");
+  var url = WS_URL + "?name=" + encodeURIComponent(myTourneyName) + "&tourney=1";
+  if (code) url += "&room=" + encodeURIComponent(code);
+  else url += "&public=" + (createOpts.isPublic ? "1" : "0") +
+              "&max=40&stock=20&timer=60";
+  if (authToken) url += "&token=" + encodeURIComponent(authToken);
+  var ws;
+  try{ ws = new WebSocket(url); }
+  catch(e){
+    tourneyScreenStatus(statusWhich, "Couldn't open a connection to the game server.", true);
+    return;
+  }
+  tNet.ws = ws;
+  tNet.pendingCreate = createOpts || null;
+  var welcomed = false;
+  var wakeTimer = setTimeout(function(){
+    if (!welcomed && !isReconnect)
+      tourneyScreenStatus(statusWhich, "Waking the server… this can take up to a minute.");
+  }, WAKE_HINT_MS);
+  ws.onmessage = function(ev){
+    if (tNet.ws !== ws) return;
+    var msg;
+    try{ msg = JSON.parse(ev.data); }catch(e){ return; }
+    if (!msg || !msg.type) return;
+    if (msg.type === "build12:ping"){
+      try{ ws.send(JSON.stringify({ type: "build12:pong" })); }catch(e){}
+      return;
+    }
+    if (msg.type === "build12:error"){
+      welcomed = true;
+      clearTimeout(wakeTimer);
+      tNet.intentional = true;
+      var texts = {
+        ROOM_NOT_FOUND: "That tournament code doesn't exist. Check the code and try again.",
+        ROOM_FULL: "That tournament lobby is full.",
+        SERVER_FULL: "Server is full right now, try again in a bit."
+      };
+      var text = texts[msg.code] || "The server turned the connection away (" + (msg.code || "error") + ").";
+      if (tourney && tourney.active) toast(text, true);
+      else tourneyScreenStatus(statusWhich, text, true);
+      try{ ws.close(); }catch(e){}
+      return;
+    }
+    if (msg.type === "build12:welcome"){
+      welcomed = true;
+      clearTimeout(wakeTimer);
+      onTourneyWelcome(msg, isReconnect);
+      return;
+    }
+    if (msg.type === "build12:peer-joined"){ onTourneyPeerJoined(msg); return; }
+    if (msg.type === "build12:peer-left"){ onTourneyPeerLeft(msg); return; }
+    if (msg.type === "build12:msg"){ onTourneyData(msg.from, msg.data || {}); return; }
+  };
+  ws.onclose = function(){
+    if (tNet.ws !== ws) return;
+    clearInterval(tNet.keepalive);
+    tNet.connected = false;
+    tNet.ws = null;
+    if (tNet.intentional) return;
+    if (!welcomed){
+      if (!isReconnect)
+        tourneyScreenStatus(statusWhich,
+          "Couldn't reach the game server. It may be waking up — try again in a moment.", true);
+      return;
+    }
+    /* dropped from a live lobby: reconnect to the same room */
+    if (tourney && tourney.active && tNet.code && tNet.reconnects < 5){
+      tNet.reconnects++;
+      toast("Tournament connection dropped — reconnecting…");
+      setTimeout(function(){
+        if (!tNet.connected && !tNet.intentional && tourney && tourney.active)
+          tourneyConnect(tNet.code, null, true);
+      }, 1500 * tNet.reconnects);
+    } else if (tourney && tourney.active){
+      toast("Lost the tournament lobby connection.", true);
+    }
+  };
+  ws.onerror = function(){ /* onclose follows */ };
+}
+function onTourneyWelcome(msg, isReconnect){
+  tNet.connected = true;
+  tNet.reconnects = 0;
+  tNet.id = msg.id;
+  tNet.code = msg.room;
+  clearInterval(tNet.keepalive);
+  tNet.keepalive = setInterval(function(){ tSend({ kind: "hb" }); }, 25000);
+  var create = tNet.pendingCreate;
+  tNet.pendingCreate = null;
+  if (msg.host && create){
+    /* I created it: I coordinate */
+    tNet.isCoord = true;
+    tNet.coordPeerId = msg.id;
+    tourney = {
+      active: true, code: msg.room, epoch: 1, status: "checkin",
+      name: create.name, cap: create.cap, prize: create.prize || "",
+      isPublic: !!create.isPublic, scheduledAt: create.scheduledAt || 0,
+      coordName: myTourneyName, coordPlaying: !!create.playing,
+      entrants: [], reserves: [], spectators: [],
+      bracket: [], bracketSize: 0, totalRounds: 0, currentRound: 0,
+      seed: 0, order: [], champion: null, championPath: []
+    };
+    if (create.playing)
+      tourney.entrants.push(newEntrant(msg.id, myTourneyName, true));
+    tourneyNotice("🏆 " + tourney.name + " created — share code " + msg.room +
+      " so players can join. Check in when you're ready!", false);
+    persistTourney();
+    openTourneyLobby();
+    playSound("play");
+    startTourneyTicker();
+    return;
+  }
+  if (msg.host && !create && tourney && tourney.active && tourney.code === msg.room){
+    /* room re-formed around me after a drop: reclaim coordinator */
+    tNet.isCoord = true;
+    tNet.coordPeerId = msg.id;
+    tourney.epoch++;
+    var mine = myEntrant();
+    if (mine){ mine.peerId = msg.id; mine.present = true; }
+    tourneyNotice("Coordinator reconnected — tournament continues.", true);
+    broadcastTourneyState();
+    startTourneyTicker();
+    return;
+  }
+  /* joining (or rejoining) someone else's lobby */
+  var wasCoord = tNet.isCoord;
+  tNet.isCoord = false;
+  var peers = msg.peers || [];
+  var hostPeer = peers.filter(function(p){ return p.host; })[0] || peers[0];
+  tNet.coordPeerId = hostPeer ? hostPeer.id : null;
+  if (!tourney || tourney.code !== msg.room){
+    var saved = null;
+    try{ saved = JSON.parse(storeGet("crownpile-tourney-" + msg.room) || "null"); }catch(e){}
+    tourney = saved && saved.code === msg.room ? saved : {
+      active: true, code: msg.room, epoch: 0, status: "checkin", name: "Tournament",
+      cap: 25, prize: "", entrants: [], reserves: [], spectators: [],
+      bracket: [], bracketSize: 0, totalRounds: 0, currentRound: 0,
+      seed: 0, order: [], champion: null, championPath: []
+    };
+    tourney.active = true;
+  }
+  tSend({ kind: "t-join", name: myTourneyName,
+          account: (authProfile && authToken) ? authProfile.username : null,
+          wins: (authProfile && authToken) ? (authProfile.wins | 0) : null,
+          losses: (authProfile && authToken) ? (authProfile.losses | 0) : null,
+          wasCoord: !!wasCoord, epoch: tourney.epoch || 0 });
+  openTourneyLobby();
+  startTourneyTicker();
+  if (!isReconnect) playSound("play");
+}
+function newEntrant(peerId, name, checkedIn){
+  return { peerId: peerId, name: name, account: null, wins: null, losses: null,
+           checkedIn: !!checkedIn, alive: true, present: true, seed: 0,
+           joinedAt: Date.now(), gone: false };
+}
+function leaveTournament(){
+  if (tNet.connected) tSend({ kind: "t-leave" });
+  tNet.intentional = true;
+  clearInterval(tNet.keepalive);
+  stopTourneyTicker();
+  if (tNet.ws){ try{ tNet.ws.close(); }catch(e){} }
+  tNet.ws = null; tNet.id = null; tNet.code = null;
+  tNet.isCoord = false; tNet.connected = false; tNet.coordPeerId = null;
+  tourney = null;
+  pendingCall = null;
+  closeTourneyLobby();
+  showMenu("tourney");
+}
+function onTourneyPeerJoined(msg){
+  /* coordinator learns who it is from their t-join; nothing to do here */
+}
+function onTourneyPeerLeft(msg){
+  if (!tourney) return;
+  if (tNet.isCoord){
+    var e = tourney.entrants.concat(tourney.reserves)
+      .filter(function(x){ return x.peerId === msg.id; })[0];
+    if (e){
+      e.present = false;
+      tourneyNotice(e.name + " disconnected from the lobby.", true);
+      broadcastTourneyState();
+    }
+    var si = tourney.spectators.findIndex(function(s){ return s.peerId === msg.id; });
+    if (si !== -1){ tourney.spectators.splice(si, 1); broadcastTourneyState(); }
+    return;
+  }
+  if (msg.id && msg.id === tNet.coordPeerId){
+    /* coordinator dropped: longest-present checked-in entrant promotes */
+    var candidates = tourney.entrants.filter(function(x){
+      return x.present && x.checkedIn && x.name !== tourney.coordName;
+    }).sort(function(a, b){ return a.joinedAt - b.joinedAt; });
+    var iAmNext = candidates.length && candidates[0].name === myTourneyName;
+    var coordEntrant = tourneyEntrant(tourney.coordName);
+    if (coordEntrant) coordEntrant.present = false;
+    if (iAmNext){
+      tNet.isCoord = true;
+      tNet.coordPeerId = tNet.id;
+      tourney.epoch = (tourney.epoch || 1) + 1;
+      tourney.coordName = myTourneyName;
+      tourneyNotice("👑 Coordinator disconnected — " + myTourneyName +
+        " takes over running the tournament. Bracket is safe.", true);
+      broadcastTourneyState();
+      startTourneyTicker();
+      toast("You're now running the tournament 👑");
+    } else {
+      tourneyNotice("Coordinator disconnected — waiting for the next player to take over…", false);
+      renderTourneyLobby();
+    }
+  }
+}
+
+/* ---- lobby protocol ---- */
+function onTourneyData(from, data){
+  if (!data || !data.kind || data.kind === "hb") return;
+  if (data.to && data.to !== tNet.id) return; /* targeted: not for me */
+  if (tNet.isCoord){
+    coordOnData(from, data);
+    return;
+  }
+  switch (data.kind){
+    case "t-state":
+      if (data.state && (data.state.epoch || 0) >= (tourney ? tourney.epoch || 0 : 0)){
+        tourney = data.state;
+        tourney.active = true;
+        tNet.coordPeerId = from;
+        persistTourney();
+        renderTourneyLobby();
+      }
+      break;
+    case "t-welcome":
+      if (data.yourName) myTourneyName = data.yourName;
+      break;
+    case "t-draw":
+      tourneyNotice("🎲 Draw done — bracket is up. Good luck!", false);
+      playSound("shuffle");
+      break;
+    case "t-call":
+      onMatchCall(data);
+      break;
+    case "t-matchroom":
+      onMatchRoomReady(data);
+      break;
+    case "t-advance":
+      tourneyNotice("👑 " + data.winner + " advances" +
+        (data.how === "walkover" ? " by walkover." :
+         data.how === "forfeit" ? " by forfeit." : "."), false);
+      break;
+    case "t-champion":
+      onChampionAnnounced(data);
+      break;
+    case "t-notice":
+      tourneyNotice(String(data.text || "").slice(0, 300), false);
+      break;
+    case "t-chat-msg":
+      tourneyChat.push({ name: cleanName(data.name), text: String(data.text || "").slice(0, 200),
+                         ts: data.ts || Date.now(), self: data.fromPeerId === tNet.id });
+      if (tourneyChat.length > 100) tourneyChat = tourneyChat.slice(-100);
+      renderTourneyChat();
+      break;
+    case "t-remove":
+      toast("You were removed from the tournament" +
+        (data.reason ? " — " + data.reason : "") + ".", true);
+      leaveTournament();
+      break;
+  }
+}
+function uniqueTourneyName(name){
+  var taken = tourney.entrants.concat(tourney.reserves, tourney.spectators)
+    .map(function(x){ return x.name.toLowerCase(); });
+  if (taken.indexOf(name.toLowerCase()) === -1) return name;
+  for (var n = 2; n < 50; n++){
+    var c = name + " (" + n + ")";
+    if (taken.indexOf(c.toLowerCase()) === -1) return c;
+  }
+  return name;
+}
+function coordOnData(from, data){
+  if (!tourney) return;
+  switch (data.kind){
+    case "t-join": coordOnJoin(from, data); break;
+    case "t-checkin": {
+      var e = tourney.entrants.concat(tourney.reserves)
+        .filter(function(x){ return x.peerId === from; })[0];
+      if (e && tourney.status === "checkin"){
+        e.checkedIn = !!data.ready;
+        tourneyNotice(e.name + (e.checkedIn ? " checked in ✓" : " is not ready."), true);
+        broadcastTourneyState();
+      }
+      break;
+    }
+    case "t-leave": coordOnLeave(from); break;
+    case "t-result": coordOnResult(from, data); break;
+    case "t-score": {
+      var m = tourney.bracket.filter(function(x){ return x.matchId === data.matchId; })[0];
+      if (m && m.state === "live"){
+        m.score = { a: data.aStock | 0, b: data.bStock | 0 };
+        broadcastTourneyState();
+      }
+      break;
+    }
+    case "t-matchstarted": {
+      var m2 = tourney.bracket.filter(function(x){ return x.matchId === data.matchId; })[0];
+      if (m2 && (m2.state === "called" || m2.state === "waiting")){
+        m2.state = "live";
+        tourneyNotice("⚔️ " + m2.a + " vs " + m2.b + " is LIVE.", true);
+        broadcastTourneyState();
+      }
+      break;
+    }
+    case "t-waiting": {
+      var m3 = tourney.bracket.filter(function(x){ return x.matchId === data.matchId; })[0];
+      if (m3) m3.bWaiting = true;
+      break;
+    }
+    case "t-matchroom": {
+      var m4 = tourney.bracket.filter(function(x){ return x.matchId === data.matchId; })[0];
+      if (m4) m4.roomOpened = true;
+      break;
+    }
+    case "t-chat": {
+      var sender = tourney.entrants.concat(tourney.reserves, tourney.spectators)
+        .filter(function(x){ return x.peerId === from; })[0];
+      var text = String(data.text || "").trim().slice(0, 200);
+      if (sender && text){
+        var msg = { kind: "t-chat-msg", name: sender.name, text: text,
+                    ts: Date.now(), fromPeerId: from };
+        tourneyChat.push({ name: sender.name, text: text, ts: msg.ts, self: false });
+        renderTourneyChat();
+        tSend(msg);
+      }
+      break;
+    }
+  }
+}
+function coordOnJoin(from, data){
+  var name = cleanName(data.name);
+  var existing = tourney.entrants.concat(tourney.reserves)
+    .filter(function(x){ return x.name.toLowerCase() === name.toLowerCase(); })[0];
+  if (existing && !existing.present){
+    /* reconnect reclaiming their spot */
+    existing.peerId = from;
+    existing.present = true;
+    existing.gone = false;
+    if (data.account){ existing.account = data.account; existing.wins = data.wins; existing.losses = data.losses; }
+    tSend({ kind: "t-welcome", to: from, yourName: existing.name });
+    tourneyNotice(existing.name + " reconnected to the lobby.", true);
+    broadcastTourneyState();
+    return;
+  }
+  if (existing && existing.peerId === from){
+    tSend({ kind: "t-welcome", to: from, yourName: existing.name });
+    broadcastTourneyState();
+    return;
+  }
+  var finalName = uniqueTourneyName(name);
+  var entrant = newEntrant(from, finalName, false);
+  entrant.account = data.account || null;
+  entrant.wins = data.account ? (data.wins | 0) : null;
+  entrant.losses = data.account ? (data.losses | 0) : null;
+  if (tourney.status !== "checkin"){
+    tourney.spectators.push({ peerId: from, name: finalName });
+    tSend({ kind: "t-welcome", to: from, yourName: finalName });
+    tourneyNotice(finalName + " joined as a spectator.", true);
+  } else if (tourney.entrants.length < tourney.cap){
+    tourney.entrants.push(entrant);
+    tSend({ kind: "t-welcome", to: from, yourName: finalName });
+    tourneyNotice(finalName + " entered the tournament (" +
+      tourney.entrants.length + "/" + tourney.cap + ").", true);
+  } else {
+    tourney.reserves.push(entrant);
+    tSend({ kind: "t-welcome", to: from, yourName: finalName });
+    tourneyNotice(finalName + " joined as reserve #" + tourney.reserves.length +
+      " — first in if a spot opens.", true);
+  }
+  broadcastTourneyState();
+}
+function promoteReserve(){
+  if (tourney.status !== "checkin") return;
+  while (tourney.entrants.length < tourney.cap && tourney.reserves.length){
+    var r = tourney.reserves.shift();
+    tourney.entrants.push(r);
+    tourneyNotice("🎉 " + r.name + " moves up from reserves into the tournament!", true);
+  }
+}
+function coordOnLeave(from){
+  var idx = tourney.entrants.findIndex(function(x){ return x.peerId === from; });
+  if (idx !== -1){
+    var e = tourney.entrants[idx];
+    if (tourney.status === "checkin"){
+      tourney.entrants.splice(idx, 1);
+      tourneyNotice(e.name + " left the tournament.", true);
+      promoteReserve();
+    } else {
+      e.present = false;
+      e.gone = true;
+      tourneyNotice(e.name + " left the tournament — their remaining matches are walkovers.", true);
+      forfeitGonePlayer(e.name);
+    }
+    broadcastTourneyState();
+    return;
+  }
+  var ri = tourney.reserves.findIndex(function(x){ return x.peerId === from; });
+  if (ri !== -1){
+    tourneyNotice(tourney.reserves[ri].name + " left the reserves.", true);
+    tourney.reserves.splice(ri, 1);
+    broadcastTourneyState();
+    return;
+  }
+  var si = tourney.spectators.findIndex(function(x){ return x.peerId === from; });
+  if (si !== -1){ tourney.spectators.splice(si, 1); broadcastTourneyState(); }
+}
+function forfeitGonePlayer(name){
+  tourney.bracket.forEach(function(m){
+    if (m.winner || m.round !== tourney.currentRound) return;
+    if (m.a === name && m.b) advanceWinner(m, m.b, "walkover");
+    else if (m.b === name && m.a) advanceWinner(m, m.a, "walkover");
+  });
+  checkRoundComplete();
+}
+
+/* ---- lock & draw ---- */
+function lockAndDraw(){
+  if (!tNet.isCoord || !tourney || tourney.status !== "checkin") return;
+  var participants = tourney.entrants.filter(function(e){ return e.checkedIn; });
+  /* fill any open spots from checked-in reserves, in order */
+  tourney.reserves.forEach(function(r){
+    if (r.checkedIn && participants.length < tourney.cap) participants.push(r);
+  });
+  if (participants.length < 2){
+    toast("Need at least 2 checked-in players to draw the bracket.", true);
+    return;
+  }
+  var notIn = tourney.entrants.filter(function(e){ return !e.checkedIn; });
+  notIn.forEach(function(e){
+    tourney.spectators.push({ peerId: e.peerId, name: e.name });
+  });
+  tourney.entrants = participants;
+  tourney.reserves = tourney.reserves.filter(function(r){
+    return participants.indexOf(r) === -1;
+  });
+  tourney.reserves.forEach(function(r){
+    tourney.spectators.push({ peerId: r.peerId, name: r.name });
+  });
+  tourney.reserves = [];
+  var seed = (Date.now() % 2147483647) | 0;
+  var order = seededShuffle(participants.map(function(e){ return e.name; }), seed);
+  tourney.seed = seed;
+  tourney.order = order;
+  order.forEach(function(name, i){
+    var e = tourneyEntrant(name);
+    if (e){ e.seed = i + 1; e.alive = true; }
+  });
+  var built = buildBracket(order);
+  tourney.bracket = built.matches;
+  tourney.bracketSize = built.size;
+  tourney.totalRounds = built.rounds;
+  tourney.currentRound = 1;
+  tourney.status = "live";
+  tourneyTabRound = 1;
+  tSend({ kind: "t-draw", seed: seed, order: order });
+  tourneyNotice("🔒 Locked! " + participants.length + " players, " +
+    built.byes + " first-round bye" + (built.byes === 1 ? "" : "s") +
+    ". Round 1 matches are being called — good luck!", true);
+  broadcastTourneyState();
+  callCurrentRoundMatches();
+}
+function matchById(id){
+  return tourney ? tourney.bracket.filter(function(m){ return m.matchId === id; })[0] : null;
+}
+function callCurrentRoundMatches(){
+  if (!tNet.isCoord || !tourney || tourney.status !== "live") return;
+  var changed = false;
+  tourney.bracket.forEach(function(m){
+    if (m.round !== tourney.currentRound || m.winner || m.state !== "waiting") return;
+    if (!m.a || !m.b) return;
+    var ea = tourneyEntrant(m.a), eb = tourneyEntrant(m.b);
+    if (ea && ea.gone && !(eb && eb.gone)){ advanceWinner(m, m.b, "walkover"); changed = true; return; }
+    if (eb && eb.gone && !(ea && ea.gone)){ advanceWinner(m, m.a, "walkover"); changed = true; return; }
+    m.state = "called";
+    m.calledAt = Date.now();
+    m.joinBy = m.calledAt + 60000;
+    m.pass = String(1000 + Math.floor(Math.random() * 9000));
+    m.roomOpened = false;
+    m.bWaiting = false;
+    changed = true;
+    tourneyNotice("📣 Match called: " + m.a + " vs " + m.b +
+      " — 2 minutes to join your match!", true);
+    [ea, eb].forEach(function(e){
+      if (e && e.peerId && e.present)
+        tSend({ kind: "t-call", to: e.peerId, matchId: m.matchId,
+                a: m.a, b: m.b, pass: m.pass, joinBy: m.joinBy,
+                tourneyCode: tourney.code });
+    });
+    /* coordinator playing in this match gets the call locally */
+    if (m.a === myTourneyName || m.b === myTourneyName)
+      onMatchCall({ matchId: m.matchId, a: m.a, b: m.b, pass: m.pass,
+                    joinBy: m.joinBy, tourneyCode: tourney.code });
+  });
+  if (changed) broadcastTourneyState();
+  checkRoundComplete();
+}
+function advanceWinner(m, winner, how){
+  if (m.winner) return;
+  m.winner = winner;
+  m.how = how || "played";
+  m.state = "done";
+  var loser = m.a === winner ? m.b : m.a;
+  var loserE = loser ? tourneyEntrant(loser) : null;
+  if (loserE) loserE.alive = false;
+  feedWinner(tourney.bracket, m);
+  tSend({ kind: "t-advance", matchId: m.matchId, winner: winner, how: m.how });
+  tourneyNotice("👑 " + winner + " advances" +
+    (m.how === "walkover" ? " by walkover." :
+     m.how === "forfeit" ? " by forfeit." :
+     loser ? " — beat " + loser + "." : "."), false); /* t-advance tells the lobby */
+}
+function checkRoundComplete(){
+  if (!tNet.isCoord || !tourney || tourney.status !== "live") return;
+  var roundMatches = tourney.bracket.filter(function(m){
+    return m.round === tourney.currentRound;
+  });
+  if (!roundMatches.length || !roundMatches.every(function(m){ return !!m.winner; })) return;
+  if (tourney.currentRound >= tourney.totalRounds){
+    var final = roundMatches[0];
+    crownChampion(final.winner);
+    return;
+  }
+  tourney.currentRound++;
+  tourneyTabRound = tourney.currentRound;
+  tourneyNotice("🏆 " + roundLabel(tourney.currentRound, tourney.totalRounds) +
+    " — matches being called!", true);
+  broadcastTourneyState();
+  callCurrentRoundMatches();
+}
+function championPathFor(name){
+  return tourney.bracket
+    .filter(function(m){ return m.winner === name; })
+    .sort(function(x, y){ return x.round - y.round; })
+    .map(function(m){
+      return { round: roundLabel(m.round, tourney.totalRounds),
+               opp: m.how === "bye" ? "BYE" : (m.a === name ? m.b : m.a),
+               how: m.how };
+    });
+}
+function crownChampion(name){
+  tourney.status = "complete";
+  tourney.champion = name;
+  tourney.championPath = championPathFor(name);
+  var e = tourneyEntrant(name);
+  if (e) e.alive = true;
+  tSend({ kind: "t-champion", name: name, path: tourney.championPath,
+          prize: tourney.prize, tourneyName: tourney.name });
+  tourneyNotice("👑🏆 " + name + " is the " + tourney.name + " CHAMPION!", true);
+  broadcastTourneyState();
+  onChampionAnnounced({ name: name, path: tourney.championPath });
+}
+function onChampionAnnounced(data){
+  playSound("win");
+  if (!$("overlay-tourney").hidden){
+    var box = $("tourney-champion");
+    if (box) burstAt(box, 64, 210);
+  } else {
+    toast("👑🏆 " + data.name + " won the tournament!");
+  }
+  renderTourneyLobby();
+}
+function coordOnResult(from, data){
+  var m = matchById(data.matchId);
+  if (!m || m.winner) return;
+  var reporter = tourney.entrants.filter(function(x){ return x.peerId === from; })[0];
+  var reporterName = reporter ? reporter.name : data.reporterName;
+  if (reporterName !== m.a && reporterName !== m.b) return;
+  if (data.winnerName !== m.a && data.winnerName !== m.b) return;
+  m.reports = m.reports || {};
+  m.reports[reporterName] = { winner: data.winnerName, how: data.how || "played",
+                              at: Date.now(), durationMs: data.durationMs || 0 };
+  var claims = Object.keys(m.reports).map(function(k){ return m.reports[k].winner; });
+  var unique = claims.filter(function(v, i){ return claims.indexOf(v) === i; });
+  if (unique.length > 1){
+    m.state = "disputed";
+    tourneyNotice("⚠️ Conflicting results for " + m.a + " vs " + m.b +
+      " — organizer to decide.", true);
+    broadcastTourneyState();
+    return;
+  }
+  if (claims.length >= 2){
+    advanceWinner(m, unique[0], m.reports[reporterName].how);
+    broadcastTourneyState();
+    checkRoundComplete();
+  } else {
+    /* one report in: confirm shortly unless the other player disputes */
+    m.pendingSince = Date.now();
+    broadcastTourneyState();
+  }
+}
+function resolveDispute(matchId, winner){
+  if (!tNet.isCoord) return;
+  var m = matchById(matchId);
+  if (!m || m.winner) return;
+  tourneyNotice("⚖️ Organizer ruling: " + winner + " wins " + m.a + " vs " + m.b + ".", true);
+  advanceWinner(m, winner, "played");
+  broadcastTourneyState();
+  checkRoundComplete();
+}
+function extendMatch(matchId){
+  if (!tNet.isCoord) return;
+  var m = matchById(matchId);
+  if (!m || m.winner || m.extended) return;
+  m.extended = true;
+  m.joinBy = Date.now() + 120000;
+  tourneyNotice("⏱ " + m.a + " vs " + m.b + " gets 2 more minutes to start.", true);
+  broadcastTourneyState();
+}
+function coordinatorAdvance(matchId, winner){
+  if (!tNet.isCoord) return;
+  var m = matchById(matchId);
+  if (!m || m.winner) return;
+  advanceWinner(m, winner, "walkover");
+  broadcastTourneyState();
+  checkRoundComplete();
+}
+/* coordinator clock: walkovers + single-report confirmation */
+function startTourneyTicker(){
+  stopTourneyTicker();
+  tourneyTickTimer = setInterval(function(){
+    if (!tourney || !tourney.active) return;
+    if (!$("overlay-tourney").hidden && tourney.status === "live")
+      renderTourneyBracket(); /* join countdowns */
+    if (!tNet.isCoord || tourney.status !== "live") return;
+    var now = Date.now();
+    var changed = false;
+    tourney.bracket.forEach(function(m){
+      if (m.winner) return;
+      if (m.pendingSince && now - m.pendingSince > 10000 &&
+          m.reports && Object.keys(m.reports).length === 1){
+        var rep = m.reports[Object.keys(m.reports)[0]];
+        m.pendingSince = 0;
+        advanceWinner(m, rep.winner, rep.how);
+        changed = true;
+        return;
+      }
+      if (m.state === "called" && now > m.joinBy + 60000){
+        /* 60s to join + 60s grace, match never started */
+        if (m.roomOpened && !m.bWaiting){
+          advanceWinner(m, m.a, "walkover"); /* host opened, guest never came */
+          changed = true;
+        } else if (m.bWaiting && !m.roomOpened){
+          advanceWinner(m, m.b, "walkover"); /* guest waited, host never opened */
+          changed = true;
+        } else if (!m.roomOpened && !m.bWaiting && !m.noShowHeld){
+          m.noShowHeld = true;
+          tourneyNotice("⚠️ Neither " + m.a + " nor " + m.b +
+            " showed for their match — organizer to award it.", true);
+          changed = true;
+        }
+      }
+    });
+    if (changed){
+      broadcastTourneyState();
+      checkRoundComplete();
+    }
+  }, 1000);
+}
+function stopTourneyTicker(){
+  if (tourneyTickTimer){ clearInterval(tourneyTickTimer); tourneyTickTimer = null; }
+}
+function runItBack(){
+  if (!tNet.isCoord || !tourney) return;
+  tourney.status = "checkin";
+  tourney.bracket = [];
+  tourney.bracketSize = 0;
+  tourney.totalRounds = 0;
+  tourney.currentRound = 0;
+  tourney.champion = null;
+  tourney.championPath = [];
+  tourney.seed = 0;
+  tourney.order = [];
+  tourney.epoch++;
+  /* everyone present is back in the pool; spectators rejoin as entrants */
+  tourney.spectators.forEach(function(s){
+    if (tourney.entrants.length < tourney.cap &&
+        !tourney.entrants.some(function(e){ return e.name === s.name; })){
+      var e = newEntrant(s.peerId, s.name, false);
+      tourney.entrants.push(e);
+    }
+  });
+  tourney.spectators = tourney.spectators.filter(function(s){
+    return !tourney.entrants.some(function(e){ return e.name === s.name; });
+  });
+  tourney.entrants.forEach(function(e){
+    e.checkedIn = e.name === myTourneyName && tourney.coordPlaying;
+    e.alive = true; e.seed = 0; e.gone = false;
+  });
+  tourneyNotice("↻ Run it back! Check in again for the next bracket.", true);
+  broadcastTourneyState();
+}
+
+/* ---- playing a tournament match (private 2-player sub-room) ---- */
+function onMatchCall(data){
+  if (data.a !== myTourneyName && data.b !== myTourneyName) return;
+  pendingCall = data;
+  playSound("turn");
+  var opp = data.a === myTourneyName ? data.b : data.a;
+  toast("📣 Your tournament match vs " + opp + " is called — joining now!");
+  tourneyNotice("📣 Your match vs " + opp + " is called!", false);
+  setTimeout(function(){
+    if (pendingCall && pendingCall.matchId === data.matchId) playPendingMatch();
+  }, 900);
+  renderTourneyLobby();
+}
+function playPendingMatch(){
+  if (!pendingCall) return;
+  if (net.connected && tourneyMatch && tourneyMatch.matchId === pendingCall.matchId) return;
+  var call = pendingCall;
+  var iAmHost = call.a === myTourneyName;
+  tourneyMatch = {
+    matchId: call.matchId, tourneyCode: call.tourneyCode || (tourney && tourney.code),
+    a: call.a, b: call.b, myName: myTourneyName,
+    oppName: iAmHost ? call.b : call.a, role: iAmHost ? "host" : "guest",
+    pass: call.pass, reported: false, roomSent: false, startedAt: 0,
+    forfeitHow: null, scoreTimer: null
+  };
+  closeTourneyLobby();
+  if (iAmHost){
+    connect(null, false, { origin: "tourney",
+      create: { isPublic: false, maxPlayers: 2, stock: 20, fillCpu: false,
+                cpuDiff: "normal", turnTimer: 60, pass: call.pass } });
+  } else {
+    if (tNet.isCoord){
+      var wm = matchById(call.matchId);
+      if (wm) wm.bWaiting = true;
+    } else tSend({ kind: "t-waiting", matchId: call.matchId });
+    showConn("Tournament Match", "Waiting for " + call.a + " to open the match room…",
+      { spinner: true, cancel: "Back to Tournament" });
+    /* if the room-ready message beat us here, join straight away */
+    if (pendingCall.roomCode) joinTourneyMatchRoom(pendingCall.roomCode);
+  }
+}
+function onMatchRoomReady(data){
+  if (!pendingCall || data.matchId !== pendingCall.matchId) return;
+  if (!data.roomCode) return;
+  pendingCall.roomCode = data.roomCode;
+  if (tourneyMatch && tourneyMatch.role === "guest" && !net.connected)
+    joinTourneyMatchRoom(data.roomCode);
+}
+function joinTourneyMatchRoom(roomCode){
+  if (!tourneyMatch) return;
+  hideConn();
+  connect(roomCode, false, { origin: "tourney", pass: tourneyMatch.pass, attempts: 0 });
+}
+/* called from onWelcome once the match room exists / I've joined it */
+function tourneyMatchWelcomed(){
+  if (!tourneyMatch) return;
+  if (tourneyMatch.role === "host" && !tourneyMatch.roomSent){
+    tourneyMatch.roomSent = true;
+    var opp = tourneyEntrant(tourneyMatch.b);
+    if (opp && opp.peerId)
+      tSend({ kind: "t-matchroom", to: opp.peerId, matchId: tourneyMatch.matchId,
+              roomCode: net.room });
+    tSend({ kind: "t-matchroom", matchId: tourneyMatch.matchId }); /* no code: coordinator only needs "room opened" */
+    toast("⚔️ Match room open — waiting for " + tourneyMatch.b + " to join…");
+  }
+  if (tourneyMatch.role === "guest"){
+    sendRelay({ kind: "ready", ready: true });
+    toast("⚔️ Tournament match vs " + tourneyMatch.a + " — good luck!");
+  }
+}
+function tourneyMatchStarted(){
+  if (!tourneyMatch) return;
+  tourneyMatch.startedAt = Date.now();
+  pendingCall = null;
+  if (tourneyMatch.role === "host"){
+    if (tNet.isCoord){
+      var sm = matchById(tourneyMatch.matchId);
+      if (sm && sm.state !== "live"){
+        sm.state = "live";
+        tourneyNotice("⚔️ " + sm.a + " vs " + sm.b + " is LIVE.", true);
+        broadcastTourneyState();
+      }
+    } else tSend({ kind: "t-matchstarted", matchId: tourneyMatch.matchId });
+    clearInterval(tourneyMatch.scoreTimer);
+    tourneyMatch.scoreTimer = setInterval(function(){
+      if (!tourneyMatch || !state || state.over) return;
+      var aStock = state.players[0] ? state.players[0].stock.length : 0;
+      var bStock = state.players[1] ? state.players[1].stock.length : 0;
+      if (tNet.isCoord){
+        var cm = matchById(tourneyMatch.matchId);
+        if (cm && cm.state === "live"){
+          cm.score = { a: aStock, b: bStock };
+          broadcastTourneyState();
+        }
+      } else tSend({ kind: "t-score", matchId: tourneyMatch.matchId,
+                     aStock: aStock, bStock: bStock });
+    }, 5000);
+  }
+}
+function reportTourneyResult(winnerName, loserName, how){
+  if (!tourneyMatch || tourneyMatch.reported) return;
+  tourneyMatch.reported = true;
+  clearInterval(tourneyMatch.scoreTimer);
+  var payload = { kind: "t-result", matchId: tourneyMatch.matchId,
+    winnerName: winnerName, loserName: loserName, reporterName: myTourneyName,
+    how: how || tourneyMatch.forfeitHow || "played",
+    durationMs: tourneyMatch.startedAt ? Date.now() - tourneyMatch.startedAt : 0 };
+  if (tNet.isCoord){
+    /* coordinator reporting own match: apply locally */
+    coordOnResult(tNet.id, payload);
+  } else {
+    tSend(payload);
+  }
+}
+function returnToTourneyLobby(){
+  tourneyReturnPending = true;
+  if (net.connected || net.ws) leaveOnline();
+  else {
+    tourneyReturnPending = false;
+    if (tourney && tourney.active) openTourneyLobby();
+    else showMenu("tourney");
+  }
+}
+
+/* ---- lobby / bracket rendering ---- */
+function tourneyStatusText(){
+  if (!tourney) return "";
+  if (tourney.status === "checkin"){
+    var checked = tourney.entrants.filter(function(e){ return e.checkedIn; }).length;
+    return "Check-in open — " + checked + " of " + tourney.entrants.length + " checked in";
+  }
+  if (tourney.status === "live")
+    return roundLabel(tourney.currentRound, tourney.totalRounds) + " in progress";
+  if (tourney.status === "complete") return "Tournament complete";
+  return tourney.status;
+}
+function entrantRowHtml(e, isReserve, idx){
+  var isMe = e.name === myTourneyName;
+  var sub = [];
+  if (e.seed) sub.push("Seed " + e.seed);
+  if (tourney.status === "checkin") sub.push(e.checkedIn ? "Checked in" : "Not ready");
+  else if (!e.alive) sub.push("Eliminated");
+  else if (tourney.champion === e.name) sub.push("👑 Champion");
+  else sub.push("Still in");
+  if (!e.present) sub.push("away");
+  return '<div class="entrant' + (isMe ? " me" : "") + (!e.alive && tourney.status !== "checkin" ? " out" : "") + '">' +
+    '<span class="presence-dot' + (e.present ? " on" : "") + '"></span>' +
+    '<div class="avatar' + (isMe ? "" : " opp") + '">' + esc(initialOf(e.name)) + "</div>" +
+    '<div class="e-name">' + esc(e.name) + (isMe ? " (you)" : "") +
+      (e.name === tourney.coordName ? " 👑" : "") +
+      recordTag(e.account ? e.wins : null, e.account ? e.losses : null) + "</div>" +
+    (tourney.status === "checkin" && e.checkedIn ? '<span class="e-check">✓</span>' : "") +
+    '<div class="e-sub">' + esc(sub.join(" · ")) + "</div>" +
+    (tNet.isCoord && tourney.status === "checkin" && e.name !== myTourneyName
+      ? '<button type="button" class="btn e-remove" data-t-remove="' + esc(e.name) + '">Remove</button>'
+      : "") +
+    "</div>";
+}
+function matchCardHtml(m){
+  var mine = m.a === myTourneyName || m.b === myTourneyName;
+  function row(name){
+    if (!name)
+      return '<div class="match-row tbd"><div class="avatar opp">·</div>' +
+        '<div class="m-name">To be decided</div></div>';
+    var e = tourneyEntrant(name);
+    var cls = m.winner === name ? " winner" : (m.winner ? " loser" : "");
+    return '<div class="match-row' + cls + '">' +
+      '<div class="avatar' + (name === myTourneyName ? "" : " opp") + '">' +
+        esc(initialOf(name)) + "</div>" +
+      '<div class="m-name">' + esc(name) + (name === myTourneyName ? " (you)" : "") +
+        (e ? recordTag(e.account ? e.wins : null, e.account ? e.losses : null) : "") +
+        (m.winner === name ? " 👑" : "") +
+        (m.how === "bye" && m.winner === name ? ' <span class="badge">BYE</span>' : "") +
+      "</div></div>";
+  }
+  var status = "", statusCls = "";
+  if (m.state === "bye") status = "Bye — advances to the next round";
+  else if (m.winner)
+    status = m.winner + " wins" +
+      (m.how === "walkover" ? " by walkover" : m.how === "forfeit" ? " by forfeit" : "");
+  else if (m.state === "disputed") status = "⚠️ Conflicting results — organizer to decide";
+  else if (m.state === "live"){
+    statusCls = " live";
+    status = "🔴 LIVE" + (m.score
+      ? " — stock " + m.score.a + " vs " + m.score.b : "");
+  } else if (m.state === "called"){
+    var secs = Math.max(0, Math.ceil((m.joinBy + 60000 - Date.now()) / 1000));
+    status = "📣 Called — join within " + Math.floor(secs / 60) + ":" +
+      ("0" + secs % 60).slice(-2) + " or it's a walkover";
+  } else if (m.a && m.b) status = "Waiting to be called";
+  else status = "Waiting for earlier matches";
+  var actions = "";
+  if (mine && !m.winner && (m.state === "called" || m.state === "live") &&
+      !(tourneyMatch && tourneyMatch.matchId === m.matchId && net.connected))
+    actions += '<button type="button" class="btn primary" data-t-play="' +
+      esc(m.matchId) + '">▶ PLAY MATCH</button>';
+  if (tNet.isCoord && !m.winner && m.state === "disputed"){
+    actions += '<button type="button" class="btn" data-t-resolve="' + esc(m.matchId) +
+      '" data-t-winner="' + esc(m.a) + '">' + esc(m.a) + " won</button>";
+    actions += '<button type="button" class="btn" data-t-resolve="' + esc(m.matchId) +
+      '" data-t-winner="' + esc(m.b) + '">' + esc(m.b) + " won</button>";
+  }
+  if (tNet.isCoord && !m.winner && m.state === "called" && !m.extended)
+    actions += '<button type="button" class="btn" data-t-extend="' + esc(m.matchId) +
+      '">Extend 2 min</button>';
+  if (tNet.isCoord && !m.winner && m.noShowHeld && m.a && m.b){
+    actions += '<button type="button" class="btn" data-t-advance="' + esc(m.matchId) +
+      '" data-t-winner="' + esc(m.a) + '">Advance ' + esc(m.a) + "</button>";
+    actions += '<button type="button" class="btn" data-t-advance="' + esc(m.matchId) +
+      '" data-t-winner="' + esc(m.b) + '">Advance ' + esc(m.b) + "</button>";
+  }
+  return '<div class="match-card' + (mine && !m.winner ? " mine" : "") +
+    (m.state === "disputed" ? " disputed" : "") + '">' +
+    row(m.a) + row(m.b) +
+    '<div class="match-status' + statusCls + '">' + esc(status) + "</div>" +
+    (actions ? '<div class="match-actions">' + actions + "</div>" : "") +
+    "</div>";
+}
+function renderTourneyBracket(){
+  var wrap = $("tourney-bracket-wrap");
+  if (!tourney || !tourney.bracket.length){ wrap.hidden = true; return; }
+  wrap.hidden = false;
+  if (tourneyTabRound < 1 || tourneyTabRound > tourney.totalRounds)
+    tourneyTabRound = Math.max(1, tourney.currentRound || 1);
+  var tabs = "";
+  for (var r = 1; r <= tourney.totalRounds; r++){
+    tabs += '<button type="button" data-t-tab="' + r + '"' +
+      (r === tourneyTabRound ? ' class="on"' : "") + ">" +
+      roundTabLabel(r, tourney.totalRounds) + "</button>";
+  }
+  $("tourney-tabs").innerHTML = tabs;
+  var cols = "";
+  for (var r2 = 1; r2 <= tourney.totalRounds; r2++){
+    cols += '<div class="bracket-round' + (r2 === tourneyTabRound ? " on" : "") + '">' +
+      "<h3>" + roundLabel(r2, tourney.totalRounds) + "</h3>" +
+      tourney.bracket.filter(function(m){ return m.round === r2; })
+        .map(matchCardHtml).join("") +
+      "</div>";
+  }
+  $("tourney-bracket").innerHTML = cols;
+  Array.prototype.forEach.call($("tourney-bracket").querySelectorAll("[data-t-play]"), function(btn){
+    btn.addEventListener("click", function(){
+      playSound("tap");
+      if (pendingCall && pendingCall.matchId === btn.getAttribute("data-t-play"))
+        playPendingMatch();
+      else if (tNet.isCoord){
+        var m = matchById(btn.getAttribute("data-t-play"));
+        if (m && m.pass){
+          onMatchCall({ matchId: m.matchId, a: m.a, b: m.b, pass: m.pass,
+                        joinBy: m.joinBy, tourneyCode: tourney.code });
+        } else toast("Your match is being set up — give it a few seconds…");
+      }
+      else toast("Your match is being set up — give it a few seconds…");
+    });
+  });
+  Array.prototype.forEach.call($("tourney-bracket").querySelectorAll("[data-t-resolve]"), function(btn){
+    btn.addEventListener("click", function(){
+      resolveDispute(btn.getAttribute("data-t-resolve"), btn.getAttribute("data-t-winner"));
+    });
+  });
+  Array.prototype.forEach.call($("tourney-bracket").querySelectorAll("[data-t-extend]"), function(btn){
+    btn.addEventListener("click", function(){ extendMatch(btn.getAttribute("data-t-extend")); });
+  });
+  Array.prototype.forEach.call($("tourney-bracket").querySelectorAll("[data-t-advance]"), function(btn){
+    btn.addEventListener("click", function(){
+      coordinatorAdvance(btn.getAttribute("data-t-advance"), btn.getAttribute("data-t-winner"));
+    });
+  });
+  Array.prototype.forEach.call($("tourney-tabs").querySelectorAll("[data-t-tab]"), function(btn){
+    btn.addEventListener("click", function(){
+      tourneyTabRound = parseInt(btn.getAttribute("data-t-tab"), 10) || 1;
+      renderTourneyBracket();
+    });
+  });
+}
+function renderTourneyChat(){
+  var box = $("tourney-chat-messages");
+  if (!box) return;
+  if (!tourneyChat.length){
+    box.innerHTML = '<div class="chat-msg system">No messages yet — say hello!</div>';
+    return;
+  }
+  box.innerHTML = tourneyChat.map(function(m){
+    if (m.system)
+      return '<div class="chat-msg system">' + esc(m.text) +
+        ' <span class="chat-time">' + chatTime(m.ts) + "</span></div>";
+    return '<div class="chat-msg' + (m.self ? " self" : "") + '">' +
+      '<span class="chat-time">' + chatTime(m.ts) + "</span>" +
+      '<span class="chat-who">' + esc(m.name) + "</span>" + esc(m.text) + "</div>";
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+function renderTourneyLobby(){
+  var ret = $("btn-tourney-return");
+  if (ret) ret.hidden = !(tourney && tourney.active);
+  if (!tourney) return;
+  $("tourney-title").textContent = "🏆 " + tourney.name;
+  $("tourney-code").textContent = tourney.code || "·····";
+  var discord = $("btn-tourney-discord");
+  if (TOURNAMENT_DISCORD_URL){
+    discord.hidden = false;
+    discord.href = TOURNAMENT_DISCORD_URL;
+  } else discord.hidden = true;
+  $("tourney-status-line").textContent = tourneyStatusText();
+  var meta = "<b>" + tourney.entrants.length + "/" + tourney.cap + " players</b>" +
+    " · 1v1 · stock 20 · 60s a turn";
+  if (tourney.prize) meta += "<br>🏆 " + esc(tourney.prize);
+  if (tourney.scheduledAt)
+    meta += "<br>Starts " + esc(new Date(tourney.scheduledAt).toLocaleString(undefined,
+      { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }));
+  meta += "<br>Run by " + esc(tourney.coordName || "the organizer") +
+    (tNet.isCoord ? " (you)" : "");
+  $("tourney-meta").innerHTML = meta;
+  /* champion */
+  var champBox = $("tourney-champion");
+  if (tourney.status === "complete" && tourney.champion){
+    var isSaturday = /saturday/i.test(tourney.name || "");
+    champBox.innerHTML = '<div class="champion-box">' +
+      '<div class="trophy">' + CROWN_SVG + "</div>" +
+      '<div class="champion-name">' + esc(tourney.champion) + "</div>" +
+      '<div class="tourney-status">' +
+        (isSaturday ? "🏆 SATURDAY NIGHT CROWN CHAMPION"
+                    : "🏆 " + esc(tourney.name).toUpperCase() + " CHAMPION") + "</div>" +
+      (tourney.prize
+        ? '<div class="ev-prize">🏆 ' + esc(tourney.prize) +
+          "<br>The organizer will contact you.</div>" : "") +
+      '<div class="champion-path">' +
+        (tourney.championPath || []).map(function(step){
+          return "• " + esc(step.round) + ": " +
+            (step.opp === "BYE" ? "bye" : "beat " + esc(step.opp)) +
+            (step.how === "walkover" ? " (walkover)" :
+             step.how === "forfeit" ? " (forfeit)" : "");
+        }).join("<br>") +
+      "</div>" +
+      (tourney.champion === myTourneyName
+        ? '<button type="button" class="btn primary" id="btn-champion-share">Copy Victory Message</button>'
+        : "") +
+      (TOURNAMENT_DISCORD_URL
+        ? '<a class="btn discord-btn" href="' + esc(TOURNAMENT_DISCORD_URL) +
+          '" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;width:100%;min-height:50px;margin-top:10px;border-radius:12px">JOIN THE DISCORD</a>'
+        : "") +
+      "</div>";
+    var shareBtn = $("btn-champion-share");
+    if (shareBtn) shareBtn.addEventListener("click", function(){
+      copyText("I won the " + tourney.name + " 👑🏆 Crown the Pile — ranagames.github.io/crown-the-pile",
+        "Victory message copied — paste it anywhere!");
+    });
+  } else champBox.innerHTML = "";
+  /* entrants */
+  $("tourney-entrants-title").textContent =
+    "Players (" + tourney.entrants.length + "/" + tourney.cap + ")";
+  $("tourney-entrants").innerHTML = tourney.entrants.length
+    ? tourney.entrants.map(function(e, i){ return entrantRowHtml(e, false, i); }).join("")
+    : '<div class="entrant"><div class="e-name">No players yet — share the code!</div></div>';
+  $("tourney-reserves-wrap").hidden = !tourney.reserves.length;
+  $("tourney-reserves").innerHTML = tourney.reserves
+    .map(function(e, i){ return entrantRowHtml(e, true, i); }).join("");
+  $("tourney-spectators").textContent = tourney.spectators.length
+    ? "Watching: " + tourney.spectators.map(function(s){ return s.name; }).join(", ")
+    : "";
+  Array.prototype.forEach.call(
+    document.querySelectorAll("#overlay-tourney [data-t-remove]"), function(btn){
+      btn.addEventListener("click", function(){
+        if (!tNet.isCoord) return;
+        var name = btn.getAttribute("data-t-remove");
+        var e = tourneyEntrant(name);
+        if (!e) return;
+        if (e.peerId) tSend({ kind: "t-remove", to: e.peerId, reason: "removed by the organizer" });
+        tourney.entrants = tourney.entrants.filter(function(x){ return x.name !== name; });
+        tourney.reserves = tourney.reserves.filter(function(x){ return x.name !== name; });
+        tourneyNotice(name + " was removed from the tournament.", true);
+        promoteReserve();
+        broadcastTourneyState();
+      });
+    });
+  /* my check-in / coordinator controls */
+  var mine = myEntrant();
+  var checkBtn = $("btn-tourney-checkin");
+  if (mine && tourney.status === "checkin"){
+    checkBtn.hidden = false;
+    checkBtn.textContent = mine.checkedIn ? "✓ CHECKED IN — tap to unready" : "✓ CHECK IN";
+    checkBtn.className = "btn " + (mine.checkedIn ? "" : "primary");
+    checkBtn.style.width = "100%";
+    checkBtn.style.minHeight = "54px";
+    checkBtn.style.marginTop = "14px";
+  } else checkBtn.hidden = true;
+  var lockBtn = $("btn-tourney-lock");
+  if (tNet.isCoord && tourney.status === "checkin"){
+    var checked = tourney.entrants.filter(function(e){ return e.checkedIn; }).length;
+    lockBtn.hidden = false;
+    lockBtn.disabled = checked < 2;
+    lockBtn.textContent = checked < 2
+      ? "🔒 LOCK & DRAW — need 2+ checked in (" + checked + " so far)"
+      : "🔒 LOCK & DRAW BRACKET (" + checked + " players)";
+  } else lockBtn.hidden = true;
+  $("btn-tourney-runback").hidden = !(tNet.isCoord && tourney.status === "complete");
+  $("tourney-lobby-status").textContent =
+    tourney.status === "checkin" && !mine && !tNet.isCoord
+      ? "You're watching as a spectator."
+      : tourney.status === "live" && !mine
+        ? "Spectating — bracket updates live. No live spectating inside matches."
+        : "";
+  renderTourneyBracket();
+  renderTourneyChat();
+}
+
+/* ---- tournament screen + lobby wiring ---- */
+function wireSeg(id, attr, fn){
+  Array.prototype.forEach.call($(id).querySelectorAll("button"), function(btn){
+    btn.addEventListener("click", function(){
+      playSound("tap");
+      Array.prototype.forEach.call($(id).querySelectorAll("button"), function(b){
+        b.classList.toggle("on", b === btn);
+      });
+      fn(btn.getAttribute(attr));
+    });
+  });
+}
+wireSeg("seg-tourney-cap", "data-cap", function(v){
+  tourneyCreateOpts.cap = parseInt(v, 10) || 8;
+});
+wireSeg("seg-tourney-playing", "data-playing", function(v){
+  tourneyCreateOpts.playing = v === "yes";
+});
+wireSeg("seg-tourney-vis", "data-vis", function(v){
+  tourneyCreateOpts.isPublic = v === "public";
+});
+wireSeg("seg-tourney-start", "data-start", function(v){
+  tourneyCreateOpts.scheduledAt = v === "scheduled" ? -1 : 0;
+  $("tourney-scheduled-wrap").hidden = v !== "scheduled";
+});
+$("btn-go-tourney").addEventListener("click", function(){
+  playSound("tap"); showMenu("tourney");
+});
+$("btn-tourney-create").addEventListener("click", function(){
+  playSound("tap"); createTournament();
+});
+$("btn-tourney-join").addEventListener("click", function(){
+  playSound("tap"); joinTournament($("input-tourney-code").value);
+});
+$("input-tourney-code").addEventListener("input", function(){
+  this.value = cleanCode(this.value);
+});
+$("input-tourney-code").addEventListener("keydown", function(e){
+  if (e.key === "Enter") joinTournament(this.value);
+});
+$("btn-tourney-return").addEventListener("click", function(){
+  playSound("tap"); openTourneyLobby();
+});
+$("btn-tourney-copy").addEventListener("click", function(){
+  if (tourney && tourney.code)
+    copyText(tourney.code, "Tournament code " + tourney.code + " copied — send it to your players!");
+});
+$("btn-tourney-hide").addEventListener("click", function(){
+  playSound("tap");
+  closeTourneyLobby();
+  showMenu("tourney");
+  toast("Tournament lobby hidden — tap Return to Tournament Lobby to come back. You'll be called when your match is up.");
+});
+$("btn-tourney-checkin").addEventListener("click", function(){
+  var mine = myEntrant();
+  if (!mine || !tourney || tourney.status !== "checkin") return;
+  playSound("ready");
+  if (tNet.isCoord){
+    mine.checkedIn = !mine.checkedIn;
+    tourneyNotice(mine.name + (mine.checkedIn ? " checked in ✓" : " is not ready."), true);
+    broadcastTourneyState();
+  } else {
+    mine.checkedIn = !mine.checkedIn; /* optimistic; coordinator state follows */
+    renderTourneyLobby();
+    tSend({ kind: "t-checkin", ready: mine.checkedIn });
+  }
+});
+$("btn-tourney-lock").addEventListener("click", function(){
+  playSound("tap"); lockAndDraw();
+});
+$("btn-tourney-runback").addEventListener("click", function(){
+  playSound("tap"); runItBack();
+});
+$("btn-tourney-leave").addEventListener("click", function(){
+  confirmTap(this, "Leave Tournament", function(){
+    if (tourneyMatch && net.connected) returnToTourneyLobby();
+    leaveTournament();
+  });
+});
+$("tourney-chat-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var input = $("input-tourney-chat");
+  var text = String(input.value || "").trim().slice(0, 200);
+  if (!text || !tourney) return;
+  input.value = "";
+  if (tNet.isCoord){
+    tourneyChat.push({ name: myTourneyName, text: text, ts: Date.now(), self: true });
+    renderTourneyChat();
+    tSend({ kind: "t-chat-msg", name: myTourneyName, text: text,
+            ts: Date.now(), fromPeerId: tNet.id });
+  } else {
+    tSend({ kind: "t-chat", text: text });
+  }
+});
+$("btn-end-tourney").addEventListener("click", function(){
+  playSound("tap");
+  $("overlay-end").hidden = true;
+  returnToTourneyLobby();
+});
+renderEventCards();
+fetchEventSignup();
+
+
 /* ================= menu navigation ================= */
 function showMenu(screen){
   $("overlay-start").hidden = false;
-  ["main", "browser", "create", "online", "profile", "leaderboard", "campaign", "solo", "settings", "friends", "guest"]
+  ["main", "browser", "create", "online", "profile", "leaderboard", "campaign", "solo", "settings", "friends", "guest", "tourney"]
     .forEach(function(name){
       $("screen-" + name).hidden = name !== screen;
     });
@@ -6545,6 +8523,11 @@ function showMenu(screen){
   if (screen === "profile"){ renderAuth(); renderLocalStats(); refreshProfile(); }
   if (screen === "friends"){ renderFriends(); fetchFriends(false); }
   if (screen === "guest") renderGuestScreen();
+  if (screen === "main" || screen === "tourney"){
+    renderEventCards();
+    fetchEventSignup();
+  }
+  if (screen === "tourney") renderTourneyLobby();
   sendPresence();
 }
 $("btn-go-online").addEventListener("click", function(){ playSound("tap"); showMenu("browser"); });
@@ -7088,6 +9071,14 @@ $("btn-conn-retry").addEventListener("click", function(){
   });
 });
 $("btn-conn-cancel").addEventListener("click", function(){
+  if (typeof tourneyMatch !== "undefined" && tourneyMatch && !net.connected){
+    hideConn();
+    pendingCall = null;
+    tourneyMatch = null;
+    if (typeof tourney !== "undefined" && tourney && tourney.active) openTourneyLobby();
+    else showMenu("tourney");
+    return;
+  }
   if (net.welcomed || net.started) leaveOnline();
   else {
     net.intentional = true;
