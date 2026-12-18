@@ -2410,6 +2410,88 @@
   @media (prefers-reduced-motion: reduce){
     .emote-pop,.tut-card.glow{ animation:none; }
   }
+
+/* ===== Crown the Pile: final accessibility + interaction polish ===== */
+:where(button, input, textarea, select, [role="button"], a) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(button, input, textarea, select):focus-visible,
+:where([role="button"], a):focus-visible {
+  outline: 3px solid #ffe98a !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(232,193,90,.22);
+}
+button {
+  touch-action: manipulation;
+}
+button:disabled,
+button[aria-disabled="true"] {
+  cursor: not-allowed !important;
+  filter: saturate(.55);
+}
+@media (hover:hover) and (pointer:fine) {
+  .btn:not(:disabled), .iconbtn:not(:disabled), .emote-btn:not(:disabled) {
+    transition: transform .14s ease, filter .14s ease, box-shadow .14s ease;
+  }
+  .btn:not(:disabled):hover, .iconbtn:not(:disabled):hover {
+    filter: brightness(1.08);
+  }
+  .btn:not(:disabled):active, .iconbtn:not(:disabled):active {
+    transform: translateY(1px) scale(.985);
+  }
+}
+.text-input:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: var(--gold-hi) !important;
+}
+#overlay-chat .sheet,
+#overlay-rules .sheet,
+#overlay-share .sheet,
+#overlay-pile .sheet,
+#overlay-tutorial .sheet {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+#toast { z-index: 120; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (forced-colors: active) {
+  :where(button, input, textarea, select):focus-visible {
+    outline: 2px solid Highlight !important;
+  }
+  .card, .btn, .sheet { forced-color-adjust: auto; }
+}
+
+
+/* ===== Crown the Pile: light visual finish ===== */
+.brand { text-shadow: 0 2px 18px rgba(232,193,90,.16); }
+.score { transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.score.me { box-shadow: 0 0 0 1px rgba(232,193,90,.10), 0 8px 30px rgba(0,0,0,.35); }
+.card { backface-visibility: hidden; transition: transform .16s ease, box-shadow .16s ease, filter .16s ease; }
+.hand button.card:not(:disabled) { cursor: pointer; }
+.hand button.card:not(:disabled):active { filter: brightness(1.06); }
+.playable { outline: 1px solid rgba(255,233,138,.28); outline-offset: 2px; }
+.selected { filter: brightness(1.045); }
+.opp-panel, .reaction-bar, .ev-reminder { transition: border-color .18s ease, box-shadow .18s ease; }
+.sheet { box-shadow: 0 24px 80px rgba(0,0,0,.58), 0 0 0 1px rgba(246,215,118,.08); }
+.btn.primary { text-shadow: 0 1px 0 rgba(255,255,255,.18); }
+@media (hover:hover) and (pointer:fine) {
+  .hand button.card:not(:disabled):hover { filter: brightness(1.055); }
+  .opp-panel.active { box-shadow: 0 0 0 2px rgba(246,215,118,.20), 0 0 22px rgba(232,193,90,.24), 0 8px 30px rgba(0,0,0,.35); }
+  .score:hover { transform: translateY(-1px); border-color: var(--gold-mid); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .score, .opp-panel, .reaction-bar, .ev-reminder { transition: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -2418,13 +2500,13 @@
     <img class="brand-logo" src="data:image/webp;base64,UklGRohbAABXRUJQVlA4IHxbAADwPwGdASqAAoACPmEwlUekIyIhI9hYoIAMCWVu4WM/F/yYRP199Ma2f3ikcf1l/L85rlvwB+qef/jH/Yd6Hu/+h8vToTz8f6H1Hf0r1Av6b6Kf+N6j/3e9Qn7ifu371X/H/cD3a/4v7cvkM/wf/a6zz97PY985T/6+zZ/av/V6V///7OLp5+qf9o9HXhp+U/vvjD+PfQ/5v/Bfuj/h/a+xt+s/0XmT/KfxF+0/xPoF/z/8h4p/mP7p/1P2M9wX8n/ov+q/v35G/HH9j/0O2DtH/0f9b7Avud9a/3/+L/J/4XPov+P/gPUv91/z3/Z9wH+n/3v/d+WV4GHoHsBf0P+5f+z/A/6r4bv63/7/6//f+nr9F/zH/z/0HwHfzn+5f+D/Fe3X///dn+5n///9HxAfuZ////IKU75RS9xZ5GvcKZEtFt9rlpaLb1EUk4c56GN4ViQxuvWi2+1y3powUUvcqsWd8opfBJ9z0LnaWi7RHQ7JVnY9Cn65EtFuBdk4cXB/a5aXpNpLwKaGKXuIEd7AcRgovAope4s75a5EtFAcUrK7o4M6g0khlOWqI5JifglX951xAzwdh3WDLat7SSi/bjYaHgl5951gbbBlRcixhIq5FHUrWyC1YQ7q/vOr9IP9ifMWqck/ZwCZdBHBM4zeZJifgm+4s3NEs8bvjG6ww6tNwIzFFA9cIr8AK0GAyRKARDRk3KibfE/88+dBePLMUx0WeMiipRjKMchxZuX/EqnV+aubZIy8Vkfp3bQ+p04jyxlKB+jwsgCx8Qm6J5lLntvglXMYg30fj62wGYhVo829N5+RLo81yvW2JBm3VffDCEzWhf5fqoJM0ZOMFke+ZtR5o97UzxymGYryOcx0+fQ0KPkeyElCPS3ebLJCRrCpB2Ym2ZVqUlItT8nE/xzMMjxRQZ0BI2se2sy9279nh6OZZcRGrMC81sNr/bMpnN1fjCiJb7uiM2UXOxKOmgRyuY0o2/D3tLgDMxH4lb71ZDF2F2BEZxvHYpnni0pzC2OrZlA6JI2IGR00kFcKoSfy2L0N1kMuk5eveTbw2mbpXexxSKERAUzdeYa5KQVvDOUnRRxLWXDyfHfSTfinA1niFe7BN3bHZOLFwliiHc7JHZWx1ZP7DxeDjQD1CQMmn5ep+7BpVXLwySU68DYsOdJnaTM6D4vD0rqDIeVUqi1eglD4od3iw5qjxnkr/lC5ZDgSVaCQmFld7dlOLXQZmO4x/8iPgHet8zCoxtqtxbbSNMeBYHz3tLFLyPFZz+L5tdevjPY9KiR0viAK6YRKlb5/jVF6Wi9Joy8aCcqgNmu1X2p3aMtRIvtzxQ2bRQMTjbIj/GZNp1XbhxZ8CfWr156z1a+o+Xy0f1RwzDTp8zeiJiIa4fgthU0D3By1fEWZHw4GRjvZm2BOzWD31bAvYWZJ7uzPxyOTs6fvhTwaBFrmnvtDVkiL5j1z+sUG3v+CFi37XkS3wGxztdIXlv1J38awD5PWuMIb3zYXzbwNJrmliAyQubZKP7YVw2HaZ3rUPifTGEwoSqMTnoDxhizpZI2ETvnblnuspWQpFyN7WoidB6uEcNJDQVLcDUPHKBcZxULRobIKeMCWPjoZUghFS2RU5aT2qfPPyCj+mqabqkn27yY6Sv+VPKnFWBDdrK1iJTLcsOU6yg8Af5Z5Tjfs/OLiuuulq5V+pBppVKAntJeziqVZViu1EPdf5ee8N3hJpQMglPjJWDC8UGd1f1fNlKWs/YmPZLCpNNEPGRf0jYMqMmKTbyrj5EyhZ+BQdfEUehmaOK+y0+qJQ9vGC8gRyrENZJiKUXFMKmz6SsECaG36lHLcipE9p74xDoE1xavdxSF6D98X9TvSbZ/+mtGdO/nrceLnOY7bRz5eCtu7md5JX4lwNmkF+V9gENj2fG5iC5WHUfNVPD9+ivxIeZ1jWoIYFlkh7y6L77tZcKb+VpZsBTa5GM+gIthjBVn6ZFb9uGGeX59wlHt2sXNgwcuetFe3HvDjwijFV7/cg/YaHcTB3FB+WYQBn6EzrbDdETWLOaiO0YhDwUdJPV7vgIOpJPoZBLgU5cG68v0va55790wYoczs7j5+U79CO+9WTIGDEzV/5A75uPydIH8yvZpdl7jbmnwv5YdOhLCK9eWFudgegIgvI99tkYWHwL2jJCaQuMBaJtxLGbFjVTETpLINqvYZe74ojDDWp/lCRfBac5yKk8nC53sJw1AMWyJTOZdM06t30nQNU4ndSPx6l72DGyiP7Qr7JT2p9dSuiIaixePyLT8jnJnXOVEkPmkH47xzBq7F8/5iQF8odqCYIIX2KumMWk962XO4dz8LoJgGbc4f7r2KoNu1P0sqNYSjkOO7u7ztjEt9rm89vdvCyurSRdSiXyKkxNw8cG5MyHbJXVT76bzCyAmLS9FFsBsxWVZGXkl1HOliPBhmFWcorvK5FXJYOgtir7c/DI4VrtWFj+tBg5QmomYcP/SrS9JhuOmf13qLU8xKsAisc0oE91i9R7/OI6Ekif6fzGT8bRMmpXsT9mzE1I2b4MIQNSWfLzObCSlr+OuTELn1rxM/sZyJhxYa4qG8GM7mhM2vmkMV+eCZxjVppQ4s776pSTqm6QMLTXx5D0AKJB4ZhnG1RgdHEM40di+wv2J30DjKXPpt+F2qiqgoMAq2xxqgnrYMUlCPc1fQUteP/8nI2sOiVV5j69r8OZfi/g2r1S3MyZ+GW6JnKwBMXFkc2kqmiJ+rQZgnAAJJZms7L3IPzeM2qz+6Gr35szlcRqpIaM1P6aAWahuRcl5drON+OE4NDrv//sIaH+34CEb8Uff4qM6mDbr2U89Mjg8GY9wA/rVaye54C4R4Sj7Sq82i3ACls2EU3XvxlCa0nBJ0vCANXlEe1SphzMglBIRiyRZmQwGXHg56vfdv/5qOaFB/flqKyv/Sb+cig53dT3xTKnRNXS3hbBU0Wd19fHPP3X0oQV455MYH3N2frV0THM3mG3sillDc4StckfQNLi04tU6vLZnULE/W/8pXbi9BpM1pfE9mxiM3jzCvlyildx8Uc+SkglusXF4xOkoS6Jn4Q9ypbAsKI7fRl+ZqityOgJDO2zOdWCZuiK9r/gYa5wgCOKzt6PhO3+cp27sCnuBE61yWiSSr2iPLhFK4KLwKFY4yPVW3j/GQs8iqZDi1XlUWOjF1yVdC8bjPTNaFvghQPa42QTJG4/RB6D+7FUqMrkOLVJSIETCyoWd8k0vd2ucWMQxIzS+IeJfHfou/uvJb4999lcu+TKeYhimGtDAbGWeme13q2Ci7/Fb2UPW9HX0nctLuzT82ePaVWK5gsj3+yTvkiPmRk8aTwQLzJmHwDhLU21IMshVRfIjk/QA9l58xY1oUVYxYIg5+atEYHFfqXydpkqBxZ3yRHobx5cFw4tvwNiAA/v2XZiG6Zi9UIrGqswr06iqB7lA5an0TnN5tst48aFBElVvIMRdSkIAKChpIfR74rQEq0BociMvVPWuaQoKhmpIVQ7VyfHZtySST4mdFh9qKyco0ovnDumH/b0TZlKCHksk0Zb4XOxEHNu9W++qihas5Rrim53Sl3EU4ZKUwgVYHelY2sAimfGYb5Mopl3zQQLtF83i2j+ToTCctlC2YiTOSVYQWrkv4O1CvZoJ2Fx0qUKZ8I7d+VSI2wShsLHgmfILQWZk0locCpotusPLABXdMyaU8dZjHpN4GRGqjkiW43YaqJ7xjpujIxBn3dHl2fACzM8cdXVQ9b1JAhkei3yZwnOHLMFazqnwtGcq+WPRV4o4mVMC2aofjp5ehzR1oWKs04J0pRywJmm3z0b41U3y20W7rJH4b6shMylkPnmo5N0oWKuiV1G/adA5f4Yp4nQCnE+HLFUtQKaUjYE2VMnD+jaWmXOUyWw2tA+RUogv/jF6X2HHjAOpwNdATpqg/vyoB+ULkj70OJ1yI5N4F7ByF5iBnNrvFBPXzoEMiIRCbfnE2Y/Pt8ml5lzilQ7srKNAD27LdMjp0rlZSPyFGCz/cDA+XnulbTpTW3zctUBn1L0Za1E28er5jwBqq1JOZdhOVmf7lHjL8LC4EGyGXJJNvdjh0fUF/Z3ONtQ/qYV4VTlie3WkyUOH2s0UsYrteFT6ISuC0khy/aU23GWq7IttOmxYgUiKZEhKW5nFG9kpyGE7EcgtWkrJ9+MXNOub8RAizwHsz+nfD0VvRT+0tjoB8HXKOjPB09MgBfIGoDPAukyWtlj/hXk/q000R79les+4S+I3TR8rE1leogJ2ed5yCejk+aFQLYnNbkH1+ekHkw2cqgKQX82m6S4yPad8wJMuYR8sdOfJNS2zmlHA3nK7Mu9zw4hwCbRf7heZ5vH8OxCv58Br3vM50TNTL85/uezOHDDa7vkuz3HhkMdKFLjmoLccQa0HOkNIHX3RBS5DuYySdudwLb/TZ4FZaJAZHOb+yQ7GmxtgM35bOU94PkhM1rrpscpxM87OU/Mwd4Tl0P4h9ko932vnwZJtlHgjT0SM8gOBboi37XcmjsECEcZgW1o9yslMe3QVMOFZe6Wcc3sTczYszglAevZc1feY0n0dxsX0+iwA7g4ukvgNUcxCcwyBSHjSTlSflr9n/QcIXa7Y1MInUvxUISJZJCq7IyxZof/+fFNfzmkPpXqu8TMGA13PsIjJgiShWgM5BsQFkmbpc4JbP+QwD2ICC8iSIhphuQeZUJF1lTbkQZeK2Sd1fZ390iebD1lvQUiFKGSk0dvNu2MTPzyGZWs3yq7QtOtJeFN8xBZylZIhtD5IIYTlPy5DLmCE5X+vFzQW/BYcHc68WPWMZzjZQ2oKqMGs9ioTfBmDrosmv/ZAkkxZu31laxWiMTpOP/+aJ1L+1uX7U1a29fIlKUxdPR8eoE16f8HnB9ZPVw2LOTjJZoVO8XdTAZ8xv558t4Gn+sgNKF/ry2mLgM02N7DP5gBaS8dGQDOL8X1TqLkGrsLpuIRStOt81ztSnS1mRlRiY4hxVPbczvD/bHtn66Vsf7bVhy+KvZ1lWSZsFe8Uv/gat5Qysh1HeFyT+fbLSixr9IP+bhT0ak6DMhagaA5VK+Xl4y9sB8tPldu9hgOe07604b4n/9CTT1YspXvlSh8xxOJtUpZWskazcX4d+R+G1VThOEboU1GZKMqUmpx0CDmQFQrmH2DrzByKR/ISlj3ki6wBbp2JswMlgJ0n9acY5MLjXu9sp/T/lJzT6/rDM2IUtjn+gPDXL80fsz8NjipFOEmhmf7JQnLqQhKkPl5nAn2GdmGQAHOvXJfYqeRffxg7/hlgAEMhCdxjRas+EOEmjEbD46oa8rg95nA/oHKFrA+SurS0kAtKLn7yMs+ZRbyeqVUSd8Amuzxm/JAJo0waJXZqIgDQf+cE7Bc/kYozsZzMqR54UFhPcgehFiFTuHuhDpcv7y76/i8hpkq0onXTCnCcHUjl1xDpASCutgUZUBZVdGY4xRgWh8mYybHLcDJMjq2iJZemcT2tgU0yEMLEf2RP7XZghn83IffDPjs8IQeiYJn5j9+qjsZ1CynJ9VpvVex9uqJeWsWQ1c89YUjwRa/oHPjrBvkp2wxL/eT0NFvT1pwt7bzD/jdaOQwf3UkSRAPRsxvvughjSnKYgJMRd69nI5QdqFrnMhPeaJ7YJbI+22u3iA+1Pz7nRvzAeLj+SHAuRGPkWtq6SJ4FVNZxY6VEisUVruypsAP/uNX76q5qqVIzED8sD1zKLGNvu+DyHMSpdi6AsbZS3RQQ3b+lQNVPaBxfeg3ZTBBThnJdY7rIoSSnphO5oOiFQTWUcpiFIB4QeJcoz30FEDf8pKE96n7E1qjY2h9WVj5ZlBPCPGlwXuNHudkzxIp5/LV2BD/o7h33lHEsm7HMMWYQnnlK+e95ja4SqbApoFQfp+8xQG2TYXm7a9ooqPPFZ3sC88z+TAT4fhXxDzYC2JdtS51s52aTLwEkDf8kw+326ctg4mRg21bn42lUgmmgTFxySEWXInloDMywbzTfWncuNaQqG46KkoWQxywbTj/oTyGPpErfa81cfV4YiVP10aXUkMl4Pl7MsGAZhcBEj/X++Z+DpYkp+WSptIoxdZf4vnsgFPjxerWVs/4GuDGignPMHxYSfA/c4tg/6mKczF1nqEsLwUwbxoR6jOlfi+VOdew7PjojOiMcjQ8RPd9lAdTVGsvaqNBuHBUP5uy9adfjaRy+4/98j0lbd4N408i71dLMhdGV2/nCqJ8N6jWXPhjxZw4fGAWXvpFjxb4fm33b2tv7U6j3irRjjlKDOHH4d9ChrodBKCD61SYtJg8sztcNnNz6JbYNOmGZx2WyZt0Cil4LSbmFbmO71ap/OsM5ZpT4GwVkZsnoFQdmxVmWz/pQK5nVXFKp9j4u9YIYUO5144+jQNuAk1UqVSCSKZFxKTMMnzR6YE9Bu4j55fryEWsc21a4w/huNoRKQyyE3SxJ1US4pFh5wShtBQnGAsoFNlSoDLIgisWEtjYjH57jc0epGBosx6oteFxUYxbp/nnlkHoaQcb20XDaWDp1i1zVAizWd/MzTbTVX82xdnbNN4ifzM65zaeW7ZCyWykiTX0wdBgXDheW51MaqVWObxu5qqaL3m+EJObT19E9OREKw/pfWhgHJvfWoHa29qf8A0jdw5h+kJbSv/2MZIzcjTAB89gCmNIUn5000wFqvXTnvEfx/L5C1RHM2Pqi7ZiHHk1LtNrqHKrS1hHE5ze2bqn9yZucxoz1niFRQ+2aZuD+38OhlF7dKx6pqeWIOPArq8zv1hJauRvzNjJqPjrQ/Yxv8BT6JivPxqqPktXNextJFAFrTAPxZDiRVz1t75wSeAauEpKAirnHf7vDXtVbG493c4LmTcpy+lwy+cJ2vnHtvuq7/p7VuibfKBrrJ+uCOVE6yjwkAJwPrnJS5fweOGZMUgnz3Vn/6IprmdoVqErOCCKTrDf0dEKd60Ym1F/5prlnFqX8qRnQeO7FSOutJHDBTmNTRAxBCUz/xt6lLPeO9IbocoH5eNt73Wm+aOX0xEWerJI7eWBqYQZJT+tBjz19kPAlMPKc3DrbU3mPb84qiyn7b5tFR2vfst5nWKHAl+fELXFmSHzk1wOvZarJeYqmVR38TQ7inaTjfbDWzoenQ4g279aYRbFcA4EZUOd+qL5Ajzj9pXdgUYtF1JLL4jO0bRGKQAMRL9iWIUAw42y1r4keDHpL8quxrtLnbNZDmXcwLN+f87MVYUUQoOVGIIxAu0xOmMeTP5nAThbeRZirdcBd+K43gcvpqm7O36lu9qPW5VubYowc91MzmEscodxBlcW/MF053JSjQfUDmTEr6MHR6cByWqXvTmwcRDrUTCNaxbxi3KK/0PNkXmYCRD6VwFQBkNj1igRwgkNtkvaJNYuUpI/AnkXtbT4oJTAPcdYOEHH9Au90QrBh7iFXko7eLVsjFr2Wongx4sjL5G++fwizDiafjD73fsYGZfId9cmHyjsiYZBOl3px5smN+T2/TxNjUiY1JfaYTQLkUSZbu6lggA7SEs97gkkUlTvfNWjqlUiHHPXseaeannjzf5QfeS6Y0t0vCcY1M7EfUs44EKOFthlBS++ftFRPSGzAp5ZFuBFZ3QfLTbYoqPFT47L94mZp2Ok6BuWH6adrRxCW6ouRvQHDdWIOcb2qLmYG3/ftqv2hBBMeLDkC645I7LEQKbXjZ1kpj1rKqC5AS1drotzEJW6G43aBWNat6uyFoRTILGqFypdnCp9+XfYZcsf1Nt07SaMDkd6citoAXMx13yjekgeWXZpoWLiW7o+5TiVYZ84hOE7ObHJUn+7UfQKRzo6tEwTcOlV3tCXLJdzNagKz+EZzxnWZ2/GhY6IOPBYcF7iABF0DgCD1/HyBtsNPvv6oUbSSn9ulMsVCYdhESqKSCzWRu7wejv21HlYK76497/VdBbFRVB8SPhcdndX3+nzt587csDTMWYdyaac5/7mLTGTE3wxShudHCBV5p5Jb8RDHz1xykwkY+lZvusseIHzN4XqbLhHxSlsXmqDvBmkVxmKswgpg62qX+1HwVFZcDjMfb0FATwtlcsPpeiyHG11Lb2BAgj2JmdESPFBPtxyTl62Q5j1jRjhnQh0PXMUc4MoI+FnGsZ2AQEleJuBJScUcA5qSWx7nzBDUCEkJ4hEbPFn4FdavMfDbOVRPXcnnAbHRujJtLdWgEgAP4Nuu3WvjzkKbr3MBpiqDjtvl8cFdhpV6hLcshfQ7p4fYJb1+WOavAs8r7PG5L2ws9cIqb7aloYE9WpoYFfQZ/aI8FHQEv/gBieDB/Gl4SMShXJtO2+bLofOVrEdl/nuh+57RMllGmPIxAb4Qt9P4ffu4Qc+NQDa6VBRjcP73Fd8Jm9fOdMa2z2U7qbn/dtl9wN1gAj+3/ZJw5yWSV00BGHgRd8QCsQthxkc+I55kcvGuohurUaS3bndfVC04E+4R3PUAQlsi1Yl0DTcFBa954QVVab/eYa3pQyvYec+oUBQ7Xy3m627V4uKrEkf1gHuDFWmtpoLlndUV9RUn6E/1KPD/V4ssfTkNyfUoVr7cX+YoO6gn3H6d4EfF6x0n/MPxl+bm4W1BERkJ5HYyL1NJQZnyO8X5M5m9bt9Au1C3HjkzRd5m3OUiauVPU/7J0VVYhR3toZlUFuRzLDrUTfKtUg5R//jI4Vchq/8ZNBv/nJz95f/+KoxpnmFpxMC2GQSdqyaKvkcXm5qa5uHDrZSbeZAvsUIAYsVLpCUPGjPqFcKgubN/I8Z+q6aCGIxrXdglOw6vYW7J8T0J/O6+w+cJm/sdT1aHSpiT6hZLK++NSx3++Q+mrpPVDB/TMwhcBZygXJGHV3CtIl7SyOQ57/9EdNTaE452HqHnHm2T2+R4RgzcWTDqKnM8j/TyazzWBNqS+KgyJSt8O8FvAD8/rbxKPlx0heeeqt7FmzJ6tzWeZOMiOWaulFIzP55fO7zOGj3pPyu9ZCdfr3zTzwxunK61n0RUGcebnB3qR0Fi4Wy6wCzmaX47LT9HCqb5gMa3cGofhduALzvB5Wgg08IXOnx2pV+oRWa9Pb1fePReR/8Q3EwUi9+SUJBBafb+Dtr6Iv/g+IUZbAqREyVRHPL6lfnY6CVt1S4Srhh3KBTALjdfEiePmhkb2nkLDKpkWHLDgcraUbw89jz7CKxWNtq/9Sl7WAdSFoKHumY52hhNjKlU7uqc7zU9vx705cJ3sqUkCKxn8umRxnwkdC46NbxnwNzmraPxePzjaEiXN/m4Hk4Cyw7cpC47nq0wWf879RGuy8fyqtbOa3S9Y1LE3C2hVS3yiwihPDtFl++zW9ezxFj6jMCnpGPG/n1J20TkgRi7B2sUDgZROSSponXtExtpmM9u0XN/iHTAlD7trbnVzy4xIZaHGrt2NmzC63SgzUdAnucEmq1y37mvHEzjCYqMUgOvf/ITlfURnAP83t5HNEwLbQhHgm/I8TkwKhPPDBprzDfBAGjFaPSSq2kcNTOMGG0hAwNA3v7sMr0lgOYehXeaCGf1TqhbjkU+wDeWyPqVvAK5dlP4g8+Xbm9OKjxXxIUwImenOcx55xMPWM4H97YO3SgtkXTAPT5+EmxqTQZEqeBr3+vIs37mwsEsP3Iq1GiDM47bl7txOKZgdY7/pjn05MxBR7xDCisqOjBgLeySu/sYHINN+SYQJYI3f5dGtieyFilHrxMUp48V9inTcMHun+vKXj3+5Wb23FeiUqSpmwooibovCZqSB/Eft+9qozsYYg8b7CSeM3hQu3iMv1x6eB9jDbQwKCWECuaaB7Utj958XgH37SoQwufsfqrYO45oUcAUEuLbJutrBZvRPCBcD6Yg+GOB48zF+EnQ5Ip+Ef6gDLlyejkJFWtcBL4Mn4eYWsjAsVroVWo91NhmInTHBN/jyalbOrkKv4Q09dpUOl4l3YVzrL/OfB24XRg2nftSXWbMHaTuk09NlaIl6baPIoZvwQ+ftuXzx03gdABTK4Yg8XMAZ+W3XRF35uC2p1fRWSvVBFwF1PquN1rMWt91BtrKxG+lC+Yb7i5iv58iz91jazTSO3vH6nItO2iGbl+EJB6uCZf+61q0Sasj2+vn/DWLTcLpZfBTXNm/qHaxRLu0pb0DzvQfk9AUhdA/OswbAGc4cTMe+PCpk1w8FdhtE4o2qq9ds1RhfHc38nCSbkb9lGqk9Cg3oNAYAMG6H6v9VeZzkExsJahfajCRXzmlS82etAvOQz9DQPZ1DVOz3EHfFly6OQiRWbl4M0fQLa0SEj/QCJQXyNl3uXzbPpw0RxqtUsTOXdM6ztB2w4g8KT5RtI+lyQ8ygcjlMBjMMRpKTDiP0Bk054Ebr1X5J0xDsH7ANoDZ/craYhOgOs3ruxC7sfeRJT7Xgm5UKpFBzkIEYNaU3/d0da2dsraVMh2qDklP5o0zWxq9Ofrhre7LwkMr/yVPkI1L6Nz+B1pJv+eW+2KiJWKzEMf/TDNRdh0ov/VPd4dZNfjrbN8xDxrKsR4vFH1OxFtVw+pdrwXk7pfQVB77ts+v3sKWvJZQhBf531lXyX3xe+3qcWrzR7eSt5PHYJiK+u9pLRZy/0dpJI9+/qPdVySX01ckBMRPVRtKzut1zUxJPkN4R8RKNXRDC4T2Fn949NtvQcqbxTgWCLrW+jnNrIYTeRxYJ87eRhfdfhUztQ6If0J5CBdJqia44CzcEhJ6JH7/oG383Nygxh2zvaWddEF4wYmvOeLKY1xbP2NtUdKHAj+itVqHCs/PrjVGAR7pwRYEUTafJVsW+z4U9Dqhht4StYb7fCV1O3yzyRsejRTzvV29nUFGA7BvsdgUAvAGzunkqdgjoXolzbdluxqtnC84+cPX4KkXCr4Y0qx5R0V8O35yrVCEP68mLmFKkBM13bR8z1vLyF0c6C/ZNd6CDFIlG5CurdYYEj9Zqyoth7o9tE+jSL7l/CPdog89UiSq8flqJ6KYqGNtAsXWOM28isp07dHYMw2UBzF09mLMfA2cn7HXnOOn8FPhzo7Bj7JydzKm6bagcoBlaKDH0ZvtktH7+lUEiXKxfMDyBu0P63j7taZpiM5Ue4du+Sma6cQjHvKZ0kT+K+bNKxc4REQogQbrU0kYXbeYT4ojbdleuvrCSj9XW2tBx3khUfSNfxPRXYaGiJnXNivwjYt6MNQG8IjkkxlUbdHbgBRpa2In+NM5Y9aRFIWN1ksrAZVx6zK/172O8IJNDCUtfMRfQgw/VlXHD3eh4Y/zsoei4yee0MYX2ecPWfYpF1B2tPnrvQHXaqUZ017PlKrwg07cJUmBKnx8AeJh8c2rQCkv0iEX7IzqFKH5gjTKpejI9GVyZnZ2rslfnMky+uvetfCtucpxjOTZaiSUpKi/FXxjEHjRfG0P7R67nIiraip34nHDu3M0rs4v6iYH5ETmS4IXjcadpXiRyIkDz51D+/AM4qlPV/+ibSeckjC8zGgcIWQ57q5y2azRFe4h3cwpqyZipobKvQE46O4d+L+UNh89CgAzTrFmsCc2JFOV1wSOJ5BxRhk4aU1RGroJPYewkrwbdfCYx14+Xtcx39KiQpMXpB5jFKH7QXUzxI0FF9bvdAzii79h3t+P4YXmAr0pGVtt7ciKleF5qQXB2eFwjjaj5twhK7mdMwmztFTY0Y7MjW3n8V3vlMCNN7spxGuLVWAKeWAuZ6Cb45qkp7nFdxqx4lFgkv8fCYsydhWZtxHmzKZ5//espbRb1DonAV9nS4dr1zln3qEgxSuMRon9YxZu5tQnZDAfZQmSTKz4n0oTRDCk0FkJVMKbb5Sqo37J4GR+buFnMk7DXpaXQYuHwIO+oMLNLNocYSA8eS+Q+NEBe6Q3GE6aN14jtlkwzPBrN/iaGwnWd8P7NvPSY7b3Kw6mxGRvbkytqg1LWRf1w5SvilQp7kyvjB32f8EOrhwJ0n4sOmRjSsatAJtvHCgWhocuqjnqdtovVI2YmfuaEIzyycEhU7K3gIlDIN9D+OlK4rgMANWoYcCWz8K447YvMRCGvyWKwXCnPXjuUIYrx0WvW0gKP+hwl7S+3WzOxI5pGP5leXMGxp8xa8LHMuBVA3wzum5uZh3mRtn4AevcEGKl6g0tm5Bg3ioYjDoHeMtQVhRfitkZizRy2JJjOmhI/5DQ31ab7EJDC/pEGsXvWWfFj503J3PCsxx4No9Qi+TmL+E9NPW50ijPhweqO/QzUxBlJgcdJmjsls3nMciwOULtETjnTqPO03uyT/zFDJ6HkX8MddOhLwu8k9WqCqgzT9xnnTVl/tG42UXps4yLkEovtZEf7K2WbxGZ5zo7Ayd1wZ3Lb2FqllledmBqRLsfvExtONWReyKMPEqxmT8aXo/W0JRfN+idSQkyOT+fNW9/P8vWLjBnf1t+AeosgWTQWqi+OsscwhEubaM+1DP7h5+lmqPJB5FGso01Jggh4hZV7QF+i7efwg9zvHcecJBTp+R3qUJub1Ipp5Y2P2a8ljpdfSk/iB6CJsR4lW/E2+K9sBNHacgj3n2Rgr3GJ+Ccx7c4eIPr9zSJdl5XOoSX5QnKKiLoTO/qNs1oOmRDjdJhKhfkRIWqibrwu9rwnefnyJ3cAIHBENr8A/PorVDfemCHwozKUfoZzt3z+CSo6Lget7mZ4z4o/jjD+0HiA+ONBYa9AsndspDxf4EZCxnEujM4lNiEc4aLzrSYvpXxl1Ix6PMiBCFGztQAJ2GvZVi2L9i0qTudmdAVHxgimnHQ6C0pBx/s6N9zX88+xURRZP+O3x/+vfqoa4g4VzKJdI221bEG3zuDJPrd8rA3MLTgsSq/omCIN1AO5DBAko01WxNEJpHKs5Cx/j2lLjwC/hxhnwDi0ZSl3tTbX9IrrzL6QYVry6djC7d3QH1H1ltilHRzF3kJfTKaG1USOpLjEmB1xU4gqQ8MzWQhWTpfGlqPtl8xiKlCPBXonM6L22kn/iQN+OK4z66AUJB0xy5JZl9zmPtjiCQgp4RJ3wvJ8PDAgoTjkvkOD2xVsGdSivjPkhkxOF4CnxvYnmImfYYbQbe3makBJCWvLc3LFyDG+jjbUa7qc7Zk6Qpmm7rosxLDK8RLLNlDpUQJnrE3php74+I3a3pTl9Yj5uX+vrYp45YlZUmcbNocqpphqxOV0cOnwMH/FISgC1zpGSv20ZcLA250BPI4tevI6V5bF2xdihWYoMDWsEiPTT/C0fYHkfKIhl/y1RRS04g570pgPrMDn7DTDXBvJZY4pw0l6G21sZkLlabykLQo3Me6oisfp760QeLx5FRRE/ZzJzaG/3LOar7+7WTGm7LJv37hwf+hb8+WGhGaOOx2RbSYzB1/mLLzkvveo0rZ6Pk/dNTj/5M72dYHFLqR8QJlmgE4/pplpgU8Qvo+7uLfA6I+Mw1x/D6nI5A83c3xdqU40f9wdQYc8m1uT3P6bs3eIMb+HEV1vrOnZVagth08fB+UT9qokrUxkes5cSS0kTByKLyyAjOP4F+GSyvab3OKLWN5ClqQiuCDFr/ZJn45b8AE2lsLnLWLnhEqI3zXoF8tzMcs1VqlYVnxO+cGeuFVb+nQin+Y+A71KL6d5DofMZqk42g80q++khYky8mKGdycZaqH+wtc20xl721aGAyi8HEEj3dRJsgEY8/zxT8J0Hrs8Y+hHqJsk6lXrsiKRNGf41k0HSC0zQ7gQqltvy6W1z9bpWHGNr6vd2giVBIcL7KOg96V2N0uL+Z5AbkNX910qSmKdiLnrPVzmHTkgI1KAK56LBdPi8Xho1cHhIw+bglaulRIc6RTidFTc6JoxdXvnZbWat0lsCpjdseQBZds9E8HNwjMyTuUMwv7aBpDEOaNjgxA7ntBB8oTyL/6yCUzg+ZJYL391m61nsadEjFdC9TKnvQNYlRZDyMd9vBLFCc8aRbO+OoDWeSWNEaLD3vn8rWlRGcsFfGb8f5z2GeSoZ3d3xjiOUgov8s2Fl8vwiwYQ9zyzIcdU8NQpDu1z338aGyUjj17OJ2Qtc8R7bIgky91yEjeSXw14CpxkKIm8nTFDbLEz0gwpCy/WaT7c6J8kEiAN0/ZnnhKimdVmoMnCiUcyFqtfjqZGpZyF/bfD65FKT8bPWp4clSxSFoLJasC8gKJXr2TyhRrkNqUqtmfO28LaMSQY8qRv4zLLCzkG7Aoxzj8mc5WJPXoKwufcSAnGHumm492866kRFcVZztgy9d9B03B0Ik/DtKuG6QWDGl7pF6ycNzdS9d5BMpBAntDpA4VTa7jZw107j0czVvuPE+ONqHMEAtcXMc09G1vDLyeWx11tkB8/PydPyOKXTnx/N1VugDqESB/duE8CWIk8K147t0Z/O4/Bg2wx0OHQ4pJ5+gkI43xYVwXr0S8ZM0nxIyhnhaAElAgJHP3vBOnjjkavG+mzeS9oufM6/4Fv6ipYPZm0VQMBzpA+rSX69JjG2bLQZYZO03WLOF8RD2zp5uD743Qrud2WFddzvQaS9xsQuWhme2isXxQicTz2LRbm0xcOv6CLQx4nZthjs70lopAxLJkY0Pb9QH1JU12Y47/2bD1PXNuAzivdPz336KWedLWy9mhp1ZD1frsm9HrF9iDmD2si0SSy3ngVzKBwv8QSwhoEF8ES7cFMvu8rkctMPZCze9N31UKHY3zHQomSg6tBE2e2xKvILeSev+9IHRc0zyDySavbNgFF33iZNGrK9iPPQwYIPhOAL7TAe2pzk0RvsFgo0aLqpaOe1cPikykZRjgCggU8LUldYNeTJ3Jz/0e4QG65x4JuJalEk9ZEmD0Z81QM5D4BzlhodJDnkITPnVhZ+65jKc8n7WjvX9SqmwxIIab/EPfcJb3WK2PgZgabv1ye0JsPYEzmkMEqV1MZGK1NMz0nrv/MDhb0CTMU+WK+NVm4PYULQ5G2XxvNTEIZQIBHLNKbXZMLZwtpfZOKe5hQsXvah0d0uHmAgFeLSRzTQxOCNaCi4NJI7iIvjblu5/7nPubUukJ+hSYYc7pP60FNQjCBPbOoSHRmnxcKZD4QgPbRSIes68ZC4iVkN0Qz2XewtkU15kJ+OO0dptsRmUmOYZ/whWHsgUIcZWQNkw4ZBMFIJZVfTw2ho86oJ3klgcrbYSYwWWwsr/ttPzKOKBnwoqKSdXtipvNOrNl/xvN3oJmiPG6e0kASv8+k9b5B8WumXNwJvskBBBqAFWIGXqVcoeNjCQWCG4f5r1eYEIHqVyegvw+pzrFf0z8SclTrvSZCXImmZZBhXkBEpX0NB6cN+gz8Y9z/Yt/MxFGPC1GL5hwAVztAilUudAFeL5WzN2+/yDLXSQDaPxwYpfFr1FxmPHG8r1C0K6GfeN/obcTj+Upkq08+LFFZ8pHJDti/Uyx8Zb6dbtTWMbdopI6LrbEo77gFqDHgW4STWqEhj0ey6aGfSz2fUcHSTsSZxV/GMl/yQxxzCBFRVpR1Zc8n1Z4zzIYHAp99H+sYL5vxsm+swzgFr6jnouXZPXv7gl3KyzdcryVahijyBUp0xuIzC+u4FVv+n6jXuBp2ahfZHeRauM2pIe1odPq2+osh6LWX2ejfK9jk66zBQd1EmbBJBmVlsuhO6NAnRppdG/I3A8xJj+uxBZrrFi4p8edtu83Tre9T/9e67JnSb9q/4wrA6+hyx2xsPagSycU0jI3X/0mtkC4ohqHgMgfwZmUvkmEWMjH3po0FgeDI7DLfc6cF/mxk1/x6dA6oaimReo9+6RGPpSJL+/2GU/8uupKtTdEOkPqhxalOeLXtWshsnErKKWa+NICaHfg6gSBqndYal6/u/9U/u4+qtr5JUH7mSDw7Fgi8Ip2Sl+VQL3iXggnhVDaw1vz6kT/TY4U99eHhUDAa/TBfzyp9/+KzYPqClhBb5Y40C33/DsZaqf68HublexhFM6CuKf3D+YQLNVrl0i1eAV4xGU/H64pRj2m7gzP5auxXiHWMQeGPVtBWq4olwRablIrx5kR/y8osyuuHJcIw1kcKxPvFXkB5JMGDhymk/wOoTWNvHD1MTHMofEteuy8P6pAb0V7+NISKF9OCCFkdLC801rfoMP10AZa4tkAMkT5rVD7IHprqXSgPDfx4XTbggzemMUdB2TZOcweNJigbN4tryy5+WwQib5qBgoQRee6RivnBo24VpNxYosHmtCfWHe+pbAE5z6phw3beTIXCjZ+FZtuUsap/FxpnIVjOAroxThMuq2g9FDRs8AeYtBh3t68naDvufVO0xoqvVAxQdVAL7GDwFQM9k+GHKCIlFbZCIeQ3kYFG9AkQ9LQLA4XZcx/WrSzKZ5bzFZ9MbfbdyWJXHLFEcx4EPnUUGW1mMYjqU8yGlrKGYy7AdGswH+fh9coB8zRNM3yvoMwib498iXz2aWVsNlBz3c7GPYOCuS4zDTdb+iNfLPd7rQ3htm85+xgOSesrzXKiS1xYk1RZVGT30xITegwlTW/25vFaPLX5FikCIqMAP7Nc2qklRpMQUirczG56gizLKEXGc9BldXv+W8x3Fd8yB5N3fIc+w4ZIDwekCh3j0EgSkIONoy9M/Dy+bVScw8AmshXnEunlcE3nmBXGoCg2q2feaDitk+p5qvv3PaR4vdJgcH25OYbnzuG/zMT21ceoTqhH1/x+rIlxhZKsM/Gt1qDs4HIpbETcMCtyplrbDY5yr2KTcxwdvWhQ45bSEBaMCHKCVyPFFC5ZNn4kibQrCdbSLzNfdFNHVua89wDUTEJhlo226L1At0Ko93PMw2Im4i0wj6/ECVYQn2KGi3EVPJdQriwxLCm2evpVkZlNHfiuRQEC1Wq9Nvaq5JkrUK493eabswfGXvTgQU44IkkkQoXnf5AqcEDp8mXQKJzQiucLjhnlCZnX/SEwbD3C6HIK3Y5dQyh38iwHGDv0cNQdkxR4FWuJZQvJnJBSg1ZvB81vSLwtvLsxGP81ZeL65OtbL16JJaRcU5G5yzz6IWUcM3v1FLS8bSTIXQmP0azyKaKXYn+29hM2YGhvd9v50SwgLYKTfRBLoSiGxdfcQHY9rQ9EvDnsv7ti1ykT69FX/szA3egvxncaUg/T3Fxjm6e9Dk4FsKDkSqRTo6UT+oFtBVJuO+hgoxjc/Im6YkSRWjiAHyf+mTQuntyk6CNe7IOdNSQ2zDoZbUdZyyQmtwPeaCS0ir+NhSWWrsKYQFy0k1LFhr6xBj0gFeUh0c751ybnhghb5Am7rFLtXglCXnRH73dm0eFQ2h8BQop2TQO48a9/B5r/ZUBams7C+LgfM9R7J6KyoeskBuHiBiWo1X9dGIN0J/JUvnkxglvD9zBLE18eSRjV3p+jHDvsL8VRnMia2bq9Hpkjc61TI53goLtgzNDrJ9YG77hSkfwenMoU+F203KpcHgzFL1uC2Ta5tFyegrrqG0NkJjq3AVUqgjuIfwEFhRgADqnhxkRMPmw9u+L1gHs8UrlbyGDVP3CWzEfn8QDkpDTdFS++D0LmpqTMrUbP++KVZo+aBTNHmuogzs/q/AEOYdyzqAmQFU49mIWd8ykwoB78AC/VwVtOlqbUxvYT1KlPzXun3NAix80GfPzHeYvAL1Db/KytV6dd4+hsE0+ni/lvoVOis59RClYI1dsFOqE/1tUQRkKXOV7017ZpMGNbwufhMV9EkRQF7Lvo1ECNt+zrKtgvWCBnck27CFTUmWAqVk9WOVK/GmB2XB0SBRXpLhwOdWqUi84fY/SX/qLPK2fBuFDhM0DZcR6N3NBIDvMdHkUQiwitC24rJuSJEQNSWF/JNddmTEVaMy8Vnnlx1brykhhPdwSBekFDiu/AbwvuSj7thdAH0kdHCTHzR4PomQXSQiys6BMc0LabSHosdAh1DZKHRdGLovUpxy5GJCXhIBqxPD4VqvExv92b3f3I+AB/1akHyKJe/m1rAdOUbSQBwaHIMlss7VvK2mQxQd2dvFIiVbN6ooyoWUPOVFC+vafyc7hiBUAgsBYCGziYIDVjry4XcqpGSQkDpxb0N0dGafzBpubNUnl6clvEjUy4JQvFjG8mQoogBLFj8+R0QkYPc7TyIe7izaVON8r/vqS3KPSylFVh2fPizrZSz9H3heK560D19Y1sSRrhal6l40kFxucx3W5t8kjYSqe6gPPXSX/QYRuZ1W+uZM3iFpbUZ1PiGjTZdnU+Meej6D4rFPVc3D9aIsDdoDq/wpVEWBbgPm8c9Hd6UMFrUI75WkJI62Qzdhw2xilsc0ETHxCun4WPVMxL3+o3MkS8knupaQ/dLMYZD7plkcT7uBRg18+bJ4qXqoZXOSauzsb8/V6UVUEpiqjRo3cwWlkpJxH5sIKEBWAry1/wWunKwSgBXK3lTWTLe8yYht0uZ8Rgc037FBcltI4CJ9Q2me8JHcgz/EgSfQcvN7A9RSUAijllVBE+urp9UmKi356mJB9Z6CQcCAjx21Mu5aoAxvtj/qXcjbAjGUZVwOPOK35FPUgmPE1D+CH0iPehFXrcxRMJXoAfcMA8Vrujy9iFVlUR5av+ci0QUCDWLxo+HrWvOdxytglZsQhsdv6PO8tUYypkfW/n3mqikz0ESNKkybHXXrvP4ksScrPDZx4poRP4gwsdB6BetI8vsD97n7hNlsMzD/cRvHJvsswa08UbXmHF9ZXl3G3+QAqgiD2xZb6QlXyTbwwFfEJE/AQRTRcOHyDk4e3AgpJTUZSMlsE12Par41acHT2w27Yzb85FSul3Yvt9gw+Knxgql6RE3LOGt3cyAxGTi0GKMvkYcVhbvi1MkcvG+nr3W7ZcX6D9OM+H3gyS+h4fOMvEqLZ3tilQTeWajwhquanrMU9n0OIqNylKMCGEX2Sd5DWPDxqlzGpfbr3gnZD25RcsgnfZalv+NpCec0I/VtMzPopxomTenLaWzS3whc5WJQxeUYS1Gz7xw6fgajz4ljOM4U4RdHROW+H8CPifpJvNRXsADAJaqWLuntwLGFaeeCORrlHFX25V2PHBEFiSpK5B2DisYUJTGqyywMxYw3D4SmRBg6BJpoZO9XmxxPOKI80exw/3UDYY9MzkRBizZ5BcZebWcTm4eZ9XrOXEhUstxiMTZyhzue/f6nuzV5OYhsOKlqzJcLhuod5Eo09x/NyXOYWJnURgozCRI8LLt/rIrFHLIcRU0YIxjvU2gs+P+1Pt86uRSj3DnuHhjL2JH4u8Am93K/016soHOXtT+cPj2b1qWplXN6RqrfjLjlt+9DR0Qrxtj7DaT3ZIPM5sZg/OroDbBwdSeOgGVsfhu2HY9eoTvY/c0yrZfvi69ZKForD45ksEUnPmr2dBNI21uYnwC+9Lro1raU+9ZJk973gIz6z2BNq3LHhqIpgCype0lOLEr3vTrZjDBHXqbWS0CBcn8zhUTYs9qcWfW4ZdS92C6eRu0HGuZ0Ys3yKjdlRXzDSeYtPSD15Q2z5pyWGNGa7pNi4NRUIPYXKNvN+Rh2Jx6IT7zRfoTcBdRQLr+nUCNkr/9LniQL++bkATatTN8+v6ZyNS0/BCi9TrH19d19Y8Iihn+oCILTcriCWsuLYRSbdBExiZjRn4GdCsJt3OHEaSIGBEWN3fUEIAmwdoeFZDnUrsXJrz1kC5ZpCVDRVKp2kyIDofJH7QJBQPGLOckikNomzuiFemQqvd3N1xghOd5z70VtkQjQ49VKfYb+OXDOl6KBz0dPGBR72US3wPjqBcApN0RZCGxihp7P5bo8/FMIdMkr711rnHaAFzdMuoFxn/aQy5l4bnJGIAtUU8NZuKuWVSmZ4Fk+IEPIJzePb0UIAUeCr7XlOkTg/Yd55biIALW/r9XQFzHiM/WKc0Ux/S6MVjxIQ0RDqZOonvO9/Yd4NxAOAA2qXVN0rgn6lJhBvak60pMV/pX4YtIuOxJhR0p2jrbuq5xSGbw+97s6QS4tbqqKWVk/N6H29hSK82ZztKs7CnBy2XttOt+3ijejo2BHdvq1UTubqgv/mgQh0Pmii9Fg353+AfnAgf75/NA8o7fPccZTOgwSe8R0m7Ou5QDxLBVKH/FR9POT/P1kTTZWSiIwJVmDqcwk7Q+r6bCP/t5omNdDIQbdAxYVad8hMpLQJq6EfhL58EREUcHozVI9nf/ywKQEexHQBvO1tmSjSyNoSWxxq5WVwSlozAGhSGtH2+cAy65QKK00CE9Anhx4nClAeDPsbCGUEoHt4XS+BKvncJpg8hVNf1C+htGcDZE8KNbyoMv5KFApbkw+SYdt5RzgkgpL/AWjqswJXIiUQl5sWPAdgzNkxSX8WS5yvgCFqZwEdsnxUOItQ5SoVF8fnrPvDm0Xc1ZiV5XgRBTI+EXU5bD9Ch3M/Jmwd4+ixOeYTLAcuYRaFsglxm+kngL5OBWSmwEW7CA2ZnL0TPhl1F/5xM2hvH7ZDLUB3y2tzpwLLtA1ioRN1a6RCgOhvU/xmvAaPNH9BII8YW4OeNlLAMEUw612uBBrp78oq8o4kqWWrZ1hwcPkZejn0VjPYRMJayaI5gc1lGOZU37O+aT/qRcp9rflfVHAFjY9U72NBZRp0kwX5KOuQTo+8LojzGYOu5V82oOL0QG4yHCTHI9bSpzznzM9KkE/Y0Y3E/wp1IRpW+xwQJ6+sP4prvKIbGWIdaVkhQsm7mPfG2pCnWft8azzkbEQyt+lhDBj/harARVTZ45hf6uuLDX2/j+tDO0TV7ZqxbKF41cxLBvJgVHaMTjAZPZ7ChMLnzFAqmTxt13/kjREbyUEphzwyUlg9Wp+62SuGrdMSc6zH6RFZCjoFA7lB9iE8t+Rwc5Eo0gvzXLhLrk/8s9O0ItuMhkI9pnPc7cLdCldEQnPrVSpvNmJUoEQJGgKG/s1LU705/nf1fLDPbD4LSOKh0ps+lF2XALNEc7S3j5wsRnsh6o9lxENEh+DDvOoRWh1EdOnfNDvuOFRmROwlzrjyHQqoIu5GpN+r83dD6GHCmh90COBm3e8w3PmkjMjqpuKuVYk/2hAZsRTMYFtADH1yXREyaW+MaySN8ZPhxKiQHzjIRXW7NGnR8iGSddi4dbvGv1JnODiiq61+BaociJIi7DDcyViD4dgEwrAHVULRw7iyYoAnW1K/d7selqH8Jqa6cSs4CIm1YmsA/sQIVm8r74MoPL3lIHn1fFKEC7e3Gw9ELlYBF7G65yU5/1QMUQ4ucsw5WSqxLB1zbNRJlgUrzY7fFrvFahG8OcoFKWIW2LPelQXDkxysrpIn0iAZqjqvTAf8uJFxqbOPcmHF3gKNBt3JfiIn17nQFnRFv+Z7mQxcgETD70/G7uTUghaD8ZKfC1SObPYmoMWPk/TPGqAY24u6hmcx9cIoX83/RstQvSglKOYHiuZzvy/nA/wAuQG+8ef3nEoH7WiIW/X+cOT5qM5Jsl7cKYiBhcW3Z+JAgqRX5zLHmlxpsN97awhmn60OI+kYtv9zvGW698BaMFEoXdUT1I+3ecme25KUw5NSL7PYpFbCHIIbVi2Hd2QybxD+HtJlCwN3viM9LbKuWcGUhfornZAK6F9e5oSGHEHuas6pbM/V+umBqhm6NkQdm2jzjZmenkX56ZLfP4b8PLQG50kk0bx/z1WbRV9CxieSzxuAQDd6bR9ikXMV5bbdTNnpWwS1QdvpZugxc7ENshknFu8A3qI/bFJrR0zFAliUXTbb5y/fzqOdXAgWmSzMcgE3xAadMlMTn0y6D9Hd6d+HV09KHRW2T3AfSxx7zpWZtVty3jp4+Zmbt+vjYN2Z0qGFCJ/7jr5RGTMPjx4Vzo7AvtM6eTRs9YZGOzvsCRMFf42Di18ksURz1QfJL3bth/BT1RjU9BBXH/XNilEZ3O2PLd0CmLBJdnEjNQonx6X/zbIrLO6K2wnKe4aBPY2IVGkwFFp1BsLearTKUTo20viauddmvaSmSDHE8iSngKJ6vtcLnFeLVj6OXmCZDMEgT5C+PjKe3v8nBmhGchAncsrpnFIcXDSv+i0HT52mApht1DRQDqquFpE1ECb0e+ZXo4XINliD59URkThg4PeUfNcRce6YNtIDtKd6UAcM23UC1jJghmfakqDfGwgt/Q8rIxgvVI3B/rwrKW7dbZozVNjqqnIQ3j08O2XLM7aoJaJ/72OpCpFYUw+odDN7POA21YPJmHBn1FYInFPVp2zJ3fEVhBf8Z8k1OpwCTPXU1igNqsoiSNXRD6OVr8zjMewBK1T8E2diwrx/W2birlf4QAYKiVoOEgoTN/hak6qx9rKSmq2KKp7GcZ6BMHWzCE0AFox1XpD3Ox0obOCs9hhnIFw/OXb/Gv2ztukuMrKBjzgSMDFWKj7V4all4aK6IyAl2vitW/Ee4UAxYQSxnAgJqIslQndID0iNvuPY/6qi7x5Xux+413iA5FYfwxhVyDlj7FkaQECCGSZeVOuv4mbL9Y9RonRm81NmAmFGdiUXI57ywgGCbiU7nM5NU2uB4TflxrAX3Lji+nQ38QBvBta3hwSFZwmB+dL4vzC2F49rHHGSqiHteuPavfei+vp848Q/A1pV7lOZgERXeMHCAyzQ9BsG8k7Y63A3nlJgpduzHYBBbZOlRtOZivpgDFpDEJYyRcKs+N32kFNpmerBCdF9vHw4d4Wa20iCJymAY5Qgm5x2Tc4+chxkTfTBP0su7wJu6d0/XIvR5v3fKU0WzyIs46jT3C67ixpY7xNUmeuz7/wCKbESZPKY92NaKq5nozgWzRqDoczRPcmlHfJyEneA6YV97WXRHOQJ+IkuxzdgAjqNu5OjcW0Au08XSneqvGxXh9BoQ+SEIbwR5tDBPI+U4Vvl9avuDgWSP3aAf+uDkqiIVNsDcdShwbK5cF4uBp6oT2MzU09AGjn2q+9lNC68lYPSenZrB4m+tVfyOrqWoZVrOrDdjkoS1G+RxnBA4vgjnJhjp9gkKuxDPFZgYwnX8nkowFg877um0NS/kRy8i21yK9ZYSkKrviltAoQxyKOT8FYpJyOCSVZVkwrejjENet2XGeEcWvaDiUT+LdpnQZ0zQMkEPY6vcJaKZlpD07Cm0VJVlqgWOmoSzlOG7oDvuc8aa9mZ9cYBECa4W3btY7rRjLNqbyyJkBPaKXyQB4e0h8/g8xjzOimJJnOsLGOai31Dy4Sij6BM4P6VJGRUS3o/z5qEZlt8ReEgtMRwFRaGAifajGwCr8XwQyu0rZ5K3bTDVjrHsULFych335ZZ5twSFweImZrw6rNK6d5ffelUk2+U4/axLnZQK5b3IlhbeYt4x/H25JetNYQjiMIxfzzF9pWBuL0qsMEd/BmoFm0f9LtfSjr3YNAigMa53zwF5jvOETbpMvU/VTwbQWSLO1l8DPC+PDxGBhz+lwJTgO4bWSayPtoctNffhbHilnr8R/gWcvJzdz7P+9qBKCT7v+9CnYOE7xj855fxVayRTrPpFWLAuCzinhTSFquifOhJdPAsz8ZFPynX6vpo1oVKnFRdMUIXWh8pc5dM78oL+sBNXkgPWAa6phVhKA7flRmjtPjfhNSlsx4VBch32SddaBnh8U7EGV9FJXujNo819EhZoM8GzN61zw4DhFXVEKHDCRddWEcUw6wXuvbGwddsnDhH9z6/6hfMFezRCp7VS3rpY2fklBU6g1vlMykVZDWXuv0A1gthRCkgOP/NLCO5LZxi4kuIsm9c1PdVJ6+2WKc008omYy+KG+Etu6nO+NVHCfqulA66xv3wqJ2604kDAGKVURx5xFZYkehuAneTOX3R4XkzvVVXYqFCSJqLCjNThMOxeG6a24Pi2Wonmoswlu62zMHY+qvEIZPKyNfSS8/g/IC6lmDkMm3R5m9tnIy09Lwn83HjnHJjhiOmOpDOGJj/vUY9OLSsA/o8Ifh0JcMDa1BTdTG2jpvzxrjYs6GvfdG7tN/g8yF/Qcj3YHCthe8shVVO/doTQ2+QOHsgum2jD8togSCohfV13/wBwxIMO1X6Uss0fxLlkjC1Eak+iZynBgUNC7NyrQJMEwzXNgZ3a+sNvhlzxcFnLsv4DNWj/8hM55h2lEbiCXHffcU7d2V5re/boVW23nbE14hpLhK9a1SZWeUnfeC9rbjtTsUaAQK+sInBIr0gAbEO+jRBEOsVdOGCV2xWF8nL5/IBXkizvq2R3nNvGMkoXoQ0EHZ5e7+2lH2PN41afpv3SSkqHoaB9A+yYjLmw8kaIlDFTU/xVE6F8fpH71VM4fkzM57JUixObGbvU7+3bKk6ZFkdaZqOjKxtFsWuWw7Bc+h0XIweRXVL5x2QfI6i2yIZBttm4aha1pVtYfXPfCy9+/WMAS8DtbgQpjGVwkgIh7gEARvJmtJsbD7eVj7j3pEiyklISnWILwAFx7lXbdWJQMyoJoUlN3Oz8e2jRHnWUkepGHmP4/RDvD/k/gwYn5Trpml+URqCv0P4IZH6CKFe8z/V8VqST1mwJyT5vxer2JcoCeiFuN6GysVBIMe/Al64HHPMav6vFuoHHnIEVkQLcWybBMY2VirgWgTxOehdKnnqU8u7wZ//UQUS3OtoPyZPETKxJAhNifYNu7RWFiykEGQGJB9piWOZkoq/G8vxYK376mYF5beUxq+dhMSy9EkGpU7N5mIim9USssAAvF1w+DmEZdgPYAFlULp3whxbm79qNHyuLpeW5ojbnX9bxP8i4YDgmyq3jLekrRVegN1aMdLQX/lyF9IuA7cxAjNhU6iBzVplc/rtQGJfTiC9MQMA9PUi8h1qLci0KFG0X4JTGF52IiW9JD1myC2TMA6FLhb2B3ZsbfsGkwk9b53hH7pTu7AmAIbYgpNOfZ/07XLsrMSw/NqIY1jZpfTPmk0Ny6X3Mex/fL3hmWO9CxwXmEL6YqnYnIHvi+hI5DG3ncSxisx22BjwtNy6MJ0eH75GAUwuTyWvPyYPBq1+qMSAOkN9671qBQpc5UGcRfEvJRvkwRlOK0Z12+qpxAgrA2pJZOg8CDEuZ0wD/BP2ZUk+5a9bzY21ZeIifRAmMOdtixUHMbQ99ETUpAJ06zjog5GxteFO+dx4m/byteytCeHK2hQOQyOE6YdedF0fSctwA+NVdRCzZt6hbg4X+j7Mo9X+u8f9M/DG6EflEucWRHc7TRSwCWNaaz7Bu8AgkEGddtkCBDNMX6u9vsVb+qJt5WERkOafho/Ud1CUUDIHO9hzjS9WRHVBlz3o7J+VRBtKS3XkDkEZqv8Abw5GgsX1mD4q5X+0/LYYR3sc/834ZKtVEdnhEXr3rFavZtq7cqlJ3ahJAV3yjlibGs0dnTa5MeKh8JzqptXSmDP4OJA4iwQmQAbht6VppObV2FY25xwnTIc3XKblG9fWx7Fn4pgCwCCrHaGhaRWumHGkGkS7RGM6HazGRO1F/SxwzbupZJ3VYovM64OSqXHB8TVbXDH1MEZIaT6+LLCMMHD2y0nr7A6atf+o1Qa3zMzoy3iqO1nJhq5bs49n4DCTtNYMGoV3DGNsIji4d+UlImA87Xx4SdXWF5eNwoeh8gHLlQNP4C4jopQxvFDu113Daikv9V3+AaYyVtSe+vdzvIOcykQnnQR+2bhPLWpUQKp/jxjMJVpaWmFEjaVdIZQTybbIODy0stZbjNvVO+De1AUG7IVrUDw4glY2tIuy27dBMtr+iSaVUahgLe+SCbR/C74IM9C5ERnLtG/NQKHWOjPWn7XKQfZukBXAytfID7toulqBMjCCShj1siNDmjocKO4dtd9eBp1g9DeKnrSOJj4cdTaCXVNqNA/xOCfSOCR/H1tHnpDsCbdGSuq9nIlJdGXij9B0mmKXEaR1BDdHvMuOtvHy3DINCRgxsx1m5dXIIPWyk1t+/gwh+oeOauKmWUK0fQ11wvXXj0WTwO3HVPEyg9dVAbBrAGY2+0GDlxv9kibzmuKtfcktNf1J03L/fPBCSKtVBUa23aZHytMe1BJP3XI9h3wVNEQPK9JfWnBibgR9YtsmEg2IrIDBD7KKklF65/n+kFo6Zjr5uwDSZGJ//+3Btcb2Z6ujU7JHL7JGu8gtkmSZMWYUFpjikSOIoIzr1D+HCSHRnCmg24VW68NvIs39PsK+n6+2xO+VItOZcQWbE/SHaY330j23FTFdfi1nSBvWVTGtZUuIpucwQ/iTK9EV61ozXl58wOFb28+xno2AANsOfkhE34L1wHpXteg/rmJodbhIbnGg2FpOQb4nQAYxPc0Rp26RrP7t57zf2TwlVhOrCj6lBfNo/z7oVDvQx8wBlhZGRUg4fNa0JJUtU0XoHF4OOcm9GqhP+cnw/r8CpC9/C1s5TO0i4YKUbmBQts5OxE8iMxDdsfmTQpe2fVMR4wmZZ7qdon3bWwTohkWHmHxiRgmivsBgxVrfwOmbZRy2M5J+2fjl30tu2eyp2Q1CAgwrEsmvHt1fcOZkrxwenX7tekwmuMrcPr7082ModmCf1EfNK/LOeRe7mx+QEXLsWTOglz4jVDlBuHFUYWXWMT6Gea73PNYgEt55GBhnvIM9pr4DiLD+joPzCX8c9u7lQcgHeZ1dEIKxL4dYp8Wr3U8t9S6L+DhXcYKcF+2PDAAfXqGs5uGkMNEcxhbxhi+0YCUfxllyqrd/nCFGP0rxvvTVjwFzf2oFe1vwQFbLggGPlzC0ff8zPcldA4VSRT9Ee1efM6cXreNRrhHMhVYW+NavD8V37D3LBLO3CvRp+0oAeYqgo2z+E3at5yMki6O5Cu5RAjl6VQvBSsLaQroD1ynpvqpd5OCK9Oa+1HMXB5r2uESonJnMk4c9pr0nBiPqQMdCwqnVxD5ZLldGaFFNTLj+7e8f8K8Nnfjpi/0VnPtVe8FHRtu7Tz2pw8vU7hrvTVrx+SltIvv5BG7FFlZAplHFMV/lb8pOZDUzkFxrBL7CLvt4JaiLA/hgTuRNwtUX2OHbvCTCoBbnyOlUwBX7VsqG3KRKSdtYqIvAj2dE2YZ/VUVqMM1qqyA0ibQbB/TFtR+rmml7uR4ErqHXlhx7md+WXQMYXwjOyH9acXYCOrESyKb+TR+n7ETgY53q1mqEEIBdXac8o4mR71IxSNdKbM6bNikwHyzaZcChWgXgpZVoCq/Y6UlpQqH431ERqfH9Rb5mkit44epCy5pg/xtc6/gY2KJkU1JrDUTn3LcRkAEPBk8h2ga+8f3H1/iryfEIHK4lWJmDfRXP3UR2P5sc5OLzcRZ2VHtkJCXBjpgMDi0QkBD2hGvxf52M+Vo/73lvJ4c/UavZu+TPSslz3R1Y86ufoJSyh16+WmIPoC9RtNd44sSXi5AJEgJ4u9uzrVTxTNU6tjA0EdU5KU7tMPyqyyfAq5v79wQV46IyLQ2X2NNySLh2Ghfzz/8dLGLr3m4Lr1QdKb20dRL+kd7VMgUrGBPf8HPdakMeFlKQShmVe5zj3SrdotBQmASS4+w9iFsOcB5vu/ndvW6D0FI8aj4ETKLNvRnYaVWUYsz/30omN/eLgndMmUlYRQ9Ux+oIFxkPkI06hiIN1fyvPZrIUxFpJ9KQ1dRqWR2O9pc2Fr/HlY6lgMpzBI8XVRmCAkzFTz9tcZY5wtlMYd4Z1o9kr7V8np8n5/Kqmr0zpnMFp2liaf2kdFCug78oJ9A+X8GhA8/adQpg/H4VqvH7ELs+j0UNXIGmf1fvwDU5fDziBCHqc5lvjdIZXxOUKUz51GylWo/XqgoIbNPiQXEXNC/5n+UDLwMFNwK63j2Zt5+uuALYzq0JiZ24lRyhm1zXz8SnO0ktQnKqQFvLZ9lTCJdsr1RxPpD8oUmRAQhmO5NQk9tyvz+l6KEWYY/osVF2wNEfXYFqlNTBMTObqgHt7PnmmY3HtDC98Qg/x9tsNUVu8Lt93NHf8Vi1Z4V+hYirj3S5U9B9K3fRN03uxn4si0ImxUDtinAfJBmt/5VLNl6vXqPUKz9GmLZmMvVEgOZjWQkXK5fq0arDbWuWBa77MlgcolctdWbCkpIisNi03IA1+aBjM3ibT6BW2jtvaIuyQU8qo5KTc630gZ0WnmCXc9UyDrCT/wEay9lED/kXS9q8nBlTttTr92vPmDqo0/yGdHLY0ReJ9B0NsqN9y2Qh1Rtnj07WJNelsX6cIYTBvLtTZYndB61VpjKbum8cvADVqWRzNJDwMPRlMyG86ePSBHcMdjSJXlbRqT1NGl/63evTjC0yxqqaUsGJKNyeKeESdWXi63BTdYgmmiFYfa42QEhnwkyzY5iWvc4UIwyIdbtapvOzOybJmIInKAob8TDfU5dp0eG9pyXQUNRuIGe/Vz+XsP0ZWQ8zss37zkp65XNyfiCwS+/yHL+5ug/kwteQtSMbdTCv0lj3GabI59mJReNRpO5WCvlqXFJZEA4nOO03h1ELafwJw6DEC5RV8j3V7DzUb8BhFlkMGLLXZjssTEP+VX1ilgGhZnGx5mfCxUzAC3H6vIhj6KtAZ4YCJvUbhNqWvI9Ok+r1ZPxsvB0Dm/uMWkbBQRt/ylatSO/fPfbBQSDaPET0bqjqT86kmDd8DKMcRRcRnhK2GjVq6WfT+LYSqRtDNO2Fr4l0PUGmRdo5mpoPVltHG8uyacqMfRJz0zv4xZwUJ85o2h+9kM93cGYuXTDEVM5P0PBQWhcE01yDKotGzLoF6i+LoMNuhNu9iOdKQEcq00S0LJ2rQQSoQpxaixUNpxrRVXgRfePw1DLDFl64CEU8Gw6ft1dHdJf4tNF8E2jhgrdwaX9B1q8dQqV7dvV2+swzeNU8LVE4QEeuvB1anuTTIckZRqkXsOVFqfvXQ42L/I4SIJ8hiYxR6cIxq03ab7I+aAYQbH5NvjwjM0+VG6GKVkgBGRZILCqOpdpgPM70kuIqL6FDk9zkuZrR3TkYGwEwPO28+MzHXLCj+NOeiDBqIhchQRNV2c8DOQgO+r4AkbWn9zxH45gmHr5bkQRKXs4M9siZS9vTf+1Z/2NlwxkGDDFnLuoVQCE0G/BFtcJ4By2V8nm2KITyy4As0QEpLs+EhCf5iWqB6dS//LHpb49zypZvXLVoOsHy0T4uFEPdl+ehIjmvtqajO7tDVSsaXKBH0TgFjZbOMU6TovRQq++UzpqaiVT2JJC049vAodupWYtudmPG+j0tw74I/HzUCM7Vr7hA4CA5xdj2Hwvkm3r+q+odtACtlXrxmIfbezlNe816HG8KPgJaPa/vf2+edY6ut7vY/ILcx+HE8CrdXJXCYotfWoG7QUV0X2xWkPQW4KjCDY0f6xkfmPhHe2qjnAn6gXJQHTpKATG8Fbwqc/lvVnnEfO2MDvDx/r9cizOIgKXuhgTa9P2tL3gITS6aDM1Jc4jSkbjtBFwhVffC/kDkdwP3BpwF8gAYF0fD24VMgeEgqqRaC3HJVak/El/4cArTtWSjEyruLSl0uXwSeGM7Jiy5HF5KNCY/tcrqVCplVl21sDkQMjGTN/dJRU2OKgYvITGbqd+J/2LEcI/Q64JNF1/tsBFRVQ9pAhppw5LQZgnGcAUrnfe5OrJsGeYubLJ05guWknbfg3SsW9bncmL8cWjBGxF+zfToo7TbMae5Ps3nzazyy+0VFkQTNH2x5gvpUalOypPhNPPC42s+lNtrQg6amResXv/h4YW7CR/DeBuTmKOjV6fIa3KXWtTcMS75qUPsJPdNWpPYAGMGKPISP2Z+XNWoNjWGBNPS99r0Iz9AOJRH1tvGziUQPr84O8qXP7kOPFXLS9HEC5qVvUR9wYfJN94Ct2cejPdUQ2ItQt3KYmUuvqUIWYFgltudkhHEf+m6IP/SXQSQx8pG2SpJV92xX+LFwAGV9ZJriIqDPyvN9ygOkMWXsh70z02qv7Yr4ZLsgcUItHyXmOzQy+hxaSaabruB2s8spdv1qWq5SXE9mWhdvC8ezRZLEFeKLeISvEKLuTXISEc3uzP/WT4BWOJbFQVeuUmb13MeqjbGjWtT5qkLWeSOORFXYxjn68Y6sWoqlSJu5/HjkcRmQESCI9cnGxGqZK8G8+rPp8ZqsK7EOqtGAIyomGJ1J6q4csyDPOo0Mtgp/rJTQqXq0GiQRVVZ+EO3psZ0pDL2Ns2qayAyw+5ddjymoPOE2xCaqOdqMPwTNGx23P8niQvLs7NTyAhl0zCybuj1dvVXd3ddoH3ITxehPQ7ksFjHM30SCQJlta/cemgc4oXREjuS2utptBuCAJJ1dts4gtc07HkbcULmWVNgce8QLGgslhjW3C8H1ij2/+X4aChag5DxoRg+6AUB0Tn8LBd3Lm9f9u3/sJfMYAdHnC04lls0R01Tn125ic6JnZRc7K3WJ7a9GHLWVJxaHiWCsqWkL96VJf77XlSsA3CkLD497b/W0/lvPdkmKg9Q3cKjAsN1wEjR2mNhtGg/QksHdlK9luofQSw8M4eyf3KTQJTnLUwVT2DGQfu0e13FkknOdigbucZ7ZIlumMNF5whld4Vn3jNa4iCv4hJAeRqgmUbkFiZFsaqMtKYhGNB/MCIws0NNimmvDwl6Verx5zMHnlRiaBq7CT2vB232tyzH8CUsm6lIDy3BkGUGDeOPZ6WOtAWSBp5h2fKEaj2d1M+iuMTnlF2Qi1UpPebglIrIhgZcaosOWdXK8pX8FoKGDViTWRUifqmbQKyNkwVAvT8RtIoDIJFz8Ctj53MzDEc6MeRiGU0IGCsvSAr7fldo6FuS3KtzdExAr80dKXYR6Q/cmsmBZfrMLZHR1HkrYADJ9ulQv1QOLRc5oYHKlfM+602EeN5ehrT9Ik0Vz/9YdbHghLBYkk8TOuRI7fR4OGhPk4JBbn/l8WzkkAH7L7mNG36NPqz6PK0rofIdhRNETIdmX1pK2JKk5OOiI868GIeid/UOeB3v54V35eGThBbh42q8eiGcJ/yK2IidchzZqPlQh7VmZMdzp9GjqUCszLots+QvNcPNX7rAa2OTVDiD7BiI3Pf8gCvYQlw1tsdy/XrQx9rnubCG96ndANmFbJ979dZB+YtFlPJhYNl2mEVL8VmhNgK5BUH/mJW2REtF0o9j0mEBqVbQ4HHTRiY4IduQwj9MRliqmdWwphtYbAKN1HtbUdB8COFJ7o7lIAAbF96mhUGk5T1olswJIyNWBYOTH5DHjrIPTk1idc+stGJ14DiR3wAslW+ZE8gVlXrSsRumYGflmC18Z6CFQfbTVrZiUudeXDHuYRynaGG5lMy8wxLVwDAkjaNm204UA7KhAq0RygJD0oBc19sVxj1J8oKw59wbMMnHhchRspoOQF9UMQObq5AZXIFgaY2UqVl2coNQAAYs91hgPbXKSPX8SBNt5wcPHyYw5qXwAAA5OdMK59hCI39IAAA==" alt="" />
     <div class="brand">CROWN THE PILE<small>THE SEQUENCING CARD GAME</small></div>
     <div class="scoreboard" id="scoreboard"></div>
-    <button class="iconbtn" id="btn-radio-top" aria-label="Radio stations">📻</button>
-    <button class="iconbtn" id="btn-sound" aria-label="Toggle sound">🔊</button>
-    <button class="iconbtn" id="btn-rules" aria-label="How to play">?</button>
-    <button class="iconbtn" id="btn-gear-top" aria-label="Settings">⚙️</button>
+    <button type="button" class="iconbtn" id="btn-radio-top" aria-label="Radio stations">📻</button>
+    <button type="button" class="iconbtn" id="btn-sound" aria-label="Toggle sound">🔊</button>
+    <button type="button" class="iconbtn" id="btn-rules" aria-label="How to play">?</button>
+    <button type="button" class="iconbtn" id="btn-gear-top" aria-label="Settings">⚙️</button>
   </div>
 
-  <div class="turn-banner" id="turn-banner">Welcome</div>
+  <div class="turn-banner" id="turn-banner" role="status" aria-live="polite" aria-atomic="true">Welcome</div>
 
   <div id="opponents"></div>
 
@@ -2444,16 +2526,16 @@
   </section>
   <div class="hand" id="hand"></div>
 
-  <div class="message" id="message"><span class="dot"></span><span id="message-text">Welcome!</span></div>
+  <div class="message" id="message" role="status" aria-live="polite" aria-atomic="true"><span class="dot"></span><span id="message-text">Welcome!</span></div>
 
   <div class="controls">
-    <button class="btn" id="btn-hint">💡 Hint</button>
-    <button class="btn" id="btn-pass" hidden>End turn</button>
-    <button class="btn" id="btn-skip-cpu" hidden>Skip to CPU</button>
-    <button class="btn" id="btn-chat-game" hidden>💬 Chat<span class="chat-badge" id="chat-badge-game" hidden>0</span></button>
-    <button class="btn" id="btn-emotes" aria-expanded="false">😀 Emotes</button>
-    <button class="btn danger" id="btn-leave" hidden>Leave game</button>
-    <button class="btn primary" id="btn-menu">Menu</button>
+    <button type="button" class="btn" id="btn-hint">💡 Hint</button>
+    <button type="button" class="btn" id="btn-pass" hidden>End turn</button>
+    <button type="button" class="btn" id="btn-skip-cpu" hidden>Skip to CPU</button>
+    <button type="button" class="btn" id="btn-chat-game" hidden>💬 Chat<span class="chat-badge" id="chat-badge-game" hidden>0</span></button>
+    <button type="button" class="btn" id="btn-emotes" aria-expanded="false">😀 Emotes</button>
+    <button type="button" class="btn danger" id="btn-leave" hidden>Leave game</button>
+    <button type="button" class="btn primary" id="btn-menu">Menu</button>
   </div>
 </div>
 
@@ -2461,8 +2543,8 @@
 <div id="spec-reaction-pill" hidden aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div><div id="invite-banner" hidden>
   <span id="invite-banner-text"></span>
-  <button class="btn primary" id="btn-invite-banner-join">JOIN</button>
-  <button class="btn" id="btn-invite-banner-decline">Decline</button>
+  <button type="button" class="btn primary" id="btn-invite-banner-join">JOIN</button>
+  <button type="button" class="btn" id="btn-invite-banner-decline">Decline</button>
 </div>
 
 
@@ -2478,11 +2560,11 @@
     <h1 class="intro-title">CROWN THE PILE</h1>
     <p class="intro-tagline">Build the piles. Empty your stock. Take the crown.</p>
     <div class="intro-spacer"></div>
-    <button class="btn primary intro-play" id="btn-click-play">Click to Play</button>
+    <button type="button" class="btn primary intro-play" id="btn-click-play">Click to Play</button>
     <p class="intro-credit">A RanaGames game · Sound on recommended 🔊</p>
     <div class="home-screen-tip" id="home-screen-tip" hidden>
       <span id="home-screen-tip-text"></span>
-      <button class="tip-close" id="btn-home-tip-close" aria-label="Dismiss home screen tip">✕</button>
+      <button type="button" class="tip-close" id="btn-home-tip-close" aria-label="Dismiss home screen tip">✕</button>
     </div>
   </div>
 </div>
@@ -2499,28 +2581,28 @@
         <p class="tagline">Build the piles · Empty your stock · Take the crown</p>
         <div class="mini-cards" id="mini-cards"></div>
         <p>Build the centre piles from <b>1 to 12</b>. First to empty their <b>stock pile</b> takes the crown. Star cards are wild!</p>
-        <button class="profile-chip" id="btn-profile-chip">Playing as guest — sign in to track your wins</button>
+        <button type="button" class="profile-chip" id="btn-profile-chip">Playing as guest — sign in to track your wins</button>
       </div>
       <div class="menu-right">
         <div data-event-card></div>
         <div class="daily-card" id="daily-card"></div>
-        <button class="btn primary menu-btn" id="btn-go-online">Play Online</button>
-        <button class="btn primary menu-btn" id="btn-go-solo">Play vs CPU</button>
-        <button class="btn primary menu-btn" id="btn-go-campaign">👑 Campaign</button>
-        <button class="btn primary menu-btn" id="btn-go-tourney">🏆 Tournaments</button>
-        <button class="btn menu-btn secondary" id="btn-go-friends">👥 Friends<span class="chat-badge" id="friends-badge" hidden>0</span></button>
-        <button class="btn menu-btn secondary" id="btn-go-profile">Profile</button>
-        <button class="btn menu-btn secondary" id="btn-go-leaderboard">Leaderboard</button>
-        <button class="btn menu-btn secondary" id="btn-go-rules">How to Play</button>
-        <button class="btn menu-btn secondary" id="btn-go-settings">Settings</button>
+        <button type="button" class="btn primary menu-btn" id="btn-go-online">Play Online</button>
+        <button type="button" class="btn primary menu-btn" id="btn-go-solo">Play vs CPU</button>
+        <button type="button" class="btn primary menu-btn" id="btn-go-campaign">👑 Campaign</button>
+        <button type="button" class="btn primary menu-btn" id="btn-go-tourney">🏆 Tournaments</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-go-friends">👥 Friends<span class="chat-badge" id="friends-badge" hidden>0</span></button>
+        <button type="button" class="btn menu-btn secondary" id="btn-go-profile">Profile</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-go-leaderboard">Leaderboard</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-go-rules">How to Play</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-go-settings">Settings</button>
         <div class="radio-bar" id="radio-bar">
-          <button class="radio-main" id="btn-radio-open" aria-label="Open radio stations">
+          <button type="button" class="radio-main" id="btn-radio-open" aria-label="Open radio stations">
             <span class="radio-glyph">📻</span>
             <span class="radio-text"><span class="radio-station" id="radio-bar-station">House</span>
             <span class="radio-track" id="radio-bar-track"></span></span>
             <span class="radio-chev">›</span>
           </button>
-          <button class="radio-toggle" id="btn-radio-toggle" aria-label="Turn radio on or off">ON</button>
+          <button type="button" class="radio-toggle" id="btn-radio-toggle" aria-label="Turn radio on or off">ON</button>
         </div>
         <p class="menu-credit">A RanaGames game</p>
       </div>
@@ -2528,7 +2610,7 @@
 
     <!-- server browser -->
     <div class="menu-screen" id="screen-browser" hidden>
-      <button class="btn back-btn" data-screen="main">‹ Back</button>
+      <button type="button" class="btn back-btn" data-screen="main">‹ Back</button>
       <h2>Server Browser</h2>
       <p>Open rooms anyone can join. Create your own, or join by code.</p>
       <div class="menu-section">
@@ -2536,16 +2618,16 @@
         <input class="text-input name-input" id="input-name-browser" maxlength="16" placeholder="e.g. Inaam" autocomplete="name" />
         <div class="field-note name-note"></div>
         <div class="room-list" id="room-list"></div>
-        <div class="browser-status" id="browser-status"></div>
-        <button class="btn menu-btn secondary" id="btn-refresh-rooms">↻ Refresh Rooms</button>
-        <button class="btn primary menu-btn" id="btn-go-create">Create Room</button>
-        <button class="btn menu-btn secondary" id="btn-go-join-code">Join by Code</button>
+        <div class="browser-status" id="browser-status" role="status" aria-live="polite"></div>
+        <button type="button" class="btn menu-btn secondary" id="btn-refresh-rooms">↻ Refresh Rooms</button>
+        <button type="button" class="btn primary menu-btn" id="btn-go-create">Create Room</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-go-join-code">Join by Code</button>
       </div>
     </div>
 
     <!-- create room -->
     <div class="menu-screen" id="screen-create" hidden>
-      <button class="btn back-btn" data-screen="browser">‹ Back</button>
+      <button type="button" class="btn back-btn" data-screen="browser">‹ Back</button>
       <h2>Create Room</h2>
       <p>Your room appears in the server browser unless you make it private.</p>
       <div class="menu-section">
@@ -2554,54 +2636,54 @@
         <div class="field-note name-note"></div>
         <label class="field-label">Visibility</label>
         <div class="seg" id="seg-create-vis">
-          <button data-vis="public" class="on">Public<small>listed in browser</small></button>
-          <button data-vis="private">Private<small>code only</small></button>
+          <button type="button" data-vis="public" class="on">Public<small>listed in browser</small></button>
+          <button type="button" data-vis="private">Private<small>code only</small></button>
         </div>
         <label class="field-label">Max players</label>
         <div class="seg" id="seg-create-max">
-          <button data-max="2">2<small>players</small></button>
-          <button data-max="3">3<small>players</small></button>
-          <button data-max="4" class="on">4<small>players</small></button>
-          <button data-max="5">5<small>players</small></button>
-          <button data-max="6">6<small>players</small></button>
+          <button type="button" data-max="2">2<small>players</small></button>
+          <button type="button" data-max="3">3<small>players</small></button>
+          <button type="button" data-max="4" class="on">4<small>players</small></button>
+          <button type="button" data-max="5">5<small>players</small></button>
+          <button type="button" data-max="6">6<small>players</small></button>
         </div>
         <label class="field-label">Stock pile size</label>
         <div class="seg" id="seg-create-stock">
-          <button data-stock="10">Quick<small>10 cards</small></button>
-          <button data-stock="20" class="on">Standard<small>20 cards</small></button>
-          <button data-stock="30">Classic<small>30 cards</small></button>
+          <button type="button" data-stock="10">Quick<small>10 cards</small></button>
+          <button type="button" data-stock="20" class="on">Standard<small>20 cards</small></button>
+          <button type="button" data-stock="30">Classic<small>30 cards</small></button>
         </div>
         <div class="stock-stepper" id="stock-stepper-create"><button type="button" class="step-btn" id="stock-create-minus" aria-label="Fewer stock cards">−</button><div class="stock-stepper-val"><b id="stock-create-val">20</b><small>cards each</small></div><button type="button" class="step-btn" id="stock-create-plus" aria-label="More stock cards">+</button><div class="stock-max-note" id="stock-create-max"></div></div>
         <label class="field-label">Fill empty seats with CPU</label>
         <div class="seg" id="seg-create-fill">
-          <button data-fill="on" class="on">On<small>start any time</small></button>
-          <button data-fill="off">Off<small>humans only</small></button>
+          <button type="button" data-fill="on" class="on">On<small>start any time</small></button>
+          <button type="button" data-fill="off">Off<small>humans only</small></button>
         </div>
         <div class="field-note">Fill on: empty seats become CPU when you start — even alone. Fill off: starting early adjusts the game to however many humans joined.</div>
         <label class="field-label">CPU difficulty (fill &amp; takeover seats)</label>
         <div class="seg" id="seg-create-cpudiff">
-          <button data-diff="easy">Easy</button>
-          <button data-diff="normal" class="on">Normal</button>
-          <button data-diff="hard">Hard</button>
+          <button type="button" data-diff="easy">Easy</button>
+          <button type="button" data-diff="normal" class="on">Normal</button>
+          <button type="button" data-diff="hard">Hard</button>
         </div>
         <label class="field-label">Turn timer</label>
         <div class="seg" id="seg-create-timer">
-          <button data-timer="30">30s<small>fast</small></button>
-          <button data-timer="60" class="on">60s<small>normal</small></button>
-          <button data-timer="90">90s<small>relaxed</small></button>
-          <button data-timer="0">Off<small>no limit</small></button>
+          <button type="button" data-timer="30">30s<small>fast</small></button>
+          <button type="button" data-timer="60" class="on">60s<small>normal</small></button>
+          <button type="button" data-timer="90">90s<small>relaxed</small></button>
+          <button type="button" data-timer="0">Off<small>no limit</small></button>
         </div>
         <div class="field-note">Time runs out: a card is auto-discarded and the turn passes. Three timeouts and a CPU takes that seat. CPU turns are never timed.</div>
         <label class="field-label" for="input-create-pass">Room password (optional)</label>
-        <input class="text-input" id="input-create-pass" type="password" maxlength="40" placeholder="Blank = open room" autocomplete="off" />
-        <button class="btn primary" id="btn-create-room">Create Room</button>
+        <input class="text-input" aria-label="Create room password" id="input-create-pass" type="password" maxlength="40" placeholder="Blank = open room" autocomplete="off" />
+        <button type="button" class="btn primary" id="btn-create-room">Create Room</button>
         <div class="menu-status" id="create-status"></div>
       </div>
     </div>
 
     <!-- join by code -->
     <div class="menu-screen" id="screen-online" hidden>
-      <button class="btn back-btn" data-screen="browser">‹ Back</button>
+      <button type="button" class="btn back-btn" data-screen="browser">‹ Back</button>
       <h2>Join by Code</h2>
       <p>Enter the 5-letter code your friend shared.</p>
       <div class="menu-section">
@@ -2610,15 +2692,15 @@
         <div class="field-note name-note"></div>
         <div class="join-row">
           <input class="text-input" id="input-code" maxlength="5" placeholder="CODE" aria-label="Room code" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
-          <button class="btn" id="btn-join">Join Room</button>
+          <button type="button" class="btn" id="btn-join">Join Room</button>
         </div>
-        <div class="menu-status" id="menu-status"></div>
+        <div class="menu-status" id="menu-status" role="status" aria-live="polite"></div>
       </div>
     </div>
 
     <!-- profile -->
     <div class="menu-screen" id="screen-profile" hidden>
-      <button class="btn back-btn" data-screen="main">‹ Back</button>
+      <button type="button" class="btn back-btn" data-screen="main">‹ Back</button>
       <h2>Profile</h2>
       <div id="profile-signed-in" hidden>
         <div class="profile-handle" id="profile-handle"></div>
@@ -2632,9 +2714,9 @@
         </div>
         <p id="profile-since" style="text-align:center"></p>
         <p id="profile-google" style="text-align:center"></p>
-        <button class="btn menu-btn secondary" id="btn-link-google" hidden>Link Google Account</button>
-        <button class="btn menu-btn secondary" id="btn-profile-leaderboard">Leaderboard</button>
-        <button class="btn menu-btn secondary" id="btn-sign-out">Sign Out</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-link-google" hidden>Link Google Account</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-profile-leaderboard">Leaderboard</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-sign-out">Sign Out</button>
       </div>
       <div id="profile-signed-out">
         <p>Sign in to track your <b>wins and losses</b> and appear on the leaderboard. Guest play always works without an account — <b>tournaments are registered players only</b> to play, so every name on the list is a verified account username. Anyone can spectate without an account.</p>
@@ -2642,16 +2724,16 @@
           <p><b>One last step:</b> choose your Crown handle.</p>
           <label class="field-label" for="input-claim-username">Crown handle</label>
           <input class="text-input" id="input-claim-username" maxlength="24" placeholder="e.g. Inaam" autocomplete="username" />
-          <button class="btn primary" id="btn-claim">Claim Handle</button>
+          <button type="button" class="btn primary" id="btn-claim">Claim Handle</button>
         </div>
-        <button class="btn primary menu-btn" id="btn-google">Continue with Google</button>
+        <button type="button" class="btn primary menu-btn" id="btn-google">Continue with Google</button>
         <div class="menu-section">
           <div class="opt-title">Sign In</div>
           <label class="field-label" for="input-login-username">Username</label>
           <input class="text-input" id="input-login-username" maxlength="24" autocomplete="username" />
           <label class="field-label" for="input-login-password">Password</label>
           <input class="text-input" id="input-login-password" type="password" autocomplete="current-password" />
-          <button class="btn primary" id="btn-login">Sign In</button>
+          <button type="button" class="btn primary" id="btn-login">Sign In</button>
         </div>
         <div class="menu-section">
           <div class="opt-title">Create Account</div>
@@ -2659,11 +2741,11 @@
           <input class="text-input" id="input-reg-username" maxlength="24" autocomplete="username" />
           <label class="field-label" for="input-reg-password">Password</label>
           <input class="text-input" id="input-reg-password" type="password" autocomplete="new-password" />
-          <button class="btn primary" id="btn-register">Create Account</button>
+          <button type="button" class="btn primary" id="btn-register">Create Account</button>
           <div class="field-note">No password reset yet — keep your password somewhere safe. Your password is never stored on this device.</div>
         </div>
       </div>
-      <button class="btn menu-btn secondary" id="btn-profile-friends">👥 Friends</button>
+      <button type="button" class="btn menu-btn secondary" id="btn-profile-friends">👥 Friends</button>
       <div class="menu-section">
         <div class="opt-title">On This Device</div>
         <div class="stat-grid">
@@ -2686,33 +2768,33 @@
 
     <!-- leaderboard -->
     <div class="menu-screen" id="screen-leaderboard" hidden>
-      <button class="btn back-btn" data-screen="main">‹ Back</button>
+      <button type="button" class="btn back-btn" data-screen="main">‹ Back</button>
       <h2>Leaderboard</h2>
       <p>Most wins in recorded online matches.</p>
       <div class="room-list" id="leaderboard-list"></div>
       <div class="browser-status" id="leaderboard-status"></div>
-      <button class="btn menu-btn secondary" id="btn-refresh-leaderboard">↻ Refresh</button>
+      <button type="button" class="btn menu-btn secondary" id="btn-refresh-leaderboard">↻ Refresh</button>
     </div>
 
     <!-- friends -->
     <div class="menu-screen" id="screen-friends" hidden>
-      <button class="btn back-btn" data-screen="main">‹ Back</button>
+      <button type="button" class="btn back-btn" data-screen="main">‹ Back</button>
       <h2>👥 Friends</h2>
       <div id="friends-guest" hidden>
         <p>Friends and game invites need a free account, so we know who to send them to. <b>Guest play always works without one</b> — sign in when you want friends, invites and win tracking.</p>
-        <button class="btn primary menu-btn" id="btn-friends-signin">Sign In / Create Account</button>
-        <button class="btn menu-btn secondary" id="btn-park-friends-guest">🅿️ Park Invite — create a room &amp; share the link</button>
+        <button type="button" class="btn primary menu-btn" id="btn-friends-signin">Sign In / Create Account</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-park-friends-guest">🅿️ Park Invite — create a room &amp; share the link</button>
         <div class="field-note" style="text-align:center">No account needed: park the invite, leave the app, get notified when someone joins.</div>
       </div>
       <div id="friends-main" hidden>
         <p>Add friends by their Crown handle, see who's online, and invite them straight into your room from the lobby.</p>
-        <button class="btn primary menu-btn" id="btn-park-friends">🅿️ PARK INVITE</button>
+        <button type="button" class="btn primary menu-btn" id="btn-park-friends">🅿️ PARK INVITE</button>
         <div class="field-note" style="text-align:center">Creates a private room, invites your friends, then you can leave the app — we'll notify you when someone joins.</div>
         <div class="menu-section">
           <label class="field-label" for="input-friend-name">Add a friend by username</label>
           <div class="join-row" style="margin-top:0">
-            <input class="text-input" id="input-friend-name" maxlength="24" placeholder="Their Crown handle" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="send" style="text-transform:none;letter-spacing:normal;font-family:system-ui,sans-serif;text-align:left" />
-            <button class="btn primary" id="btn-friend-add" style="margin-top:0">Add</button>
+            <input class="text-input" aria-label="Friend Crown handle" id="input-friend-name" maxlength="24" placeholder="Their Crown handle" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="send" style="text-transform:none;letter-spacing:normal;font-family:system-ui,sans-serif;text-align:left" />
+            <button type="button" class="btn primary" id="btn-friend-add" style="margin-top:0">Add</button>
           </div>
           <div class="browser-status" id="friends-status"></div>
         </div>
@@ -2728,13 +2810,13 @@
           <div class="opt-title">Requests Sent</div>
           <div class="room-list" id="friends-outgoing"></div>
         </div>
-        <button class="btn menu-btn secondary" id="btn-refresh-friends">↻ Refresh</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-refresh-friends">↻ Refresh</button>
       </div>
     </div>
 
     <!-- campaign map -->
     <div class="menu-screen" id="screen-campaign" hidden>
-      <button class="btn back-btn" data-screen="main">‹ Back</button>
+      <button type="button" class="btn back-btn" data-screen="main">‹ Back</button>
       <h2>Crown Court Campaign</h2>
       <p>Climb the court, match by match. Win to unlock the next seat at the table.</p>
       <div class="campaign-total" id="campaign-total"></div>
@@ -2745,12 +2827,12 @@
 
     <!-- tournaments -->
     <div class="menu-screen" id="screen-tourney" hidden>
-      <button class="btn back-btn" data-screen="main">‹ Back</button>
+      <button type="button" class="btn back-btn" data-screen="main">‹ Back</button>
       <h2>🏆 Tournaments</h2>
       <p>Single elimination, 1v1 matches. Win your match, advance, take the crown.</p>
       <p><b>Registered players only</b> — sign in with your Crown account to sign up, enter, join or create a tournament, so every name in the bracket is a verified account username. <b>Anyone can spectate</b> — no account needed to watch.</p>
       <div data-event-card></div>
-      <button class="btn primary menu-btn" id="btn-tourney-return" hidden>↩ Return to Tournament Lobby</button>
+      <button type="button" class="btn primary menu-btn" id="btn-tourney-return" hidden>↩ Return to Tournament Lobby</button>
       <div class="menu-section">
         <div class="opt-title">Join a Tournament</div>
         <label class="field-label" for="input-name-tourney-join">Your name</label>
@@ -2758,9 +2840,9 @@
         <div class="field-note name-note"></div>
         <div class="join-row">
           <input class="text-input" id="input-tourney-code" maxlength="5" placeholder="CODE" aria-label="Tournament code" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" />
-          <button class="btn" id="btn-tourney-join">Join</button>
+          <button type="button" class="btn" id="btn-tourney-join">Join</button>
         </div>
-        <button class="btn menu-btn secondary" id="btn-tourney-watch">👁 Watch as Spectator — no account needed</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-tourney-watch">👁 Watch as Spectator — no account needed</button>
         <div class="menu-status" id="tourney-join-status"></div>
       </div>
       <div class="menu-section">
@@ -2772,35 +2854,35 @@
         <input class="text-input" id="input-tourney-name" maxlength="40" value="Crown Tournament" autocomplete="off" />
         <label class="field-label">Max players</label>
         <div class="seg" id="seg-tourney-cap">
-          <button data-cap="4">4</button>
-          <button data-cap="8" class="on">8</button>
-          <button data-cap="16">16</button>
-          <button data-cap="25">25</button>
-          <button data-cap="32">32</button>
+          <button type="button" data-cap="4">4</button>
+          <button type="button" data-cap="8" class="on">8</button>
+          <button type="button" data-cap="16">16</button>
+          <button type="button" data-cap="25">25</button>
+          <button type="button" data-cap="32">32</button>
         </div>
         <label class="field-label">Are you playing?</label>
         <div class="seg" id="seg-tourney-playing">
-          <button data-playing="yes" class="on">Yes<small>I'm in the bracket</small></button>
-          <button data-playing="no">Organizer only<small>I run it, don't play</small></button>
+          <button type="button" data-playing="yes" class="on">Yes<small>I'm in the bracket</small></button>
+          <button type="button" data-playing="no">Organizer only<small>I run it, don't play</small></button>
         </div>
         <label class="field-label">Visibility</label>
         <div class="seg" id="seg-tourney-vis">
-          <button data-vis="public" class="on">Public<small>anyone with the code</small></button>
-          <button data-vis="private">Private<small>code only</small></button>
+          <button type="button" data-vis="public" class="on">Public<small>anyone with the code</small></button>
+          <button type="button" data-vis="private">Private<small>code only</small></button>
         </div>
         <label class="field-label">Start</label>
         <div class="seg" id="seg-tourney-start">
-          <button data-start="manual" class="on">Manual<small>lock when ready</small></button>
-          <button data-start="scheduled">Scheduled<small>pick a time</small></button>
+          <button type="button" data-start="manual" class="on">Manual<small>lock when ready</small></button>
+          <button type="button" data-start="scheduled">Scheduled<small>pick a time</small></button>
         </div>
         <div id="tourney-scheduled-wrap" hidden>
           <label class="field-label" for="input-tourney-when">Scheduled start</label>
           <input class="text-input" id="input-tourney-when" type="datetime-local" />
         </div>
         <label class="field-label" for="input-tourney-prize">Prize (optional)</label>
-        <input class="text-input" id="input-tourney-prize" maxlength="90" placeholder="e.g. $50 to the winner — if Maddog (the organizer) wins, the runner-up gets the $50" autocomplete="off" />
+        <input class="text-input" aria-label="Tournament prize description" id="input-tourney-prize" maxlength="90" placeholder="e.g. $50 to the winner — if Maddog (the organizer) wins, the runner-up gets the $50" autocomplete="off" />
         <div class="field-note">Tournament standard, locked: <b>1v1 · stock 20 · 60 seconds a turn</b>. Three timeouts in a match = forfeit. No CPU stand-ins, ever. Tournament lobbies never appear in the server browser — players join with the code.</div>
-        <button class="btn primary" id="btn-tourney-create">Create Tournament</button>
+        <button type="button" class="btn primary" id="btn-tourney-create">Create Tournament</button>
         <div class="menu-status" id="tourney-create-status"></div>
       </div>
       <div class="menu-section">
@@ -2831,87 +2913,87 @@
         <label class="field-label" for="input-guest-name">Your name</label>
         <input class="text-input name-input" id="input-guest-name" maxlength="16" placeholder="e.g. Jaylyn" autocomplete="name" />
         <div class="field-note name-note"></div>
-        <button class="btn primary" id="btn-guest-join" style="min-height:58px;font-size:18px">▶ JOIN GAME</button>
+        <button type="button" class="btn primary" id="btn-guest-join" style="min-height:58px;font-size:18px">▶ JOIN GAME</button>
         <div class="browser-status" id="guest-status"></div>
         <p style="text-align:center"><b>No account needed — play as guest.</b><br>
-        <button class="link-btn" id="btn-guest-signin">Sign in instead</button> to track your wins and add friends.</p>
+        <button type="button" class="link-btn" id="btn-guest-signin">Sign in instead</button> to track your wins and add friends.</p>
         <div class="menu-section">
           <div class="opt-title">Can't join?</div>
-          <button class="btn menu-btn secondary" id="btn-guest-solo">Play vs CPU Instead</button>
-          <button class="btn menu-btn secondary" id="btn-guest-create">Create Your Own Room</button>
-          <button class="btn menu-btn secondary" id="btn-guest-menu">Main Menu</button>
+          <button type="button" class="btn menu-btn secondary" id="btn-guest-solo">Play vs CPU Instead</button>
+          <button type="button" class="btn menu-btn secondary" id="btn-guest-create">Create Your Own Room</button>
+          <button type="button" class="btn menu-btn secondary" id="btn-guest-menu">Main Menu</button>
         </div>
       </div>
     </div>
 
     <!-- solo setup -->
     <div class="menu-screen" id="screen-solo" hidden>
-      <button class="btn back-btn" data-screen="main">‹ Back</button>
+      <button type="button" class="btn back-btn" data-screen="main">‹ Back</button>
       <h2>Play vs CPU</h2>
       <div class="menu-section">
         <label class="field-label">CPU opponents</label>
         <div class="seg" id="seg-opponents">
-          <button data-opp="1" class="on">1</button>
-          <button data-opp="2">2</button>
-          <button data-opp="3">3</button>
-          <button data-opp="4">4</button>
-          <button data-opp="5">5</button>
+          <button type="button" data-opp="1" class="on">1</button>
+          <button type="button" data-opp="2">2</button>
+          <button type="button" data-opp="3">3</button>
+          <button type="button" data-opp="4">4</button>
+          <button type="button" data-opp="5">5</button>
         </div>
         <label class="field-label">Stock pile size</label>
         <div class="seg" id="seg-stock">
-          <button data-stock="10">Quick<small>10 cards</small></button>
-          <button data-stock="20" class="on">Standard<small>20 cards</small></button>
-          <button data-stock="30">Classic<small>30 cards</small></button>
+          <button type="button" data-stock="10">Quick<small>10 cards</small></button>
+          <button type="button" data-stock="20" class="on">Standard<small>20 cards</small></button>
+          <button type="button" data-stock="30">Classic<small>30 cards</small></button>
         </div>
         <div class="stock-stepper" id="stock-stepper-solo"><button type="button" class="step-btn" id="stock-solo-minus" aria-label="Fewer stock cards">−</button><div class="stock-stepper-val"><b id="stock-solo-val">20</b><small>cards each</small></div><button type="button" class="step-btn" id="stock-solo-plus" aria-label="More stock cards">+</button><div class="stock-max-note" id="stock-solo-max"></div></div>
         <label class="field-label">CPU difficulty</label>
         <div class="seg" id="seg-diff">
-          <button data-diff="easy">Easy<small>careless</small></button>
-          <button data-diff="normal" class="on">Normal<small>solid</small></button>
-          <button data-diff="hard">Hard<small>ruthless</small></button>
+          <button type="button" data-diff="easy">Easy<small>careless</small></button>
+          <button type="button" data-diff="normal" class="on">Normal<small>solid</small></button>
+          <button type="button" data-diff="hard">Hard<small>ruthless</small></button>
         </div>
         <label class="field-label">Turn timer (your turns only)</label>
         <div class="seg" id="seg-solo-timer">
-          <button data-timer="0" class="on">Off<small>default</small></button>
-          <button data-timer="30">30s<small>fast</small></button>
-          <button data-timer="60">60s<small>normal</small></button>
-          <button data-timer="90">90s<small>relaxed</small></button>
+          <button type="button" data-timer="0" class="on">Off<small>default</small></button>
+          <button type="button" data-timer="30">30s<small>fast</small></button>
+          <button type="button" data-timer="60">60s<small>normal</small></button>
+          <button type="button" data-timer="90">90s<small>relaxed</small></button>
         </div>
         <div class="field-note">Optional for solo and campaign. CPU turns are never timed.</div>
-        <button class="btn primary" id="btn-start-solo">▶ Start Game</button>
+        <button type="button" class="btn primary" id="btn-start-solo">▶ Start Game</button>
       </div>
     </div>
 
     <!-- settings -->
     <div class="menu-screen" id="screen-settings" hidden>
-      <button class="btn back-btn" data-screen="main">‹ Back</button>
-      <button class="btn primary" id="btn-settings-back-game" hidden style="margin-bottom:10px">▶ Back to Game</button>
+      <button type="button" class="btn back-btn" data-screen="main">‹ Back</button>
+      <button type="button" class="btn primary" id="btn-settings-back-game" hidden style="margin-bottom:10px">▶ Back to Game</button>
       <h2>Settings</h2>
       <div class="menu-section">
         <label class="field-label" for="vol-music">📻 Music volume</label>
         <input class="vol-slider" type="range" id="vol-music" min="0" max="100" value="70" />
         <label class="field-label" for="vol-sfx">🔔 Sound effects volume</label>
         <input class="vol-slider" type="range" id="vol-sfx" min="0" max="100" value="90" />
-        <button class="btn menu-btn secondary" id="btn-settings-radio">📻 Radio Stations</button>
+        <button type="button" class="btn menu-btn secondary" id="btn-settings-radio">📻 Radio Stations</button>
         <label class="field-label">Table theme</label>
         <div class="seg" id="seg-theme">
-          <button data-theme-opt="light" class="on">Light<small>ivory &amp; gold</small></button>
-          <button data-theme-opt="dark">Dark<small>navy &amp; gold</small></button>
+          <button type="button" data-theme-opt="light" class="on">Light<small>ivory &amp; gold</small></button>
+          <button type="button" data-theme-opt="dark">Dark<small>navy &amp; gold</small></button>
         </div>
         <label class="field-label">Hand order</label>
         <div class="seg" id="seg-autosort">
-          <button data-autosort="off" class="on">Dealt<small>as drawn</small></button>
-          <button data-autosort="on">Auto-sort<small>low → high, wilds last</small></button>
+          <button type="button" data-autosort="off" class="on">Dealt<small>as drawn</small></button>
+          <button type="button" data-autosort="on">Auto-sort<small>low → high, wilds last</small></button>
         </div>
         <label class="field-label">Card back</label>
         <div class="seg" id="seg-cardback">
-          <button data-back="classic" class="on">Classic<small>navy &amp; gold</small></button>
-          <button data-back="royal">Royal<small id="back-royal-note">win 1 round</small></button>
-          <button data-back="midnight">Midnight<small id="back-midnight-note">3-win streak</small></button>
-          <button data-back="gatekeeper">Gatekeeper's Blue<small>clear chapter 1</small></button>
-          <button data-back="chancellor">Chancellor's Seal<small>clear chapter 2</small></button>
-          <button data-back="justiciar">Justiciar's Veil<small>clear chapter 3</small></button>
-          <button data-back="crownkeeper">Crown Keeper's Gold<small>finish campaign</small></button>
+          <button type="button" data-back="classic" class="on">Classic<small>navy &amp; gold</small></button>
+          <button type="button" data-back="royal">Royal<small id="back-royal-note">win 1 round</small></button>
+          <button type="button" data-back="midnight">Midnight<small id="back-midnight-note">3-win streak</small></button>
+          <button type="button" data-back="gatekeeper">Gatekeeper's Blue<small>clear chapter 1</small></button>
+          <button type="button" data-back="chancellor">Chancellor's Seal<small>clear chapter 2</small></button>
+          <button type="button" data-back="justiciar">Justiciar's Veil<small>clear chapter 3</small></button>
+          <button type="button" data-back="crownkeeper">Crown Keeper's Gold<small>finish campaign</small></button>
         </div>
         <div class="menu-section">
           <div class="opt-title">Add to Home Screen</div>
@@ -2930,73 +3012,73 @@
     <div class="room-code-label">Room Code</div>
     <div class="room-code" id="lobby-code">·····</div>
     <div class="lobby-actions">
-      <button class="btn" id="btn-copy-code">Copy Code</button>
-      <button class="btn" id="btn-share">Copy Invite Link</button>
+      <button type="button" class="btn" id="btn-copy-code">Copy Code</button>
+      <button type="button" class="btn" id="btn-share">Copy Invite Link</button>
     </div>
     <div class="lobby-badges" id="lobby-badges"></div>
     <div class="seat-list" id="seat-list"></div>
-    <button class="btn primary" id="btn-invite-new" style="width:100%;min-height:54px;font-size:16px;margin-top:12px">📩 Invite a Friend to Play</button>
+    <button type="button" class="btn primary" id="btn-invite-new" style="width:100%;min-height:54px;font-size:16px;margin-top:12px">📩 Invite a Friend to Play</button>
     <div class="field-note" style="text-align:center">New player? They tap the link and join as guest — no account needed.</div>
-    <button class="btn menu-btn secondary" id="btn-park-invite" hidden style="width:100%;min-height:54px;font-size:16px;margin-top:10px">🅿️ PARK INVITE — leave &amp; get notified</button>
+    <button type="button" class="btn menu-btn secondary" id="btn-park-invite" hidden style="width:100%;min-height:54px;font-size:16px;margin-top:10px">🅿️ PARK INVITE — leave &amp; get notified</button>
     <div class="field-note" id="park-lobby-note" style="text-align:center" hidden>Park the invite, leave the app, and we'll notify you when someone joins this room.</div>
     <div id="lobby-friends"></div>
     <div class="lobby-actions" style="margin-top:10px">
-      <button class="btn" id="btn-chat-lobby">💬 Chat<span class="chat-badge" id="chat-badge-lobby" hidden>0</span></button>
+      <button type="button" class="btn" id="btn-chat-lobby">💬 Chat<span class="chat-badge" id="chat-badge-lobby" hidden>0</span></button>
     </div>
     <div class="emote-row" data-emote-row aria-label="Quick emotes"></div>
     <div class="menu-section">
       <div class="opt-title">Room Settings <span id="lobby-settings-who" style="letter-spacing:0;text-transform:none"></span></div>
       <label class="field-label">Visibility</label>
       <div class="seg" id="seg-lobby-vis">
-        <button data-vis="public">Public<small>listed</small></button>
-        <button data-vis="private">Private<small>code only</small></button>
+        <button type="button" data-vis="public">Public<small>listed</small></button>
+        <button type="button" data-vis="private">Private<small>code only</small></button>
       </div>
       <label class="field-label">Max players</label>
       <div class="seg" id="seg-lobby-max">
-        <button data-max="2">2</button>
-        <button data-max="3">3</button>
-        <button data-max="4">4</button>
-        <button data-max="5">5</button>
-        <button data-max="6">6</button>
+        <button type="button" data-max="2">2</button>
+        <button type="button" data-max="3">3</button>
+        <button type="button" data-max="4">4</button>
+        <button type="button" data-max="5">5</button>
+        <button type="button" data-max="6">6</button>
       </div>
       <label class="field-label">Stock pile size</label>
       <div class="seg" id="seg-online-stock">
-        <button data-stock="10">Quick<small>10 cards</small></button>
-        <button data-stock="20" class="on">Standard<small>20 cards</small></button>
-        <button data-stock="30">Classic<small>30 cards</small></button>
+        <button type="button" data-stock="10">Quick<small>10 cards</small></button>
+        <button type="button" data-stock="20" class="on">Standard<small>20 cards</small></button>
+        <button type="button" data-stock="30">Classic<small>30 cards</small></button>
       </div>
         <div class="stock-stepper" id="stock-stepper-lobby"><button type="button" class="step-btn" id="stock-lobby-minus" aria-label="Fewer stock cards">−</button><div class="stock-stepper-val"><b id="stock-lobby-val">20</b><small>cards each</small></div><button type="button" class="step-btn" id="stock-lobby-plus" aria-label="More stock cards">+</button><div class="stock-max-note" id="stock-lobby-max"></div></div>
       <label class="field-label">Fill empty seats with CPU</label>
       <div class="seg" id="seg-lobby-fill">
-        <button data-fill="on">On<small>start any time</small></button>
-        <button data-fill="off">Off<small>humans only</small></button>
+        <button type="button" data-fill="on">On<small>start any time</small></button>
+        <button type="button" data-fill="off">Off<small>humans only</small></button>
       </div>
       <label class="field-label">CPU difficulty (fill &amp; takeover seats)</label>
       <div class="seg" id="seg-lobby-cpudiff">
-        <button data-diff="easy">Easy</button>
-        <button data-diff="normal">Normal</button>
-        <button data-diff="hard">Hard</button>
+        <button type="button" data-diff="easy">Easy</button>
+        <button type="button" data-diff="normal">Normal</button>
+        <button type="button" data-diff="hard">Hard</button>
       </div>
       <label class="field-label">Turn timer</label>
       <div class="seg" id="seg-lobby-timer">
-        <button data-timer="30">30s<small>fast</small></button>
-        <button data-timer="60" class="on">60s<small>normal</small></button>
-        <button data-timer="90">90s<small>relaxed</small></button>
-        <button data-timer="0">Off<small>no limit</small></button>
+        <button type="button" data-timer="30">30s<small>fast</small></button>
+        <button type="button" data-timer="60" class="on">60s<small>normal</small></button>
+        <button type="button" data-timer="90">90s<small>relaxed</small></button>
+        <button type="button" data-timer="0">Off<small>no limit</small></button>
       </div>
       <div id="lobby-pass-host" hidden>
         <label class="field-label" for="input-lobby-pass">Room password</label>
         <div class="pass-row">
-          <input class="text-input" id="input-lobby-pass" type="password" maxlength="40" placeholder="Blank = open room" autocomplete="off" />
-          <button class="btn" id="btn-lobby-pass-set">Set</button>
-          <button class="btn" id="btn-lobby-pass-clear" hidden>Clear</button>
+          <input class="text-input" aria-label="Set room password" id="input-lobby-pass" type="password" maxlength="40" placeholder="Blank = open room" autocomplete="off" />
+          <button type="button" class="btn" id="btn-lobby-pass-set">Set</button>
+          <button type="button" class="btn" id="btn-lobby-pass-clear" hidden>Clear</button>
         </div>
         <div class="field-note" id="lobby-pass-note"></div>
       </div>
       <p id="lobby-note" style="text-align:center"></p>
-      <button class="btn primary" id="btn-ready" hidden>I'm Ready ✓</button>
-      <button class="btn primary" id="btn-start-online" hidden>Start Game</button>
-      <button class="btn ghost danger" id="btn-leave-lobby">Leave Room</button>
+      <button type="button" class="btn primary" id="btn-ready" hidden>I'm Ready ✓</button>
+      <button type="button" class="btn primary" id="btn-start-online" hidden>Start Game</button>
+      <button type="button" class="btn ghost danger" id="btn-leave-lobby">Leave Room</button>
     </div>
   </div>
 </div>
@@ -3008,9 +3090,9 @@
     <div class="room-code-label">Tournament Code</div>
     <div class="room-code" id="tourney-code">·····</div>
     <div class="lobby-actions">
-      <button class="btn" id="btn-tourney-copy">Copy Code</button>
+      <button type="button" class="btn" id="btn-tourney-copy">Copy Code</button>
       <a class="btn discord-btn" id="btn-tourney-discord" target="_blank" rel="noopener" hidden style="display:grid;place-items:center;text-decoration:none">Join the Discord</a>
-      <button class="btn" id="btn-tourney-hide">Hide</button>
+      <button type="button" class="btn" id="btn-tourney-hide">Hide</button>
     </div>
     <div class="tourney-status" id="tourney-status-line">Check-in open</div>
     <div class="tourney-meta" id="tourney-meta"></div>
@@ -3023,9 +3105,9 @@
         <div class="entrant-list" id="tourney-reserves"></div>
       </div>
       <div class="field-note" id="tourney-spectators" style="margin-top:8px"></div>
-      <button class="btn primary" id="btn-tourney-checkin" hidden>✓ CHECKED IN</button>
-      <button class="btn primary" id="btn-tourney-lock" hidden>🔒 LOCK &amp; DRAW BRACKET</button>
-      <button class="btn primary" id="btn-tourney-runback" hidden>↻ RUN IT BACK</button>
+      <button type="button" class="btn primary" id="btn-tourney-checkin" hidden>✓ CHECKED IN</button>
+      <button type="button" class="btn primary" id="btn-tourney-lock" hidden>🔒 LOCK &amp; DRAW BRACKET</button>
+      <button type="button" class="btn primary" id="btn-tourney-runback" hidden>↻ RUN IT BACK</button>
       <div class="menu-status" id="tourney-lobby-status"></div>
     </div>
     <div id="tourney-watch-rest"></div>
@@ -3058,11 +3140,11 @@
       <div class="opt-title">Tournament Chat</div>
       <div class="chat-messages" id="tourney-chat-messages"></div>
       <form class="chat-form" id="tourney-chat-form" style="margin-top:8px">
-        <input class="text-input" id="input-tourney-chat" maxlength="200" placeholder="Message the tournament…" autocomplete="off" />
+        <input class="text-input" aria-label="Tournament chat message" id="input-tourney-chat" maxlength="200" placeholder="Message the tournament…" autocomplete="off" />
         <button class="btn primary" type="submit" style="margin-top:0">Send</button>
       </form>
     </div>
-    <button class="btn ghost danger" id="btn-tourney-leave">Leave Tournament</button>
+    <button type="button" class="btn ghost danger" id="btn-tourney-leave">Leave Tournament</button>
   </div>
 </div>
 
@@ -3074,7 +3156,7 @@
         <h2 id="spec-title">👁 Spectating</h2>
         <div class="spec-sub" id="spec-sub"></div>
       </div>
-      <button class="btn" id="btn-spec-leave" style="flex:none;min-height:48px">Leave</button>
+      <button type="button" class="btn" id="btn-spec-leave" style="flex:none;min-height:48px">Leave</button>
     </div>
     <div class="spec-turn" id="spec-turn"></div>
     <div id="spec-body"></div>
@@ -3088,7 +3170,7 @@
       <div class="opt-title">Spectator Chat</div>
       <div class="chat-messages" id="spec-chat-messages"></div>
       <form class="chat-form" id="spec-chat-form" style="margin-top:8px">
-        <input class="text-input" id="input-spec-chat" maxlength="200" placeholder="Chat with other spectators…" autocomplete="off" />
+        <input class="text-input" aria-label="Spectator chat message" id="input-spec-chat" maxlength="200" placeholder="Chat with other spectators…" autocomplete="off" />
         <button class="btn primary" type="submit" style="margin-top:0">Send</button>
       </form>
       <div class="field-note">Spectator chat is separate — players never see it during their match. Hands stay hidden: you see hand counts only.</div>
@@ -3102,8 +3184,8 @@
     <h2 id="conn-title">Connecting…</h2>
     <div class="spinner" id="conn-spinner"></div>
     <p id="conn-text">Reaching the game server…</p>
-    <button class="btn primary" id="btn-conn-retry" hidden>Try Again</button>
-    <button class="btn ghost" id="btn-conn-cancel">Cancel</button>
+    <button type="button" class="btn primary" id="btn-conn-retry" hidden>Try Again</button>
+    <button type="button" class="btn ghost" id="btn-conn-cancel">Cancel</button>
   </div>
 </div>
 
@@ -3114,16 +3196,16 @@
     <p id="radio-now" style="text-align:center"></p>
     <div class="station-list" id="station-list"></div>
     <div class="menu-section spotify-section">
-      <button class="btn menu-btn secondary" id="btn-spotify-toggle" aria-expanded="false" style="margin-top:0">🎧 Spotify Playlists ▸</button>
+      <button type="button" class="btn menu-btn secondary" id="btn-spotify-toggle" aria-expanded="false" style="margin-top:0">🎧 Spotify Playlists ▸</button>
       <div id="spotify-body" hidden>
         <div class="seg" id="seg-spotify" style="margin-top:10px">
-          <button data-spotify="4AlRvAcNawSF3cd1m9Y0pe">KingsHouse</button>
-          <button data-spotify="5HtOL7xClRO9omlnZwOiD9">KingsRap</button>
+          <button type="button" data-spotify="4AlRvAcNawSF3cd1m9Y0pe">KingsHouse</button>
+          <button type="button" data-spotify="5HtOL7xClRO9omlnZwOiD9">KingsRap</button>
         </div>
         <label class="field-label" for="input-spotify">Your own playlist link</label>
         <div class="join-row" style="margin-top:0">
-          <input class="text-input" id="input-spotify" placeholder="Paste a Spotify playlist link" autocomplete="off" autocapitalize="none" spellcheck="false" style="text-transform:none;letter-spacing:normal;font-family:system-ui,sans-serif;text-align:left;font-size:16px" />
-          <button class="btn" id="btn-spotify-load">Load</button>
+          <input class="text-input" aria-label="Spotify playlist link" id="input-spotify" placeholder="Paste a Spotify playlist link" autocomplete="off" autocapitalize="none" spellcheck="false" style="text-transform:none;letter-spacing:normal;font-family:system-ui,sans-serif;text-align:left;font-size:16px" />
+          <button type="button" class="btn" id="btn-spotify-load">Load</button>
         </div>
         <div class="browser-status" id="spotify-status"></div>
         <div id="spotify-player"></div>
@@ -3137,7 +3219,7 @@
       <label class="field-label" for="vol-sfx2">Sound effects volume</label>
       <input class="vol-slider" type="range" id="vol-sfx2" min="0" max="100" value="90" />
     </div>
-    <button class="btn primary" id="btn-radio-close">Done</button>
+    <button type="button" class="btn primary" id="btn-radio-close">Done</button>
   </div>
 </div>
 
@@ -3149,8 +3231,8 @@
     <label class="field-label" for="input-room-pass">Room password</label>
     <input class="text-input" id="input-room-pass" type="password" maxlength="40" autocomplete="off" />
     <div class="auth-error" id="pass-error"></div>
-    <button class="btn primary" id="btn-pass-join">Join Room</button>
-    <button class="btn ghost" id="btn-pass-cancel">Back</button>
+    <button type="button" class="btn primary" id="btn-pass-join">Join Room</button>
+    <button type="button" class="btn ghost" id="btn-pass-cancel">Back</button>
   </div>
 </div>
 
@@ -3159,12 +3241,12 @@
   <div class="chat-sheet" role="dialog" aria-modal="true" aria-label="Room chat">
     <div class="chat-head">
       <h2 class="cinzel">💬 Room Chat</h2>
-      <button class="iconbtn" id="btn-chat-close" aria-label="Close chat">✕</button>
+      <button type="button" class="iconbtn" id="btn-chat-close" aria-label="Close chat">✕</button>
     </div>
     <div class="chat-messages" id="chat-messages"></div>
     <div class="emote-row" data-emote-row aria-label="Quick emotes"></div>
     <form class="chat-form" id="chat-form">
-      <input class="text-input" id="input-chat" maxlength="200" placeholder="Message the room…" autocomplete="off" />
+      <input class="text-input" aria-label="Room chat message" id="input-chat" maxlength="200" placeholder="Message the room…" autocomplete="off" />
       <button class="btn primary" type="submit" id="btn-chat-send" style="margin-top:0">Send</button>
     </form>
   </div>
@@ -3190,8 +3272,8 @@
       <li><b>Wins &amp; losses:</b> sign in (Profile) to track your record. Online matches count toward your record for signed-in players — any stock size counts the same; solo and campaign games do not count.</li>
       <li><b>Scoring:</b> round winner gets 25 points + 5 for each card left in every other player's stock pile.</li>
     </ul>
-    <button class="btn primary" id="btn-rules-tutorial">▶ Play the 30-Second Tutorial</button>
-    <button class="btn primary" id="btn-rules-close">Got It</button>
+    <button type="button" class="btn primary" id="btn-rules-tutorial">▶ Play the 30-Second Tutorial</button>
+    <button type="button" class="btn primary" id="btn-rules-close">Got It</button>
   </div>
 </div>
 
@@ -3201,15 +3283,15 @@
     <h2>📩 Invite a Friend to Play</h2>
     <p>Send this link — they tap it and join room <b id="share-room-code"></b> as a guest. <b>No account needed.</b></p>
     <div class="share-link" id="share-link-text"></div>
-    <button class="btn primary" id="btn-share-copy">Copy Invite Link</button>
-    <button class="btn menu-btn secondary" id="btn-share-native" hidden>Share…</button>
+    <button type="button" class="btn primary" id="btn-share-copy">Copy Invite Link</button>
+    <button type="button" class="btn menu-btn secondary" id="btn-share-native" hidden>Share…</button>
     <div class="share-grid">
       <a class="btn share-btn" id="share-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn share-btn" id="share-sms">Messages / SMS</a>
       <a class="btn share-btn" id="share-email">Email</a>
     </div>
     <p class="field-note" id="share-locked-note" hidden>🔒 This room is password protected — the password is never in the link. They'll be asked for it when they join, so send it separately.</p>
-    <button class="btn ghost" id="btn-share-close">Done</button>
+    <button type="button" class="btn ghost" id="btn-share-close">Done</button>
   </div>
 </div>
 
@@ -3222,19 +3304,19 @@
     <div id="park-joined"></div>
     <div class="park-note" id="park-explain"></div>
     <div class="park-note warn" id="park-notify-note" hidden></div>
-    <button class="btn menu-btn secondary" id="btn-park-notify" hidden>🔔 Enable Notifications</button>
+    <button type="button" class="btn menu-btn secondary" id="btn-park-notify" hidden>🔔 Enable Notifications</button>
     <div class="menu-section">
       <div class="opt-title">Who's Invited</div>
       <div id="park-invited"></div>
       <div id="park-friends"></div>
-      <button class="btn menu-btn secondary" id="btn-park-share" style="width:100%">📩 Share Invite Link</button>
+      <button type="button" class="btn menu-btn secondary" id="btn-park-share" style="width:100%">📩 Share Invite Link</button>
       <div class="field-note" style="text-align:center">Anyone with the link joins as guest — no account needed. The password is never in the link.</div>
     </div>
-    <button class="btn primary" id="btn-park-confirm">🅿️ Park It</button>
-    <button class="btn primary" id="btn-park-lobby" hidden>▶ Back to Lobby</button>
-    <button class="btn menu-btn secondary" id="btn-park-wait" hidden>Keep Waiting Here (stay parked)</button>
-    <button class="btn ghost danger" id="btn-park-cancel" hidden>Cancel Park</button>
-    <button class="btn ghost" id="btn-park-close">Back to Lobby</button>
+    <button type="button" class="btn primary" id="btn-park-confirm">🅿️ Park It</button>
+    <button type="button" class="btn primary" id="btn-park-lobby" hidden>▶ Back to Lobby</button>
+    <button type="button" class="btn menu-btn secondary" id="btn-park-wait" hidden>Keep Waiting Here (stay parked)</button>
+    <button type="button" class="btn ghost danger" id="btn-park-cancel" hidden>Cancel Park</button>
+    <button type="button" class="btn ghost" id="btn-park-close">Back to Lobby</button>
   </div>
 </div>
 
@@ -3244,8 +3326,8 @@
     <div class="trophy" id="invite-crown"></div>
     <h2>Game Invite!</h2>
     <p id="invite-text"></p>
-    <button class="btn primary" id="btn-invite-join" style="min-height:56px;font-size:17px">▶ JOIN ROOM</button>
-    <button class="btn ghost" id="btn-invite-decline">Decline</button>
+    <button type="button" class="btn primary" id="btn-invite-join" style="min-height:56px;font-size:17px">▶ JOIN ROOM</button>
+    <button type="button" class="btn ghost" id="btn-invite-decline">Decline</button>
   </div>
 </div>
 
@@ -3257,14 +3339,14 @@
         <h2 id="pile-title">Discard Pile</h2>
         <p class="pile-sub" id="pile-sub"></p>
       </div>
-      <button class="iconbtn" id="btn-pile-close-x" aria-label="Close discard pile viewer">✕</button>
+      <button type="button" class="iconbtn" id="btn-pile-close-x" aria-label="Close discard pile viewer">✕</button>
     </div>
     <div class="pile-seq" id="pile-seq"></div>
     <div class="pile-fan" id="pile-fan" aria-hidden="true"></div>
     <p class="pile-note" id="pile-note"></p>
     <div class="pile-actions">
-      <button class="btn" id="btn-pile-action" hidden style="margin-top:12px"></button>
-      <button class="btn primary" id="btn-pile-close">Close</button>
+      <button type="button" class="btn" id="btn-pile-action" hidden style="margin-top:12px"></button>
+      <button type="button" class="btn primary" id="btn-pile-close">Close</button>
     </div>
   </div>
 </div>
@@ -3291,15 +3373,15 @@
     <div class="end-record" id="end-record"></div>
     <div class="daily-result" id="daily-result" hidden></div>
     <div class="rematch-status" id="rematch-status" hidden></div>
-    <button class="btn primary" id="btn-rematch" hidden>↻ REMATCH</button>
-    <button class="btn ghost" id="btn-rematch-decline" hidden>Decline — back to lobby</button>
-    <button class="btn primary" id="btn-end-watch" hidden>👁 Watch the Rest</button>
-    <button class="btn primary" id="btn-end-tourney" hidden>🏆 Return to Tournament</button>
-    <button class="btn primary" id="btn-next-round">Next Round ▶</button>
-    <button class="btn ghost" id="btn-end-lobby" hidden>Back to Lobby</button>
-    <button class="btn ghost" id="btn-end-retry" hidden>Retry Match</button>
+    <button type="button" class="btn primary" id="btn-rematch" hidden>↻ REMATCH</button>
+    <button type="button" class="btn ghost" id="btn-rematch-decline" hidden>Decline — back to lobby</button>
+    <button type="button" class="btn primary" id="btn-end-watch" hidden>👁 Watch the Rest</button>
+    <button type="button" class="btn primary" id="btn-end-tourney" hidden>🏆 Return to Tournament</button>
+    <button type="button" class="btn primary" id="btn-next-round">Next Round ▶</button>
+    <button type="button" class="btn ghost" id="btn-end-lobby" hidden>Back to Lobby</button>
+    <button type="button" class="btn ghost" id="btn-end-retry" hidden>Retry Match</button>
     <p id="end-wait" hidden>Waiting for the host to start the next round…</p>
-    <button class="btn ghost" id="btn-end-menu">Back to Menu</button>
+    <button type="button" class="btn ghost" id="btn-end-menu">Back to Menu</button>
   </div>
 </div>
 
@@ -3311,8 +3393,8 @@
     <div class="tut-msg" id="tut-msg"></div>
     <div class="tut-board" id="tut-board"></div>
     <div class="tut-actions">
-      <button class="btn ghost" id="btn-tut-skip">Skip tutorial</button>
-      <button class="btn primary" id="btn-tut-next" hidden>Next ▶</button>
+      <button type="button" class="btn ghost" id="btn-tut-skip">Skip tutorial</button>
+      <button type="button" class="btn primary" id="btn-tut-next" hidden>Next ▶</button>
     </div>
   </div>
 </div>
@@ -11758,7 +11840,7 @@ function renderCampaign(){
         (v === 0 ? 'default' : v === 60 ? 'normal' : 'per turn') +
         '</small></button>';
     }).join("") + '</div>' +
-    '<button class="btn primary" id="btn-campaign-start" style="width:100%;min-height:54px;margin-top:14px">' +
+    '<button type="button" class="btn primary" id="btn-campaign-start" style="width:100%;min-height:54px;margin-top:14px">' +
       (stars ? "Replay Match ▶" : "Start Match ▶") + "</button>";
   $("btn-campaign-start").addEventListener("click", function(){
     startCampaignMatch(campaignSelected);
@@ -13049,5 +13131,62 @@ if (authReturn){
   showMenu("profile");
 }
 </script>
+
+<style id="crown-pile-finish-pass">
+/* Crown the Pile — finish pass: presentation only, no game-rule changes. */
+@media (hover:hover) and (pointer:fine) {
+  .btn:not(:disabled):not(.card):hover {
+    transform: translateY(-1px);
+    filter: brightness(1.09);
+    box-shadow: 0 7px 18px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.09);
+  }
+  .btn.primary:not(:disabled):hover {
+    filter: brightness(1.08) saturate(1.06);
+    box-shadow: 0 7px 20px rgba(201,162,39,.2), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .iconbtn:not(:disabled):hover { transform: translateY(-1px); filter: brightness(1.18); }
+}
+.btn, .iconbtn { transition: transform .16s ease, filter .16s ease, box-shadow .16s ease; }
+.btn:focus-visible, .iconbtn:focus-visible, button.card:focus-visible {
+  outline: 3px solid var(--gold-hi);
+  outline-offset: 3px;
+}
+.btn:disabled, .iconbtn:disabled { filter: saturate(.55); }
+.sheet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-deep) transparent;
+  border-color: color-mix(in srgb, var(--gold) 62%, var(--hair-strong));
+}
+.sheet h2 { text-shadow: 0 2px 16px rgba(232,193,90,.12); }
+.overlay:not([hidden]) .sheet {
+  animation: crown-sheet-enter .22s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes crown-sheet-enter {
+  from { opacity: 0; transform: translateY(9px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.score {
+  border-color: color-mix(in srgb, var(--gold) 28%, var(--hair));
+}
+.hand button.card.selected {
+  filter: drop-shadow(0 5px 9px rgba(232,193,90,.34)) brightness(1.035);
+}
+.hand button.card:focus-visible { filter: drop-shadow(0 4px 9px rgba(246,215,118,.42)); }
+#toast.show { box-shadow: 0 16px 42px rgba(0,0,0,.58), 0 0 0 1px rgba(232,193,90,.12); }
+@media (max-width: 520px) {
+  .sheet { max-height: min(90dvh, 760px); padding: 18px 15px 16px; }
+  .sheet h2 { font-size: clamp(20px, 5.6vw, 24px); }
+  .btn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay:not([hidden]) .sheet { animation: none !important; }
+  .btn, .iconbtn { transition: none !important; }
+}
+@media (forced-colors: active) {
+  .sheet, .score { border: 1px solid CanvasText; }
+  .btn:focus-visible, .iconbtn:focus-visible, button.card:focus-visible { outline: 2px solid Highlight; }
+}
+</style>
+
 </body>
 </html>
