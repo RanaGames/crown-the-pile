@@ -959,16 +959,7 @@
   .chapter-path{ margin-top:4px; }
   @media (max-width:560px){ .stat-grid{ grid-template-columns:repeat(2,1fr); } }
 
-  /* ---------- discard pile viewer (see under your cards) ---------- */
-  .peek-btn{
-    position:absolute; top:-8px; right:-8px; z-index:6;
-    width:32px; height:32px; border-radius:50%; cursor:pointer; padding:0;
-    display:grid; place-items:center; font-size:15px; line-height:1;
-    background:var(--panel3); color:var(--gold-hi);
-    border:1.5px solid var(--gold-mid);
-    box-shadow:0 4px 10px rgba(0,0,0,.55), 0 0 0 2px rgba(5,7,15,.55);
-  }
-  .peek-btn:active{ transform:scale(.92); }
+  /* ---------- discard pile viewer (tap a pile to see under its cards) ---------- */
   .pile-overlay{ z-index:65; }
   .pile-sheet{
     display:flex; flex-direction:column; overflow:hidden;
@@ -1193,9 +1184,7 @@
   }
   html[data-theme="light"] .count-badge,
   html[data-theme="light"] .card .as-badge,
-  html[data-theme="light"] .peek-btn,
   html[data-theme="light"] .fan-tag{ box-shadow:0 3px 8px rgba(90,70,20,.35); }
-  html[data-theme="light"] .peek-btn{ box-shadow:0 4px 10px rgba(90,70,20,.35), 0 0 0 2px rgba(250,246,235,.7); }
   html[data-theme="light"] .message .dot{ box-shadow:0 0 8px rgba(176,138,30,.8); }
   html[data-theme="light"] .center-strip.celebrate{ animation:celebrate-light .7s ease; }
   @keyframes celebrate-light{
@@ -1615,7 +1604,6 @@
   }
   .cascade-card{ position:absolute; left:0; pointer-events:none; }
   .cascade-top{ position:absolute; left:0; bottom:0; z-index:20; }
-  .stack.cascade .peek-btn{ z-index:30; top:auto; bottom:calc(var(--mdw) * 1.42 - 16px); }
   .stack.cascade .count-badge{ z-index:30; }
   .cascade-wild{
     position:absolute; top:2px; left:7px; z-index:3;
@@ -1702,7 +1690,6 @@
       background:none; flex-wrap:nowrap; justify-content:center;
     }
     .controls .btn{ min-height:44px; padding:0 16px; }
-    .peek-btn{ width:30px; height:30px; font-size:14px; top:-7px; right:-7px; }
 
     /* menu: two columns, title left / buttons right */
     .overlay{ padding:max(10px, env(safe-area-inset-top,0px))
@@ -2017,7 +2004,6 @@
     grid-template-columns:auto minmax(0,1fr) auto;
     grid-template-areas:"avatar name stock" "backs discards discards";
   }
-  #app .peek-btn{ width:32px; height:32px; font-size:15px; }
   #app .count-badge{ font-size:11px; padding:1px 8px; bottom:-7px; }
   #app .opp-avatar{ flex:none; margin:0; }
   html[data-stage-orient="portrait"] #app .opp-avatar{
@@ -3168,7 +3154,7 @@
       <p id="guest-room-line">Your friend is waiting in room <b id="guest-room-code"></b>.</p>
       <ul class="rules-list" style="max-width:380px;margin:10px auto 0">
         <li>Build the centre piles from <b>1 to 12</b> — star cards are wild.</li>
-        <li>Play from your hand, stock and discard piles. Tap 🔍 to see under your discards.</li>
+        <li>Play from your hand, stock and discard piles. Tap a discard pile to see the cards underneath.</li>
         <li>First to empty their <b>stock pile</b> takes the crown!</li>
       </ul>
       <div class="menu-section" style="text-align:left">
@@ -3530,7 +3516,7 @@
       <li>You can play from your <b>hand</b>, the top of your <b>stock pile</b>, and the top of your four <b>discard piles</b>. Play as many as you can!</li>
       <li>If you play your whole hand, you draw 5 more and keep going.</li>
       <li>To end your turn, tap a hand card, then tap one of your <b>discard piles</b>. Stack discards in falling order (9 on 10, 8 on 9…) so they play off in a run later.</li>
-      <li><b>See under your cards:</b> tap the 🔍 on any of your discard piles to fan the whole stack out — every card underneath, top to bottom. Tapping a pile whose top card can't play yet opens the same view.</li>
+      <li><b>See under the cards:</b> tap any discard pile — yours or an opponent's — to fan the whole stack out, every card underneath, top to bottom. If you've picked a hand card, tapping one of your piles discards onto it instead; when your top card can play, the stack view has a Play button for it.</li>
       <li><b>Online:</b> pick an open room in the server browser, or create your own — public or private, 2–6 players, optional password, CPU can fill empty seats. Everyone readies up, then the host starts. If someone drops out mid-game, their seat is held for a minute, then a CPU takes over so the game goes on.</li>
       <li><b>Turn timer:</b> online rooms run <b>20 seconds</b> unless the host picks 30s, 60s, 90s or Off when creating the room or in the lobby. <b>The clock resets to full after every move you make</b> — play a card and you get a fresh 20 seconds, so it only runs out if you stop playing. The countdown ring sits on the active player's panel. Time out and a hand card is auto-discarded (your highest, never a wild if you have another card) and the turn passes — three timeouts in a game and a CPU takes over that seat. CPU turns are never timed. Solo and campaign timers are optional in setup (20s is the normal pick) and off by default.</li>
       <li><b>Home screen:</b> <span class="home-tip-text"></span></li>
@@ -3742,7 +3728,8 @@ var resultSubmittedFor = null;
 var scores = [], roundWins = [], roundsPlayed = 0;
 var mySeat = 0;
 var selected = null;          /* {type:'hand'|'stock'|'discard', index} */
-var pileViewerIndex = null;   /* own discard pile open in the stack viewer */
+var pileViewerIndex = null;   /* discard pile open in the stack viewer */
+var pileViewerSeat = null;    /* whose pile it is (mySeat = mine) */
 var handAutoSort = false;      /* display order only — state order untouched */
 var hintMoves = []; /* every currently legal play, shown equally */
 var busy = false;             /* CPU animating (authority side) */
@@ -5064,7 +5051,7 @@ function onSelectSource(src){
   } else {
     message = fits.length
       ? "Tap a glowing building pile to play it." +
-        (src.type === "discard" ? " Tap 🔍 on the pile to see the cards underneath." : "")
+        (src.type === "discard" ? " Tap the pile to see the cards underneath." : "")
       : "That card needs a " + val + " showing on a building pile first. Pick another card.";
   }
   render();
@@ -5105,20 +5092,24 @@ function onDiscardTo(pile){
   else animateFlight(srcEl, document.querySelector('[data-discard-pile="' + pile + '"] .card'),
     { duration: 260, burst: 0 });
 }
-/* ---- discard pile stack viewer: see the cards under your top card ----
-   Own piles only. Solo/campaign/host read the true state; an online guest
-   reads their own discards from their view (buildView sends the seat its
-   own stacks in full — opponents' under-cards stay hidden placeholders). */
+/* ---- discard pile stack viewer: tap a pile to see under its top card ----
+   Any seat's pile. Discard piles are face-up public cards, so solo/
+   campaign/host read the true state and buildView sends every stack in
+   full to online guests (hands and stock below the top stay hidden). */
 function pileCardLabel(v){
   if (v === WILD) return "★";
   if (v < 0) return "?";
   return String(v);
 }
-function openPileViewer(pile){
-  if (!state || !state.players[mySeat]) return;
-  var pd = state.players[mySeat].discards[pile];
-  if (!pd || !pd.length) return;               /* empty pile: nothing to peek */
+function openPileViewer(pile, seat){
+  if (!state) return;
+  if (seat === undefined || seat === null) seat = mySeat;
+  var pl = state.players[seat];
+  if (!pl) return;
+  var pd = pl.discards[pile];
+  if (!pd || !pd.length) return;               /* empty pile: nothing to see */
   pileViewerIndex = pile;
+  pileViewerSeat = seat;
   renderPileViewer();
   $("overlay-pile").hidden = false;
   playSound("tap");
@@ -5126,24 +5117,36 @@ function openPileViewer(pile){
 }
 function closePileViewer(){
   var pile = pileViewerIndex;
+  var seat = pileViewerSeat;
   pileViewerIndex = null;
+  pileViewerSeat = null;
   $("overlay-pile").hidden = true;
   if (pile !== null){
-    var back = document.querySelector('[data-act="peek"][data-index="' + pile + '"]');
+    var back = seat === null || seat === mySeat
+      ? document.querySelector('[data-act="discard"][data-index="' + pile + '"]')
+      : document.querySelector('[data-act="opp-discard"][data-seat="' + seat +
+          '"][data-index="' + pile + '"]');
     if (back) try{ back.focus({ preventScroll: true }); }catch(e){}
   }
 }
 function renderPileViewer(keepScroll){
-  if (pileViewerIndex === null || !state || !state.players[mySeat]) return;
+  if (pileViewerIndex === null || !state) return;
   var pile = pileViewerIndex;
-  var pd = state.players[mySeat].discards[pile] || [];
+  var seat = pileViewerSeat === null ? mySeat : pileViewerSeat;
+  var own = seat === mySeat;
+  if (!state.players[seat]) return;
+  var pd = state.players[seat].discards[pile] || [];
   if (!pd.length){ closePileViewer(); return; }
   var topDown = pd.slice().reverse();          /* top card first */
   var topV = topDown[0];
   var hasUnknown = topDown.some(function(v){ return v < 0; });
-  $("pile-title").textContent = "Discard Pile " + (pile + 1);
+  $("pile-title").textContent = own
+    ? "Discard Pile " + (pile + 1)
+    : playerName(seat) + "'s Discard Pile " + (pile + 1);
   $("pile-sub").textContent = pd.length + " card" + (pd.length === 1 ? "" : "s") +
-    " · top card plays first, then the ones under it in order";
+    (own ? " · top card plays first, then the ones under it in order"
+         : " · top card plays first for " + playerName(seat) +
+           ", then the ones under it in order");
   $("pile-seq").innerHTML = '<span class="seq-label">Top → bottom</span>' +
     topDown.map(pileCardLabel).join(" · ");
   var fan = $("pile-fan");
@@ -5165,7 +5168,12 @@ function renderPileViewer(keepScroll){
   var note = $("pile-note");
   action.hidden = true;
   action.onclick = null;
-  if (selected && selected.type === "hand" && humanCanAct()){
+  if (!own){
+    note.textContent = state.over
+      ? "Round over — this was " + playerName(seat) + "'s stack."
+      : "This stack plays off top first for " + playerName(seat) +
+        " — plan around what's coming.";
+  } else if (selected && selected.type === "hand" && humanCanAct()){
     var handV = sourceValue(mySeat, selected);
     note.textContent = "Your selected hand card is still picked — close to keep choosing, or discard it here.";
     action.textContent = "Discard the " + (handV === WILD ? "wild star" : handV) + " here — end turn";
@@ -5525,7 +5533,9 @@ function cardEl(v, opts){
     (opts.extraClass ? " " + opts.extraClass : "");
   if (opts.button){
     return '<button type="button" class="' + cls + '" data-act="' + opts.act +
-      '" data-index="' + (opts.index || 0) + '" aria-label="' + esc(opts.label || "") + '"' +
+      '" data-index="' + (opts.index || 0) + '"' +
+      (opts.seat === undefined || opts.seat === null ? "" : ' data-seat="' + opts.seat + '"') +
+      ' aria-label="' + esc(opts.label || "") + '"' +
       (opts.disabled ? " disabled" : "") + '>' + cardInner(v, opts.asNumber) + '</button>';
   }
   return '<div class="' + cls + '" aria-label="' + esc(opts.label || "") + '">' + cardInner(v, opts.asNumber) + '</div>';
@@ -5594,11 +5604,12 @@ function setZoneHtml(id, html){
 }
 function render(){
   if (!state) return;
-  var focusAct = null, focusIndex = null;
+  var focusAct = null, focusIndex = null, focusSeat = null;
   var active = document.activeElement;
   if (active && active.getAttribute && active.getAttribute("data-act")){
     focusAct = active.getAttribute("data-act");
     focusIndex = active.getAttribute("data-index");
+    focusSeat = active.getAttribute("data-seat");
   }
   var n = state.players.length;
   document.body.className = "players-" + n;
@@ -5661,13 +5672,16 @@ function render(){
     oppHtml += '<div class="opp-discards">';
     for (var d = 0; d < 4; d++){
       var dp = pl.discards[d];
-      oppHtml += '<div class="pile-wrap"><div class="stack cascade mini" style="--cascade-extra:' +
+      oppHtml += '<div class="pile-wrap" data-opp-discard-pile="' + d + '" data-seat="' + i +
+        '"><div class="stack cascade mini" style="--cascade-extra:' +
         cascadeExtra(dp, true) + 'px">' +
         (dp.length ? cascadeUnderHtml(dp, true) +
             '<div class="cascade-top">' +
-            cardEl(dp[dp.length - 1], { size: "opp", label: playerName(i) + " discard pile " + (d + 1) +
+            cardEl(dp[dp.length - 1], { size: "opp", button: true, act: "opp-discard",
+              index: d, seat: i, label: playerName(i) + " discard pile " + (d + 1) +
               ", top card " + (dp[dp.length - 1] === WILD ? "wild star" : dp[dp.length - 1]) +
-              ", " + dp.length + " cards: " + dp.slice().reverse().map(pileCardLabel).join(", ") }) +
+              ", " + dp.length + " cards: " + dp.slice().reverse().map(pileCardLabel).join(", ") +
+              ". Tap to see the whole stack" }) +
             '</div>'
                    : slotEl("opp", "", "")) +
         (dp.length > 1 ? '<span class="count-badge">' + dp.length + '</span>' : '') +
@@ -5799,7 +5813,9 @@ function render(){
         label: "Your discard pile " + (j + 1) + ", top card " + (topV === WILD ? "wild star" : topV) +
                ", " + pd.length + " card" + (pd.length === 1 ? "" : "s") +
                (isDiscTarget ? ". Tap to discard here and end turn"
-                             : ". Tap the magnifier to see the cards underneath")
+                             : discPlayable
+                               ? ". Tap to view the stack — the top card can play"
+                               : ". Tap to see the cards underneath")
       });
     } else {
       cell = isDiscTarget
@@ -5812,9 +5828,6 @@ function render(){
       (pd.length ? cascadeUnderHtml(pd, false) : "") +
       '<div class="cascade-top">' + cell + '</div>' +
       (pd.length > 1 ? '<span class="count-badge">' + pd.length + '</span>' : '') +
-      (pd.length ? '<button type="button" class="peek-btn" data-act="peek" data-index="' + j +
-        '" aria-label="See all ' + pd.length + ' cards in discard pile ' + (j + 1) +
-        ', including the cards underneath" title="See cards underneath">🔍</button>' : '') +
       '</div><div class="pile-label">Discard ' + (j + 1) + '</div></div>';
   }
   html += '</div>';
@@ -5885,7 +5898,8 @@ function render(){
   if (pileViewerIndex !== null && !$("overlay-pile").hidden) renderPileViewer(true);
   if (focusAct && (!document.activeElement || document.activeElement === document.body)){
     var restore = document.querySelector(
-      '[data-act="' + focusAct + '"][data-index="' + focusIndex + '"]');
+      '[data-act="' + focusAct + '"][data-index="' + focusIndex + '"]' +
+      (focusSeat === null ? "" : '[data-seat="' + focusSeat + '"]'));
     if (restore) try{ restore.focus({ preventScroll: true }); }catch(e){}
   }
 }
@@ -5896,25 +5910,36 @@ function bindCardButtons(){
   document.addEventListener("click", function(e){
     if (Date.now() < dragSuppressClickUntil) return;
     var btn = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
-    if (!btn || btn.disabled) return;
+    if (!btn || btn.disabled){
+      /* Tapping anywhere on a discard pile (under-card strips, count
+         badge, label) counts as tapping the pile itself. */
+      var wrap = e.target && e.target.closest
+        ? e.target.closest("[data-discard-pile],[data-opp-discard-pile]") : null;
+      if (!wrap) return;
+      if (wrap.hasAttribute("data-opp-discard-pile")){
+        openPileViewer(parseInt(wrap.getAttribute("data-opp-discard-pile"), 10) || 0,
+                       parseInt(wrap.getAttribute("data-seat"), 10) || 0);
+      } else {
+        var pile = parseInt(wrap.getAttribute("data-discard-pile"), 10) || 0;
+        if (selected && selected.type === "hand" && humanCanAct()) onDiscardTo(pile);
+        else openPileViewer(pile);
+      }
+      return;
+    }
     var act = btn.getAttribute("data-act");
     var idx = parseInt(btn.getAttribute("data-index"), 10) || 0;
-    if (act === "peek") openPileViewer(idx);
+    if (act === "opp-discard")
+      openPileViewer(idx, parseInt(btn.getAttribute("data-seat"), 10) || 0);
     else if (act === "hand") onSelectSource({ type: "hand", index: idx });
     else if (act === "stock") onSelectSource({ type: "stock", index: 0 });
     else if (act === "build") onPlayTo(idx);
     else if (act === "discard"){
+      /* Hand card picked: tap discards onto the pile and ends the turn.
+         Otherwise tapping the pile zooms into the stack — its Play
+         button plays the top card when it can. Dragging the top card
+         onto a building pile still plays it directly. */
       if (selected && selected.type === "hand" && humanCanAct()) onDiscardTo(idx);
-      else if (!humanCanAct()) openPileViewer(idx);
-      else if (selected && selected.type === "discard" && selected.index === idx)
-        onSelectSource({ type: "discard", index: idx });   /* tap again: play / deselect */
-      else {
-        var pd = state.players[mySeat].discards[idx];
-        var topV = pd && pd.length ? pd[pd.length - 1] : null;
-        if (topV !== null && playablePiles(topV).length)
-          onSelectSource({ type: "discard", index: idx }); /* playable top: select to play */
-        else openPileViewer(idx);                           /* can't play: show the stack */
-      }
+      else openPileViewer(idx);
     }
   });
 }
@@ -7320,7 +7345,7 @@ function guestOnView(data){
   if (!state.over) $("overlay-end").hidden = true;
   if (tutorialPending && !state.over && state.turn === mySeat)
     message = "👋 Your turn! Drag or tap a glowing card onto a building pile. " +
-      "Tap 🔍 on your discards to see underneath. Discard a hand card to end your turn.";
+      "Tap a discard pile to see underneath. Discard a hand card to end your turn.";
   render();
   if (data.timeoutEvent && data.timeoutEvent.id &&
       data.timeoutEvent.id !== seenTimeoutEventId){
