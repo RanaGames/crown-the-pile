@@ -2738,6 +2738,82 @@
   @media (prefers-reduced-motion: reduce){
     #app .stock-count.tick{ animation:none; }
   }
+/* Table and home */
+html[data-theme] body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,#164f53d9,#071c32f5 85%),repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 4px)}
+html[data-theme=dark] body::before{background:radial-gradient(ellipse at center,#122f43ed,#040d1dfc)}
+#screen-main .menu-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#screen-main .menu-right>*{grid-column:1/-1;margin:0}
+#screen-main .menu-right .menu-btn{grid-column:auto;margin:0;min-height:46px;padding:7px 2px;font-size:clamp(11px,3.35vw,15px);letter-spacing:.025em;border-radius:12px;box-shadow:0 2px 4px #0002}
+#screen-main .menu-right #btn-go-solo,#screen-main .menu-right #btn-go-online,#screen-main .menu-right #btn-go-settings{grid-column:1/-1}
+#screen-main .menu-right #btn-go-solo{order:-1;font-size:17px;min-height:52px}
+#screen-main .menu-right #btn-go-online{background:linear-gradient(#22466a,#102849);color:#fff4d2;border-color:#caa555;font-size:16px}
+#screen-main .menu-btn .btn-ico{display:none}
+#screen-main .profile-chip{margin:8px auto 14px;padding:8px;font-size:13px}
+#screen-main .tagline{margin:3px auto 10px;font-size:10px}
+#screen-main .mini-cards{margin:12px auto 6px}
+#screen-main .crown img{width:48px;height:48px}
+#screen-main h1{font-size:clamp(22px,7vw,32px)}
+#screen-main .home-fold{border:1px solid #bd9b545e;border-radius:12px;background:#b58a250b}
+.home-fold summary{cursor:pointer;font-weight:750;font-size:14px;padding:12px 4px}
+#screen-main .daily-card{margin:0}
+#app .brand{color:#ffe5a1;text-shadow:0 1px 2px #001225}
+#app .brand small{color:#daebe9}
+#app .building-panel,#app .my-discards,#app .opp-panel{background:#081e37bf;border:1px solid #a5ccd952;box-shadow:inset 0 2px 7px #02112760,0 3px 7px #00152930}
+#app .building-panel{background:#091f34cf;border-color:#dfc1849e}
+#app .opp-name-pill{justify-content:center}
+#app .opp-panel.active{border-color:#ffdc7a}
+#app .card.slot{color:#d3e3e6;background:#d7eaff0a;border:1.5px dashed #b7d5df87}
+#app .card.slot .slot-sub{color:inherit;font-size:8px}
+#app .next-label{color:#d5e6eb;font-size:10px}
+#app .next-label b{color:#fff1ba;font-size:12px}
+#app .card.playable:not(.selected),#app .building-panel .card.target{outline:3px solid #70ffd0;outline-offset:1px;box-shadow:0 0 15px #20febaa6,0 6px 9px #0006}
+#app .building-panel .slot.target{background:#106351;color:white}
+#app .my-discards .card.target,#app .card.selected{outline:3px solid #ffda73;outline-offset:0;box-shadow:0 0 12px #ffce5c70}
+#app .my-discards .slot.target{background:#563d1b;color:#fff2c5}
+#app .card:focus-visible,#app button:focus-visible{outline:3px solid white;outline-offset:3px}
+#app .controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;align-content:center}
+#app .controls .btn{flex:1 1 80px;max-width:145px;width:auto;padding:0 5px;min-width:0}
+#app .message{background:#071a30de;color:#f5f3e5;border:1px solid #bad3de52;box-shadow:none;line-height:1.18}
+#app .message .dot{background:#ffdb7f}
+#app .my-stock .count-badge{bottom:-4px}
+#app .my-stock .pile-label{padding-top:4px}
+#app .opp-stock .stock-count{background:#ffdf87;color:#172543;font-weight:850}
+html[data-stage-orient=landscape] #app #opponents{grid-template-columns:repeat(auto-fit,172px);justify-content:center}
+html[data-stage-orient=portrait] body.players-2 #app #opponents{grid-template-columns:370px;padding:12px 0;height:174px}
+html[data-stage-orient=portrait] body.players-2 #app .opp-panel{display:grid;grid-template-areas:"avatar name stock" "backs discards stock";grid-template-columns:74px 1fr 68px;grid-template-rows:48px 70px;align-content:center;padding:10px;gap:4px;justify-items:center}
+html[data-stage-orient=portrait] body.players-2 #app .opp-avatar{grid-area:avatar;margin:0}
+html[data-stage-orient=portrait] body.players-2 #app .opp-name-pill{grid-area:name}
+html[data-stage-orient=portrait] body.players-2 #app .opp-discards{grid-area:discards}
+html[data-stage-orient=portrait] body.players-2 #app .opp-handbacks{grid-area:backs}
+html[data-stage-orient=portrait] body.players-2 #app .opp-stock{grid-area:stock;margin:0}
+html[data-stage-orient=portrait] body.players-2 #app .opp-stock:before{content:"STOCK";display:block;font:700 10px system-ui;letter-spacing:.12em;color:#ffe39f;margin-bottom:6px}
+html[data-stage-orient=portrait] body.players-2 #app{grid-template-rows:40px 32px 174px 148px 146px 136px 42px 1fr}
+html[data-stage-orient=portrait] #app .message{height:42px}
+html[data-stage-orient=portrait] #app .zone{align-self:center}
+html[data-stage-orient=portrait] #app .center-strip{align-self:center}
+html[data-stage-orient=portrait] #app .end-turn-label{top:-18px;font:700 11px system-ui;padding:2px 8px}
+#app .opp-name{text-align:center}
+html[data-stage-orient=portrait] body.players-2 #app .opp-stock{flex-direction:column;align-items:center;gap:2px}
+#app .my-discards .card.target{outline-width:2px}
+#app .hand .card.playable:not(.selected){z-index:3}
+#app .hand .card.selected{z-index:4}
+#app .hand .card.playable:not(.selected):after{content:"";position:absolute;top:5px;right:5px;border-radius:50%;width:9px;height:9px;background:#0d9569;box-shadow:0 0 0 1px white}
+#screen-main .mini-cards{margin-bottom:12px}
+@media(orientation:landscape) and (min-width:600px) and (min-height:310px){
+ #screen-main .mini-cards{display:flex;margin:25px auto}
+ #screen-main .mini-cards .card{--cw:53px;--ch:75px}
+ #screen-main .menu-left{padding-top:10px}
+}
+#app .message{padding:1px 9px}
+#app .my-discards .slot-sub{font-size:7px;letter-spacing:.02em}
+#app .building-panel .card.slot.target{border:1px solid #acffe0}
+#app .building-panel .pile-wrap:has(.target) .next-label{color:#84ffda}
+html[data-stage-orient=portrait] body:not(.players-2) #app .end-turn-label{top:0;font-size:10px}
+html[data-stage-orient=portrait] body:not(.players-2) #app .opp-stock{margin-bottom:4px}
+html[data-stage-orient=portrait] body.players-3 #app{--odw:26px}
+html[data-stage-orient=landscape] #app .hand{padding-top:4px}
+html[data-stage-orient=landscape] #app .hand button.card.selected{transform:rotate(var(--fan-rot,0deg)) translateY(-9px) scale(1.02)}
+
 </style>
 </head>
 <body>
@@ -2824,15 +2900,14 @@
       <div class="menu-left">
         <div class="crown" id="crown-menu"></div>
         <h1>CROWN THE PILE</h1>
-        <p class="tagline">Build the piles · Empty your stock · Take the crown</p>
+        <p class="tagline">First to empty their stock wins</p>
         <div class="mini-cards" id="mini-cards"></div>
-        <p>Build the centre piles from <b>1 to 12</b>. First to empty their <b>stock pile</b> takes the crown. Star cards are wild!</p>
-        <button class="profile-chip" id="btn-profile-chip">Playing as guest — sign in to track your wins</button>
+        
+        <button class="profile-chip" id="btn-profile-chip">Guest · Sign in to track wins</button>
       </div>
       <div class="menu-right">
         <button class="btn primary menu-btn" id="btn-go-online">Play Online</button>
-        <div data-event-card></div>
-        <div class="daily-card" id="daily-card"></div>
+
         <button class="btn primary menu-btn" id="btn-go-solo">Play vs CPU</button>
         <button class="btn primary menu-btn" id="btn-go-campaign"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M4 18L2.5 8l5.5 4L12 5l4 7 5.5-4L20 18z"/></svg>Campaign</button>
         <button class="btn primary menu-btn" id="btn-go-tourney"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 20h7M12 17l-1.5 3h3L12 17z"/></svg>Tournaments</button>
@@ -2841,6 +2916,8 @@
         <button class="btn menu-btn secondary" id="btn-go-leaderboard">Leaderboard</button>
         <button class="btn menu-btn secondary" id="btn-go-rules">How to Play</button>
         <button class="btn menu-btn secondary" id="btn-go-settings">Settings</button>
+        <details class="home-fold"><summary>Daily Challenge</summary><div class="daily-card" id="daily-card"></div></details>
+        <details class="home-fold"><summary>Saturday Night Crown · Event info</summary><div data-event-card></div></details>
         <div class="radio-bar" id="radio-bar">
           <button class="radio-main" id="btn-radio-open" aria-label="Open radio stations">
             <span class="radio-glyph"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M6 9l9-6"/><circle cx="8" cy="14.5" r="2.2"/><path d="M14 12.5h4M14 16.5h4"/></svg></span>
@@ -5046,13 +5123,13 @@ function onSelectSource(src){
   var fits = val === null ? [] : playablePiles(val);
   if (src.type === "hand"){
     message = fits.length
-      ? "Tap a glowing building pile to play the " + (val === WILD ? "wild" : val) + ", or tap a discard pile to end your turn."
-      : "That card can't play yet — tap one of your discard piles to end your turn, or pick another card.";
+      ? "Play " + (val === WILD ? "the wild" : val) + " on green, or discard on gold to end your turn."
+      : "Choose a gold pile to discard and end your turn, or pick another card.";
   } else {
     message = fits.length
       ? "Tap a glowing building pile to play it." +
         (src.type === "discard" ? " Tap the pile to see the cards underneath." : "")
-      : "That card needs a " + val + " showing on a building pile first. Pick another card.";
+      : "" + (val === 1 ? "A 1 needs an empty building pile." : "Play " + val + " on a pile showing " + (val - 1) + ".") + " Choose another card.";
   }
   render();
 }
@@ -5796,7 +5873,7 @@ function render(){
     '<div class="pile-label"><b>Your stock</b></div></div>';
   html += '<div class="my-discards">' +
     (myTurn && selected && selected.type === "hand"
-      ? '<div class="end-turn-label">End the Turn ↓</div>' : '');
+      ? '<div class="end-turn-label">Discard to end turn</div>' : '');
   for (var j = 0; j < 4; j++){
     var pd = me.discards[j];
     var topV = pd.length ? pd[pd.length - 1] : null;
@@ -5874,7 +5951,13 @@ function render(){
     }
   }
 
-  $("message-text").textContent = message;
+  var guidance = message;
+  if (myTurn && !selected && !hintMoves.length && !legalMoves(mySeat).length &&
+      (/glowing|you start|your turn|^You play/i.test(message) || !message)){
+    guidance = me.hand.length ? (/Pile complete/.test(message) ? "Pile cleared! Choose a hand card to discard." : "No build available. Choose a hand card to discard.") : "No moves left. Tap End turn.";
+  }
+  $("message-text").textContent = guidance;
+  $("message").title = guidance;
   $("message").className = "message" + (state.turn !== mySeat && !state.over ? " waiting" : "");
   $("btn-hint").disabled = !myTurn;
   $("btn-pass").hidden = !(myTurn && me.hand.length === 0 && legalMoves(mySeat).length === 0);
@@ -6319,8 +6402,8 @@ function sourceElement(src){
 function showEndOverlay(pts, leftTotal){
   var winner = state.winner;
   $("end-crown").innerHTML = CROWN_SVG;
-  $("end-ribbon").textContent = playerName(winner) +
-    (winner === mySeat ? " — that's you!" : " takes the round");
+  $("end-ribbon").textContent = winner === mySeat ? "You take the round" :
+    playerName(winner) + " takes the round";
   $("end-winner-crown").innerHTML = CROWN_SVG;
   $("end-winner-avatar").textContent = initialOf(playerName(winner));
   $("end-title").textContent = winner === mySeat ? "Congratulations!" :
@@ -11744,7 +11827,7 @@ var STATIONS = [
     url: "https://a2.asurahosting.com:7400/radio.mp3" },
   { id: "off", name: "Off", desc: "Silence", type: "off" }
 ];
-var radioStationId = "house";
+var radioStationId = "off";
 var radioLastId = "house";
 var radioTrackIdx = 0;
 var radioAudio = null;
@@ -12021,7 +12104,7 @@ $("btn-hint").addEventListener("click", function(){
         parts.push((m.value === WILD ? "wild star" : m.value) + " " + from);
       });
     });
-    message = "💡 You can play: " + parts.join(", ") + ".";
+    message = parts.join(", ").length > 62 ? "Choose a highlighted card, then a matching green pile." : "You can play " + parts.join(", ") + ".";
   } else {
     message = state.players[mySeat].hand.length
       ? "💡 No plays available — discard a hand card to end your turn."
@@ -13812,18 +13895,6 @@ if (authToken && !authReturn) refreshProfile();
   var savedLast = storeGet("crownpile-radio-last");
   if (savedLast && savedLast !== "off") radioLastId = savedLast;
   else if (radioStationId !== "off") radioLastId = radioStationId;
-  /* one-time migration: House is the new default station. Reset the saved
-     preference to House once (Off stays off); explicit choices after this
-     persist as before. */
-  if (!storeGet("crownpile-radio-house-default")){
-    storeSet("crownpile-radio-house-default", "1");
-    radioLastId = "house";
-    storeSet("crownpile-radio-last", "house");
-    if (radioStationId !== "off"){
-      radioStationId = "house";
-      storeSet("crownpile-radio", "house");
-    }
-  }
   var mv = parseFloat(storeGet("crownpile-vol-music"));
   if (!isNaN(mv)) musicVol = Math.min(1, Math.max(0, mv));
   var sv = parseFloat(storeGet("crownpile-vol-sfx"));
