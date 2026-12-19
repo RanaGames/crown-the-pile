@@ -79,7 +79,11 @@
     apply(locked);
   }
   relayout(true);
-  window.addEventListener("resize", function(){ relayout(false); });
+  var layoutFrame = 0;
+  window.addEventListener("resize", function(){
+    if (layoutFrame) return;
+    layoutFrame = requestAnimationFrame(function(){ layoutFrame = 0; relayout(false); });
+  });
   window.addEventListener("orientationchange", function(){
     setTimeout(function(){ relayout(true); }, 60);
   });
@@ -2814,6 +2818,101 @@ html[data-stage-orient=portrait] body.players-3 #app{--odw:26px}
 html[data-stage-orient=landscape] #app .hand{padding-top:4px}
 html[data-stage-orient=landscape] #app .hand button.card.selected{transform:rotate(var(--fan-rot,0deg)) translateY(-9px) scale(1.02)}
 
+
+/* Polish 08: competitive presentation */
+#leaderboard-list .lb-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:3px 10px;padding:12px;min-height:58px;}
+#leaderboard-list .lb-rank{grid-row:span 2;align-self:center;text-align:center;font-variant-numeric:tabular-nums;}
+#leaderboard-list .lb-name{grid-column:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#leaderboard-list .lb-sub{grid-column:2;grid-row:2;text-align:left;font-size:11px;}
+#leaderboard-list .lb-record{grid-column:3;grid-row:1/span 2;align-self:center;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#leaderboard-list .lb-row:nth-child(1){border-color:#c5a34c;}
+#leaderboard-list .lb-row:nth-child(2){border-color:#8998aa;}
+#leaderboard-list .lb-row:nth-child(3){border-color:#ad7956;}
+#overlay-end .standing{padding:10px 12px;font-variant-numeric:tabular-nums;}
+#overlay-end .sheet.victory #end-title{color:var(--gold-hi);}
+#overlay-end .sheet{max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain;}
+#rematch-status .rematch-progress{display:block;font-weight:800;margin-bottom:6px;}
+#rematch-status .rematch-track{height:5px;border-radius:6px;background:var(--hair);overflow:hidden;margin:8px 0;}
+#rematch-status .rematch-fill{height:100%;background:#b99a4e;}
+#btn-rematch[aria-pressed="true"]{outline:2px solid #b99a4e;outline-offset:2px;}
+#btn-rematch-decline{min-height:44px;}
+</style>
+<style id="polish-pass-2">
+#app .turn-banner{font-weight:800;letter-spacing:.035em;text-shadow:0 1px 2px #0008}
+#app .card.selected{outline-style:double;outline-width:4px}
+#app .building-panel .card.target{outline-style:solid}
+#app .my-discards .card.target{outline-style:dashed}
+#app .controls .btn:active:not(:disabled){filter:brightness(1.15)}
+#app .controls .btn:disabled{opacity:.55;cursor:not-allowed}
+#app .card:focus-visible,#app button:focus-visible,.overlay button:focus-visible,.overlay summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#app .card.slot.target .slot-sub{font-weight:800}
+#app .stock-count,#app .count-badge,#app .next-label{font-variant-numeric:tabular-nums}
+#app .card,#app .controls .btn{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){#app *, .overlay *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+
+<style id="polish-04">
+/* Premium card finish, without changing the locked stage geometry. */
+#app .card.rng-blue,#app .card.rng-green,#app .card.rng-red{background:linear-gradient(145deg,#fffefb 0%,#fffaf0 60%,#eee1bf 100%);}
+#app .card.rng-blue::before{background:linear-gradient(110deg,#123c82,#2879d5)}
+#app .card.rng-green::before{background:linear-gradient(110deg,#07582e,#24a663)}
+#app .card.rng-red::before{background:linear-gradient(110deg,#921b32,#e64b4e)}
+#app .card.wild::before{background:linear-gradient(110deg,#8c5c10,#d7a635)}
+#app .card.rng-green .pip,#app .card.rng-green .corner{color:#08653a}
+#app .card.rng-red .pip,#app .card.rng-red .corner{color:#ad2034}
+#app .card .pip{font-variant-numeric:lining-nums tabular-nums;text-shadow:0 1px 0 #fff8}
+#app .card.back .back-art{object-position:center;}
+#app .card.back:not(.selected):not(.playable){border:1px solid #d4b66d;}
+#app .building-panel{background:linear-gradient(160deg,#173e50,#10283c);}
+#app .my-discards{background:linear-gradient(160deg,#263b49,#142a39);border-color:#a6b9c17a;}
+#app .count-badge{font-family:system-ui,sans-serif;line-height:1.2;}
+#app .next-label{letter-spacing:.055em;white-space:nowrap;}
+#app .card.slot:not(.target){border-color:#a9c5ce80;}
+@media (hover:none){#app .hand button.card:hover:not(:disabled):not(.selected){transform:rotate(var(--fan-rot,0deg)) translateY(var(--fan-y,0px));}}
+@media (prefers-reduced-motion:reduce){#app .card{transition:none!important;}}
+</style>
+<style>
+.turn-banner.turn-arrival { animation: polish05turn .32s ease-out; }
+@keyframes polish05turn { from { opacity:.65; } to { opacity:1; } }
+[data-build-pile] { position:relative; }
+.pile-completion-flash { position:absolute; z-index:8; left:50%; top:42%; transform:translate(-50%,-50%); white-space:nowrap; pointer-events:none; background:#282015; color:#ffe5a0; border:1px solid #d9b65e; border-radius:6px; padding:4px 6px; font-size:clamp(8px,1.5vw,12px); font-weight:800; box-shadow:0 2px 8px #0008; animation:polish05complete 1.1s ease both; }
+@keyframes polish05complete { 0% {opacity:0; transform:translate(-50%,-30%);} 15%,75% {opacity:1;transform:translate(-50%,-50%);} 100% {opacity:0;transform:translate(-50%,-70%);} }
+@media(prefers-reduced-motion:reduce){ .turn-banner.turn-arrival,.pile-completion-flash {animation:none!important;} }
+</style>
+<style>
+.quick-rules{border:1px solid rgba(190,155,80,.45);border-radius:12px;padding:12px;margin:8px 0 14px;background:rgba(190,155,80,.08)}
+.quick-rules p{margin:5px 0;line-height:1.4;font-size:.9rem}
+.tut-step-label{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-align:center;margin:6px 0;color:inherit;opacity:.85}
+</style><style id="polish-07">
+#overlay-lobby .room-code{letter-spacing:.18em;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
+#overlay-lobby .room-summary{margin:14px 0 8px;padding:10px 12px;border:1px solid var(--gold-mid,#b89a50);border-radius:10px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+#overlay-lobby .seat{border-radius:12px;min-height:48px}
+#overlay-lobby .seat.empty{border-style:dashed}
+#overlay-lobby .seat-name{overflow-wrap:anywhere;min-width:0}
+#overlay-lobby .ready-check{color:#287b43;background:#e4f5e8;border-radius:50%;padding:3px 7px}
+#overlay-lobby .lobby-actions .btn{min-height:44px}
+#overlay-lobby .lobby-badge{line-height:1.35}
+#screen-profile .big-record{font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#screen-profile .profile-handle{overflow-wrap:anywhere}
+#overlay-lobby #btn-start-online:disabled{opacity:.65;white-space:normal;overflow-wrap:anywhere}
+</style>
+<style>.p12-progress{display:flex;flex-direction:column;gap:6px;padding:10px;margin:8px 0;border:1px solid rgba(190,150,65,.35);border-radius:10px;font-size:13px}.p12-progress progress{width:100%;height:9px;accent-color:#c69a42}.p12-progress span{opacity:.8}</style>
+<style id="polish14">
+/* Menu-only responsive and accessibility refinement. */
+#overlay-start .sheet {overscroll-behavior:contain; scrollbar-width:thin;}
+#overlay-start .menu-right, #overlay-start .menu-left {min-width:0;}
+#overlay-start .menu-btn {overflow-wrap:anywhere; line-height:1.2;}
+#overlay-start .back-btn {min-height:44px; min-width:84px;}
+#overlay-start .home-fold summary {min-height:44px; display:flex; align-items:center; gap:8px; cursor:pointer;}
+#overlay-start .home-fold summary::before {content:'›'; font-size:1.25em; flex:none;}
+#overlay-start .home-fold[open] summary::before {transform:rotate(90deg);}
+#overlay-start .radio-main {min-width:0;}
+#overlay-start .radio-text {min-width:0; overflow:hidden;}
+#overlay-start .radio-track {overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.overlay input:focus-visible,.overlay select:focus-visible,.overlay textarea:focus-visible {outline:2px solid #d7ad55;outline-offset:2px;}
+#overlay-start .profile-chip {max-width:100%; overflow-wrap:anywhere;}
+@media(max-width:360px){#screen-main .menu-right .menu-btn{font-size:12px;min-height:48px;padding:6px 3px;} #overlay-start .sheet{max-width:100%;}}
+@media(hover:hover) and (pointer:fine){#overlay-start .menu-btn:not(:disabled):hover{filter:brightness(1.08);}}
 </style>
 </head>
 <body>
@@ -2828,9 +2927,9 @@ html[data-stage-orient=landscape] #app .hand button.card.selected{transform:rota
     <button class="iconbtn" id="btn-gear-top" aria-label="Settings"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
   </div>
 
-  <div class="turn-banner" id="turn-banner">Welcome</div>
+  <div class="turn-banner" id="turn-banner" role="status" aria-live="polite" aria-atomic="true">Welcome</div>
 
-  <div id="opponents"></div>
+  <div id="opponents" role="group" aria-label="Opponents"></div>
 
   <section class="center-strip" aria-label="Building piles">
     <div class="row center" id="center-row"></div>
@@ -2846,7 +2945,7 @@ html[data-stage-orient=landscape] #app .hand button.card.selected{transform:rota
     <div class="row" id="player-row"></div>
     <div class="turn-timer-bar" id="my-timer-bar" data-turn-timer-bar hidden><i></i></div>
   </section>
-  <div class="hand" id="hand"></div>
+  <div class="hand" id="hand" role="group" aria-label="Your hand"></div>
 
   <div class="message" id="message" role="status" aria-live="polite"><span class="dot"></span><span id="message-text">Welcome!</span></div>
 
@@ -3302,7 +3401,8 @@ html[data-stage-orient=landscape] #app .hand button.card.selected{transform:rota
         <label class="field-label" for="vol-sfx">Sound effects volume</label>
         <input class="vol-slider" type="range" id="vol-sfx" min="0" max="100" value="90" />
         <button class="btn menu-btn secondary" id="btn-settings-sound" aria-pressed="true">Sound: On</button>
-        <button class="btn menu-btn secondary" id="btn-settings-motion" aria-pressed="false">Reduce motion: Off</button>
+        <button class="btn menu-btn secondary" id="btn-settings-haptic" aria-pressed="false">Vibration: Off</button>
+<button class="btn menu-btn secondary" id="btn-settings-motion" aria-pressed="false">Reduce motion: Off</button>
         <button class="btn menu-btn secondary" id="btn-settings-radio"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M6 9l9-6"/><circle cx="8" cy="14.5" r="2.2"/><path d="M14 12.5h4M14 16.5h4"/></svg>Radio Stations</button>
         <label class="field-label">Table theme</label>
         <div class="seg" id="seg-theme">
@@ -3345,7 +3445,7 @@ html[data-stage-orient=landscape] #app .hand button.card.selected{transform:rota
       <button class="btn" id="btn-share">Copy Invite Link</button>
     </div>
     <div class="lobby-badges" id="lobby-badges"></div>
-    <div class="seat-list" id="seat-list"></div>
+    <div id="room-summary" class="room-summary" role="status" aria-live="polite"></div><div class="seat-list" id="seat-list"></div>
     <button class="btn primary" id="btn-invite-new" style="width:100%;min-height:54px;font-size:16px;margin-top:12px">📩 Invite a Friend to Play</button>
     <div class="field-note" style="text-align:center">New player? They tap the link and join as guest — no account needed.</div>
     <button class="btn menu-btn secondary" id="btn-park-invite" hidden style="width:100%;min-height:54px;font-size:16px;margin-top:10px">🅿️ PARK INVITE — leave &amp; get notified</button>
@@ -3405,7 +3505,7 @@ html[data-stage-orient=landscape] #app .hand button.card.selected{transform:rota
         </div>
         <div class="field-note" id="lobby-pass-note"></div>
       </div>
-      <p id="lobby-note" style="text-align:center"></p>
+      <p id="lobby-note" role="status" aria-live="polite" style="text-align:center"></p>
       <button class="btn primary" id="btn-ready" hidden>I'm Ready ✓</button>
       <button class="btn primary" id="btn-start-online" hidden>Start Game</button>
       <button class="btn ghost danger" id="btn-leave-lobby">Leave Room</button>
@@ -3585,6 +3685,7 @@ html[data-stage-orient=landscape] #app .hand button.card.selected{transform:rota
 <div class="overlay" id="overlay-rules" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="How to play">
     <h2>How to Play</h2>
+    <div class="quick-rules"><strong>Learn in three moves</strong><p><b>1. Build:</b> match the next number on a centre pile.</p><p><b>2. Prioritise stock:</b> empty your stock to win the round.</p><p><b>3. Finish:</b> discard one hand card to pass the turn.</p></div>
     <ul class="rules-list">
       <li><b>Goal:</b> be first to play every card from your <b>stock pile</b> (the face-up pile beside your discards). The moment your last stock card lands on a building pile, you win the round.</li>
       <li>On your turn you draw up to <b>5 cards</b>. Tap a card, then tap a centre <b>building pile</b> to play it.</li>
@@ -3592,7 +3693,7 @@ html[data-stage-orient=landscape] #app .hand button.card.selected{transform:rota
       <li><b>Star cards are wild</b> — they count as any number you need.</li>
       <li>You can play from your <b>hand</b>, the top of your <b>stock pile</b>, and the top of your four <b>discard piles</b>. Play as many as you can!</li>
       <li>If you play your whole hand, you draw 5 more and keep going.</li>
-      <li>To end your turn, tap a hand card, then tap one of your <b>discard piles</b>. Stack discards in falling order (9 on 10, 8 on 9…) so they play off in a run later.</li>
+      <li>To end your turn, tap a hand card, then tap one of your <b>discard piles</b>. Discard onto any of your four piles. As a strategy, stack in falling order (9 on 10, 8 on 9…) so they play off in a run later.</li>
       <li><b>See under the cards:</b> tap any discard pile — yours or an opponent's — to fan the whole stack out, every card underneath, top to bottom. If you've picked a hand card, tapping one of your piles discards onto it instead; when your top card can play, the stack view has a Play button for it.</li>
       <li><b>Online:</b> pick an open room in the server browser, or create your own — public or private, 2–6 players, optional password, CPU can fill empty seats. Everyone readies up, then the host starts. If someone drops out mid-game, their seat is held for a minute, then a CPU takes over so the game goes on.</li>
       <li><b>Turn timer:</b> online rooms run <b>20 seconds</b> unless the host picks 30s, 60s, 90s or Off when creating the room or in the lobby. <b>The clock resets to full after every move you make</b> — play a card and you get a fresh 20 seconds, so it only runs out if you stop playing. The countdown ring sits on the active player's panel. Time out and a hand card is auto-discarded (your highest, never a wild if you have another card) and the turn passes — three timeouts in a game and a CPU takes over that seat. CPU turns are never timed. Solo and campaign timers are optional in setup (20s is the normal pick) and off by default.</li>
@@ -3703,7 +3804,7 @@ html[data-stage-orient=landscape] #app .hand button.card.selected{transform:rota
     <div class="end-stars" id="end-stars" hidden></div>
     <div class="end-record" id="end-record"></div>
     <div class="daily-result" id="daily-result" hidden></div>
-    <div class="rematch-status" id="rematch-status" hidden></div>
+    <div class="rematch-status" id="rematch-status" role="status" aria-live="polite" hidden></div>
     <button class="btn primary" id="btn-rematch" hidden>↻ REMATCH</button>
     <button class="btn ghost" id="btn-rematch-decline" hidden>Decline — back to lobby</button>
     <button class="btn primary" id="btn-end-watch" hidden>👁 Watch the Rest</button>
@@ -3721,7 +3822,7 @@ html[data-stage-orient=landscape] #app .hand button.card.selected{transform:rota
   <div class="sheet tutorial-sheet" role="dialog" aria-modal="true" aria-label="Crown the Pile tutorial">
     <h2>👑 Learn in 30 Seconds</h2>
     <div class="tut-progress" id="tut-progress" aria-hidden="true"></div>
-    <div class="tut-msg" id="tut-msg"></div>
+    <div id="tut-step-label" class="tut-step-label"></div><div class="tut-msg" id="tut-msg" aria-live="polite" aria-atomic="true"></div>
     <div class="tut-board" id="tut-board"></div>
     <div class="tut-actions">
       <button class="btn ghost" id="btn-tut-skip">Skip tutorial</button>
@@ -3813,6 +3914,9 @@ var busy = false;             /* CPU animating (authority side) */
 var gameToken = 0;            /* cancels stale CPU loops */
 var lastPlayed = null;        /* {pile,id} for pop animation */
 var lastPlayedRenderedId = null;
+var polish05TurnKey = null;
+var polish05PreviousPiles = null;
+var polish05StateToken = null;
 var prevHandLen = null;
 var prevStockKey = null;
 var prevStockCount = null;
@@ -4132,6 +4236,7 @@ function applyPlay(p, move){
     state.building[move.pile].forEach(function(c){ state.completed.push(c.v); });
     state.building[move.pile] = [];
     completed = true;
+    lastPlayed.completed = true;
   }
   if (gameFeature){
     gameFeature.lastPlaySeat = p;
@@ -4353,14 +4458,14 @@ function updateTurnTimerDisplay(){
         chip.setAttribute("aria-label", secs + " seconds left — resets after every move");
       }
       var ring = chip.querySelector("[data-timer-ring]");
-      if (ring) ring.setAttribute("stroke-dashoffset", (50.27 * (1 - frac)).toFixed(2));
+      if (ring){ var offset = (50.27 * (1 - frac)).toFixed(2); if (ring.getAttribute("stroke-dashoffset") !== offset) ring.setAttribute("stroke-dashoffset", offset); }
     });
   Array.prototype.forEach.call(document.querySelectorAll("[data-turn-timer-bar]"),
     function(bar){
       bar.classList.toggle("warn", secs <= timerWarnSecs() && secs > 3);
       bar.classList.toggle("danger", secs <= 3);
       var fill = bar.querySelector("i");
-      if (fill) fill.style.width = (frac * 100).toFixed(1) + "%";
+      if (fill){ var width = (frac * 100).toFixed(1) + "%"; if (fill.style.width !== width) fill.style.width = width; }
     });
 }
 function turnTimerTick(){
@@ -4370,10 +4475,10 @@ function turnTimerTick(){
   if (!turnDeadline || !state || state.over) return;
   if (mode === "solo" && (!$("overlay-start").hidden || document.hidden)){
     turnDeadline += dt; /* solo/campaign clock pauses in menus / background */
-    updateTurnTimerDisplay();
+    if (!document.hidden) updateTurnTimerDisplay();
     return;
   }
-  updateTurnTimerDisplay();
+  if (!document.hidden) updateTurnTimerDisplay();
   var rem = turnDeadline - now;
   if (rem > 0){
     var secs = Math.ceil(rem / 1000);
@@ -4449,10 +4554,12 @@ function handleTurnTimeout(p){
 /* ---------------- validated actions (authority) ---------------- */
 function validateIntent(p, intent){
   if (!state || state.over) return "The round is over.";
-  if (state.turn !== p) return "It's not your turn.";
+  if (!Number.isInteger(p) || !state.players[p] || state.turn !== p) return "It's not your turn.";
   if (!intent || typeof intent !== "object") return "Bad move.";
   if (intent.action === "play"){
     var src = intent.source || {};
+    if (src.type === "discard" && src.index > 3) return "Bad discard pile.";
+    if (src.type === "stock" && src.index !== 0) return "Bad stock card.";
     if (["hand", "stock", "discard"].indexOf(src.type) === -1) return "Bad card.";
     if (!Number.isInteger(src.index) || src.index < 0 || src.index > 11) return "Bad card.";
     if (!Number.isInteger(intent.pile) || intent.pile < 0 || intent.pile > 3) return "Bad pile.";
@@ -4634,7 +4741,7 @@ function simLegalMoves(sim, p){
   simSources(sim, p).forEach(function(src){
     for (var pile = 0; pile < 4; pile++){
       if (src.value !== WILD && src.value !== simNeeded(sim, pile)) continue;
-      var key = src.type + "|" + src.value + "|" + simNeeded(sim, pile);
+      var key = src.type + "|" + src.value + "|" + simNeeded(sim, pile) + (src.type === "discard" ? "|" + src.index : "");
       if (seen[key]) continue;
       seen[key] = true;
       out.push({ type: src.type, index: src.index, pile: pile, value: src.value });
@@ -4788,6 +4895,10 @@ function discardRawScore(sim, p, handIndex, pile){
   var dupes = pl.hand.filter(function(x){ return x === v; }).length;
   if (dupes > 1) s += 8;
   if (stockDistance(sim, v) === 1) s -= 12;
+  /* Keep useful bridges in hand and avoid burying a wild card. */
+  if (top === WILD) s -= 65;
+  if (pl.stockTop > 0 && v > 0 && v < pl.stockTop && pl.stockTop-v <= 3 && stockDistance(sim,v) <= 1) s -= 16;
+  if (top === v+1 && stockDistance(sim,v) <= 2) s += 12;
   if (top !== null && top >= 0 && stockDistance(sim, top) <= 1 && v !== top - 1) s -= 30;
   s -= d.length * 0.5; /* prefer shallow stacks on ties */
   return s;
@@ -4813,6 +4924,11 @@ function bestDiscard(sim, p, W){
 }
 function planTurn(sim0, p, difficulty){
   var W = cpuWeights(difficulty);
+  /* Always take a visible winning stock move, regardless of search budget. */
+  if (sim0.players[p].stockCount === 1){
+    var win = simLegalMoves(sim0,p).find(function(m){return m.type === "stock";});
+    if (win) return {plays:[win],discard:null,score:1000000};
+  }
   if (difficulty === "easy"){
     var moves = simLegalMoves(sim0, p);
     if (!moves.length)
@@ -4880,10 +4996,12 @@ function planTurn(sim0, p, difficulty){
     var next = [];
     for (var fi = 0; fi < frontier.length; fi++){
       var node = frontier[fi];
+      if (Date.now() - t0 >= TIME_MS || nodes >= NODE_CAP) break;
       considerEnd(node);
       if (node.plays.length >= MAX_PLAYS) continue;
       var moves = simLegalMoves(node.sim, p);
       for (var mi = 0; mi < moves.length; mi++){
+        if (nodes >= NODE_CAP || Date.now() - t0 >= TIME_MS) break;
         var child = cloneSim(node.sim);
         var res = simApply(child, p, moves[mi]);
         var path = node.path + pathReward(node.sim, p, moves[mi], res, W);
@@ -4899,7 +5017,7 @@ function planTurn(sim0, p, difficulty){
       var pl = n.sim.players[p];
       var sig = [0,1,2,3].map(function(i){ return simNeeded(n.sim, i); }).join(",") +
         "|" + pl.stockCount + "|" + (pl.hand || []).slice().sort().join(",") +
-        "|" + pl.discards.map(function(d){ return d.length ? d[d.length - 1] : "-"; }).join(",");
+        "|" + pl.discards.map(function(d){ return d.join(","); }).join(";");
       n.rank = n.path + evaluateSim(n.sim, p, W);
       if (!bySig[sig] || n.rank > bySig[sig].rank) bySig[sig] = n;
     });
@@ -4944,6 +5062,25 @@ function chooseDiscard(p, difficulty){
 
 
 /* ---------------- CPU turn (authority side) ---------------- */
+function finishCpuTurnSafely(p, difficulty){
+  if (!state || state.over || state.turn !== p) return;
+  var disc = chooseDiscard(p, difficulty);
+  if (disc) { doIntent(p, {action:"discard", handIndex:disc.handIndex, pile:disc.pile}); return; }
+  if (state.players[p].hand.length) { doIntent(p, {action:"discard", handIndex:0, pile:0}); return; }
+  var moves = legalMoves(p);
+  if (!moves.length) { doIntent(p, {action:"pass"}); return; }
+  var mv = moves.find(function(m){return m.type === "stock";}) || moves[0];
+  var token = gameToken;
+  var err = doIntent(p, {action:"play", source:{type:mv.type,index:mv.index},pile:mv.pile});
+  if (!err && state && !state.over && state.turn === p && token === gameToken){
+    busy = true;
+    setTimeout(function(){
+      if (token !== gameToken || !state || state.over || state.turn !== p) return;
+      busy = false;
+      finishCpuTurnSafely(p, difficulty);
+    }, CPU_STEP_MS);
+  }
+}
 async function runCpuTurnInner(p){
   if (busy) return;
   var token = gameToken;
@@ -4957,7 +5094,8 @@ async function runCpuTurnInner(p){
          token === gameToken && state && !state.over){
     await sleep(300);
   }
-  if (token !== gameToken || !state || state.over || state.turn !== p){ busy = false; return; }
+  if (token !== gameToken) return;
+  if (!state || state.over || state.turn !== p){ busy = false; return; }
   if (mode === "online" && net.isHost) broadcastViews();
   /* the acting panel is already lit (render above); hold here so the
      player registers whose turn it is before the first card moves */
@@ -4970,7 +5108,7 @@ async function runCpuTurnInner(p){
       var winning = legal.filter(function(m){
         return m.type === "stock" && state.players[p].stock.length === 1;
       });
-      if (winning.length && Math.random() < 0.7){
+      if (winning.length){
         plan = { plays: [winning[0]], discard: null, score: 0 };
       } else if (Math.random() < 0.3 && legal.length){
         plan = { plays: [legal[Math.floor(Math.random() * legal.length)]],
@@ -4990,12 +5128,12 @@ async function runCpuTurnInner(p){
           })()
         : chooseDiscard(p, difficulty);
       if (disc0) doIntent(p, { action: "discard", handIndex: disc0.handIndex, pile: disc0.pile });
-      else if (!state.players[p].hand.length && !legalMoves(p).length)
-        doIntent(p, { action: "pass" });
+      else finishCpuTurnSafely(p, difficulty);
       return;
     }
     var diverged = false;
     for (var i = 0; i < plan.plays.length; i++){
+      if (token !== gameToken || !state || state.over || state.turn !== p) return;
       var mv = plan.plays[i];
       var resolved = resolveMove(p, mv);
       if (!resolved){ diverged = true; break; }
@@ -5026,33 +5164,29 @@ async function runCpuTurnInner(p){
           })()
         : chooseDiscard(p, difficulty);
       if (disc) doIntent(p, { action: "discard", handIndex: disc.handIndex, pile: disc.pile });
-      else if (!state.players[p].hand.length && !legalMoves(p).length)
-        doIntent(p, { action: "pass" });
+      else finishCpuTurnSafely(p, difficulty);
       return;
     }
     /* diverged (redraw / index shift): loop replans from a fresh public view */
   }
+  if (token !== gameToken) return;
   busy = false;
   /* guard exhausted while still our turn: end the turn cleanly
      instead of leaving the game soft-locked on the CPU */
   if (token === gameToken && state && !state.over && state.turn === p){
-    var discF = chooseDiscard(p, difficulty);
-    if (discF) doIntent(p, { action: "discard", handIndex: discF.handIndex, pile: discF.pile });
-    else if (!state.players[p].hand.length && !legalMoves(p).length)
-      doIntent(p, { action: "pass" });
-    else if (state.players[p].hand.length)
-      doIntent(p, { action: "discard", handIndex: 0, pile: 0 });
+    finishCpuTurnSafely(p, difficulty);
   }
 }
 async function runCpuTurn(p){
+  var cpuToken = gameToken;
   try{ await runCpuTurnInner(p); }
   catch(e){
+    if (cpuToken !== gameToken) return;
     busy = false;
     if (state && !state.over && state.turn === p && isCpuSeat(p)){
       var disc = chooseDiscard(p, "normal");
       if (disc) doIntent(p, { action: "discard", handIndex: disc.handIndex, pile: disc.pile });
-      else if (!state.players[p].hand.length && !legalMoves(p).length)
-        doIntent(p, { action: "pass" });
+      else finishCpuTurnSafely(p, "normal");
     }
   }
 }
@@ -5291,9 +5425,12 @@ function onPass(){
 function defaultHint(){
   if (!state || state.over) return message;
   if (state.turn !== mySeat) return "Waiting for " + playerName(state.turn) + "…";
-  return legalMoves(mySeat).length
-    ? "Your turn — tap a glowing card, then a building pile. Discard to end your turn."
-    : "No plays available — tap a hand card, then a discard pile to end your turn.";
+  var moves = legalMoves(mySeat);
+  if (!moves.length) return "No builds available — select a hand card and discard it to end your turn.";
+  var stock = moves.find(function(m){ return m.type === "stock"; });
+  if (stock) return "Stock can play! Select your stock card, then a highlighted building pile.";
+  if (moves.some(function(m){ return m.type === "discard"; })) return "A discard top can play — use it to uncover more cards, or play from your hand.";
+  return "Play a glowing hand card onto a highlighted building pile. Discard when ready to end your turn.";
 }
 
 /* ---------------- toast ---------------- */
@@ -5319,8 +5456,8 @@ var SFX_FILES = {
 };
 /* per audio lane report: gains balance a 32dB spread, windows cut silent tails */
 var SFX_SPEC = {
-  draw:     { gainDb: 19, window: 0.30, cooldown: 120, voices: 2, duck: 0 },
-  place:    { gainDb: 10, window: 0.95, cooldown: 90,  voices: 3, duck: 0 },
+  draw:     { gainDb: 13, window: 0.30, cooldown: 120, voices: 2, duck: 0 },
+  place:    { gainDb: 7, window: 0.95, cooldown: 90,  voices: 3, duck: 0 },
   shuffle:  { gainDb: -7, window: 2.0,  cooldown: 1000, voices: 1, duck: 0.5 },
   wild:     { gainDb: 9,  window: 0.60, cooldown: 300, voices: 1, duck: 0 },
   complete: { gainDb: -1, window: 0.90, cooldown: 800, voices: 1, duck: 0.35 },
@@ -5344,7 +5481,7 @@ function ensureSfxBus(){
     sfxBus = audioCtx.createGain();
     sfxBus.connect(comp);
   }
-  sfxBus.gain.value = sfxVol;
+  sfxBus.gain.value = soundOn ? sfxVol : 0;
   return sfxBus;
 }
 function preloadSfx(){
@@ -5461,7 +5598,13 @@ var synthCooldowns = { tap:45, button:45, select:55, deal:70, flip:90,
   tourneyOut:1200, checkin:600, stock:120, complete:500, wild:250 };
 var synthLastAt = {};
 var lastUiSoundAt = 0;
+var hapticOn = storeGet("crownpile-haptic") === "1";
+var lastHapticAt = 0;
 function playSound(kind, scale){
+  var pattern = {select:8,place:15,wild:[12,25,12],complete:[18,35,24],win:[25,45,35]}[kind];
+  if(hapticOn && audioUnlocked && !document.hidden && navigator.vibrate && pattern && Date.now()-lastHapticAt>100){
+    lastHapticAt=Date.now(); try{navigator.vibrate(pattern);}catch(e){}
+  }
   if (!soundOn || sfxVol <= 0 || !audioUnlocked) return; /* never before a user gesture */
   var nowMs = Date.now();
   if (kind === "tap" || kind === "button" || kind === "select"){
@@ -5612,10 +5755,10 @@ function cardEl(v, opts){
     return '<button type="button" class="' + cls + '" data-act="' + opts.act +
       '" data-index="' + (opts.index || 0) + '"' +
       (opts.seat === undefined || opts.seat === null ? "" : ' data-seat="' + opts.seat + '"') +
-      ' aria-label="' + esc(opts.label || "") + '"' +
+      ' aria-label="' + esc(opts.label || (v === WILD ? "Wild card" : "Card " + v)) + '"' +
       (opts.disabled ? " disabled" : "") + '>' + cardInner(v, opts.asNumber) + '</button>';
   }
-  return '<div class="' + cls + '" aria-label="' + esc(opts.label || "") + '">' + cardInner(v, opts.asNumber) + '</div>';
+  return '<div class="' + cls + '" aria-label="' + esc(opts.label || (v === WILD ? "Wild card" : "Card " + v)) + '">' + cardInner(v, opts.asNumber) + '</div>';
 }
 function backEl(size, label, showWord){
   var cls = "card back" + (cardBack !== "classic" ? " back-" + cardBack : "") +
@@ -5714,6 +5857,22 @@ function render(){
       (isCpuSeat(state.turn) && mode === "online" ? cpuDisplayName(playerName(state.turn)) : playerName(state.turn)) + "…";
     banner.className = "turn-banner";
   }
+
+  var turnKey = gameToken + ":" + state.turn + ":" + !!state.over;
+  if (turnKey !== polish05TurnKey){
+    polish05TurnKey = turnKey;
+    banner.classList.remove("turn-arrival");
+    void banner.offsetWidth;
+    banner.classList.add("turn-arrival");
+  }
+  if (polish05StateToken !== gameToken){
+    polish05StateToken = gameToken;
+    polish05PreviousPiles = null;
+  }
+  var completedNow = state.building.map(function(pile, i){
+    return !state.over && !pile.length && ((lastPlayed && lastPlayed.pile === i && lastPlayed.id !== lastPlayedRenderedId && lastPlayed.completed) || (polish05PreviousPiles && polish05PreviousPiles[i] === 11));
+  });
+  polish05PreviousPiles = state.building.map(function(pile){ return pile.length; });
 
   /* opponents across the top, in turn order after me */
   var oppHtml = "";
@@ -5814,6 +5973,17 @@ function render(){
     '<span class="count-badge">' + state.draw.length + '</span></div>' +
     '<div class="pile-label">Draw pile</div></div>';
   setZoneHtml("center-row", html);
+  completedNow.forEach(function(done, i){
+    if (!done) return;
+    var wrap = document.querySelector('[data-build-pile="' + i + '"]');
+    if (!wrap) return;
+    var label = document.createElement("span");
+    label.className = "pile-completion-flash";
+    label.textContent = "1–12 COMPLETE";
+    label.setAttribute("aria-hidden", "true");
+    wrap.appendChild(label);
+    setTimeout(function(){ label.remove(); }, 1100);
+  });
 
   /* opponent draw / redraw: cards fly from the draw deck to their panel,
      delayed so the play or discard that caused it lands first */
@@ -6243,7 +6413,7 @@ function animateFlight(sourceEl, targetEl, opts){
 function animateFlightFrom(from, className, innerHtml, targetEl, opts){
   opts = opts || {};
   if (!from || !targetEl || reducedMotion()) return;
-  if (activeFlights > 18) return;      /* rapid input: never pile up clones */
+  if (activeFlights >= 18) return;      /* rapid input: never pile up clones */
   try{
     var to = targetEl.getBoundingClientRect();
     if (!from.width || !to.width) return;
@@ -6251,6 +6421,8 @@ function animateFlightFrom(from, className, innerHtml, targetEl, opts){
     clone.className = String(className || "card").replace("selected", "")
       .replace("playable", "").replace("target", "") + " flight-clone";
     clone.innerHTML = innerHtml || "";
+    clone.setAttribute("aria-hidden", "true");
+    clone.style.pointerEvents = "none";
     clone.style.left = from.left + "px";
     clone.style.top = from.top + "px";
     clone.style.width = from.width + "px";
@@ -6274,7 +6446,7 @@ function animateFlightFrom(from, className, innerHtml, targetEl, opts){
     };
     clone._finishFlight = done;
     if (clone.animate){
-      var flightMs = opts.duration || 240;
+      var flightMs = opts.duration || 280;
       if (activeFlights > 8) flightMs = Math.min(flightMs, 140); /* chain fast-forward */
       var anim = clone.animate([
         { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 },
@@ -6561,8 +6733,11 @@ var lastConnect = null;       /* {room: codeOrNull, reconnect: bool} */
 var hostGone = false;
 var myName = "Player";
 
-function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-function storeSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+var progressBackupKeys = ["crownpile-campaign", "crownpile-stats", "crownpile-history", "crownpile-daily"];
+function isProgressKey(k){ return !!progressBackupKeys && progressBackupKeys.indexOf(k) !== -1; }
+function validProgressJSON(v,k){ try{ var x=JSON.parse(v); return k === "crownpile-history" ? Array.isArray(x) : x !== null && typeof x === "object" && !Array.isArray(x); }catch(e){ return false; } }
+function storeGet(k){ try{ var v=localStorage.getItem(k); if(isProgressKey(k) && !validProgressJSON(v,k)){ var backup=localStorage.getItem(k+"-backup"); return validProgressJSON(backup,k)?backup:null; } return v; }catch(e){ return null; } }
+function storeSet(k, v){ try{ if(isProgressKey(k)){ if(!validProgressJSON(v,k)) return false; var old=localStorage.getItem(k); if(validProgressJSON(old,k)){ try{ localStorage.setItem(k+"-backup",old); }catch(e){} } } localStorage.setItem(k,v); return true; }catch(e){ return false; } }
 function cleanName(s){
   s = Array.from(String(s || "").trim()).slice(0, 16).join("");
   return s || "Player";
@@ -6604,6 +6779,11 @@ function hideConn(){ $("overlay-conn").hidden = true; }
 
 function connect(roomCode, isReconnect, opts){
   opts = opts || {};
+  clearTimeout(net.retryTimer);
+  if (!isReconnect) net.autoReconnects = 0;
+  var previousSocket = net.ws;
+  net.ws = null;
+  if (previousSocket) { try { previousSocket.close(); } catch(e){} }
   if (authProfile && authToken){
     myName = authProfile.username;
   } else {
@@ -6693,7 +6873,7 @@ function onNetClose(){
   net.connected = false; net.welcomed = false; net.ws = null;
   if (net.intentional) return;
   if (hostGone) return; /* host-left message already shown */
-  if (!wasWelcomed){
+  if (!wasWelcomed && !(lastConnect && lastConnect.reconnect && !net.isHost && net.room && mode === "online")){
     if ($("overlay-conn").hidden || $("conn-spinner").hidden === false)
       connFailed("Couldn't reach the game server. It may be waking up — try again in a moment.");
     return;
@@ -6706,9 +6886,11 @@ function onNetClose(){
       { spinner: true, cancel: "Leave to Menu" });
     lastConnect = { room: net.room, reconnect: true, origin: "code",
       pass: storeGet("crownpile-roompass-" + net.room) || "", attempts: 0 };
-    setTimeout(function(){
-      if (!net.connected && !net.intentional && !hostGone)
-        connect(net.room, true, { origin: "code",
+    var retryRoom = net.room;
+    clearTimeout(net.retryTimer);
+    net.retryTimer = setTimeout(function(){
+      if (!net.ws && !net.connected && !net.intentional && !hostGone && net.room === retryRoom && mode === "online")
+        connect(retryRoom, true, { origin: "code",
           pass: storeGet("crownpile-roompass-" + net.room) || "" });
     }, 1500 * net.autoReconnects);
     return;
@@ -6879,7 +7061,8 @@ function onWelcome(msg){
       username: (authProfile && authToken) ? authProfile.username : null,
       wins: (authProfile && authToken) ? (authProfile.wins | 0) : null, losses: (authProfile && authToken) ? (authProfile.losses | 0) : null,
       streak: localStats.onlineStreak | 0 });
-    if (seats.length && seats[0].isHost) net.hostPeerId = seats[0].peerId;
+    var hostSeat = seats.find(function(s){ return s.isHost && s.peerId !== net.id; });
+    net.hostPeerId = hostSeat ? hostSeat.peerId : null;
     if (lastConnect && lastConnect.pass)
       storeSet("crownpile-roompass-" + net.room, lastConnect.pass);
     if (msg.meta){
@@ -7077,8 +7260,10 @@ function onRelayData(from, data){
     }
     return;
   }
-  /* guest */
+  /* guest: authoritative messages must originate from the relay-identified host. */
+  if (!net.hostPeerId || from !== net.hostPeerId) return;
   if (data.kind === "lobby"){
+    if (data.hostId !== from) return;
     net.hostPeerId = data.hostId;
     onlineStock = data.stock || onlineStock;
     roomSettings = {
@@ -7123,20 +7308,20 @@ function onRelayData(from, data){
     appendChat({ system: true, text: String(data.text || "").slice(0, 300),
                  ts: data.ts || Date.now() });
   } else if (data.kind === "view"){
-    if (data.to !== net.id) return; /* addressed view: not for me */
+    if (data.to !== net.id || (data.hostId && data.hostId !== from)) return; /* addressed host view */
     guestOnView(data);
   } else if (data.kind === "seat-token"){
     if (data.to !== net.id) return;
     if (data.token) storeSet("crownpile-token-" + net.room, data.token);
   } else if (data.kind === "ack"){
     if (data.to !== net.id) return;
-    if (pendingSeq !== null && data.seq >= pendingSeq){
+    if (pendingSeq !== null && data.seq === pendingSeq){
       pendingIntent = false; pendingSeq = null; pendingPayload = null;
       clearTimeout(pendingTimer);
       render();
     }
   } else if (data.kind === "reject"){
-    if (data.to !== net.id) return;
+    if (data.to !== net.id || pendingSeq === null || data.seq !== pendingSeq) return;
     pendingIntent = false; pendingSeq = null; pendingPayload = null;
     clearTimeout(pendingTimer);
     toast(data.reason || "That move isn't allowed.", true);
@@ -7271,9 +7456,15 @@ function hostOnIntent(from, intent, seq){
     sendRelay({ kind: "reject", to: from, seq: seq, reason: "You're not seated in this game." });
     return;
   }
-  if (Number.isInteger(seq)){
+  if (!Number.isSafeInteger(seq) || seq <= 0){
+    sendRelay({ kind: "reject", to: from, seq: seq, reason: "Invalid move sequence." });
+    return;
+  }
+  {
     if (seq <= (seats[idx].lastIntentSeq || 0)){
-      sendRelay({ kind: "ack", to: from, seq: seq }); /* duplicate — already applied */
+      if (seq === seats[idx].lastIntentSeq && seats[idx].lastIntentError)
+        sendRelay({ kind: "reject", to: from, seq: seq, reason: seats[idx].lastIntentError });
+      else sendRelay({ kind: "ack", to: from, seq: seq }); /* duplicate */
       return;
     }
     seats[idx].lastIntentSeq = seq;
@@ -7281,6 +7472,7 @@ function hostOnIntent(from, intent, seq){
   var err;
   try{ err = doIntent(idx, intent); }
   catch(e){ err = "That move couldn't be applied."; }
+  seats[idx].lastIntentError = err || null;
   if (err) sendRelay({ kind: "reject", to: from, seq: seq, reason: err });
 }
 
@@ -7402,6 +7594,7 @@ function guestOnView(data){
   }
   if (Array.isArray(data.timeoutCounts))
     timeoutCounts = data.timeoutCounts.slice();
+  if (Number.isSafeInteger(data.ackSeq) && data.ackSeq > intentSeq) intentSeq = data.ackSeq;
   if (pendingSeq !== null && typeof data.ackSeq === "number" && data.ackSeq >= pendingSeq){
     pendingIntent = false; pendingSeq = null; pendingPayload = null;
     clearTimeout(pendingTimer);
@@ -7540,6 +7733,9 @@ function renderLobby(){
   var cpuFill = roomSettings.fillCpu
     ? Math.max(0, roomSettings.maxPlayers - humans.length) : 0;
   var recorded = isRecordedSetup();
+  var readyCount = humans.filter(function(x){ return x.connected && (x.isHost || x.ready); }).length;
+  var summary = humans.length + " / " + roomSettings.maxPlayers + " players · " + readyCount + " ready · " + onlineStock + " stock cards" + (cpuFill ? " · " + cpuFill + " CPU fill" : "");
+  if ($("room-summary").textContent !== summary) $("room-summary").textContent = summary;
   $("lobby-badges").innerHTML =
     '<span class="lobby-badge">' + (roomSettings.isPublic
       ? "🌐 Listed in server browser" : "🔒 Private — code only") + "</span>" +
@@ -7652,6 +7848,7 @@ function renderLobby(){
     startBtn.hidden = true;
     readyBtn.hidden = false;
     var amReady = !!(mySeatObj && mySeatObj.ready);
+    readyBtn.setAttribute("aria-pressed", String(amReady));
     readyBtn.textContent = amReady ? "✓ Ready — tap to unready" : "I'm Ready ✓";
     readyBtn.className = "btn " + (amReady ? "" : "primary");
     readyBtn.style.width = "100%";
@@ -7684,6 +7881,7 @@ function startOnlineMatch(){
   seats.forEach(function(seat){
     if (!seat.isHost && !seat.cpu && !seat.token) seat.token = makeToken();
     seat.lastIntentSeq = 0;
+    seat.lastIntentError = null;
   });
   seats.forEach(function(seat){
     if (!seat.isHost && !seat.cpu && seat.peerId && seat.token)
@@ -9912,7 +10110,11 @@ function tourneyScreenStatus(which, text, isError){
 }
 function tourneyConnect(code, createOpts, isReconnect, opts){
   opts = opts || {};
-  if (!isReconnect) tNet.spectate = !!opts.spectate;
+  clearTimeout(tNet.retryTimer);
+  var oldSocket = tNet.ws;
+  tNet.ws = null;
+  if (oldSocket) { try { oldSocket.close(); } catch(e){} }
+  if (!isReconnect) { tNet.spectate = !!opts.spectate; tNet.reconnects = 0; }
   myTourneyName = tourneyDisplayName();
   if (tNet.spectate && !signedIn() && myTourneyName === "Player")
     myTourneyName = "Guest " + Math.floor(1000 + Math.random() * 9000);
@@ -9981,11 +10183,12 @@ function tourneyConnect(code, createOpts, isReconnect, opts){
   };
   ws.onclose = function(){
     if (tNet.ws !== ws) return;
+    clearTimeout(wakeTimer);
     clearInterval(tNet.keepalive);
     tNet.connected = false;
     tNet.ws = null;
     if (tNet.intentional) return;
-    if (!welcomed){
+    if (!welcomed && !isReconnect){
       if (!isReconnect)
         tourneyScreenStatus(statusWhich,
           "Couldn't reach the game server. It may be waking up — try again in a moment.", true);
@@ -9995,9 +10198,11 @@ function tourneyConnect(code, createOpts, isReconnect, opts){
     if (tourney && tourney.active && tNet.code && tNet.reconnects < 5){
       tNet.reconnects++;
       toast("Tournament connection dropped — reconnecting…");
-      setTimeout(function(){
-        if (!tNet.connected && !tNet.intentional && tourney && tourney.active)
-          tourneyConnect(tNet.code, null, true);
+      var retryCode = tNet.code;
+      clearTimeout(tNet.retryTimer);
+      tNet.retryTimer = setTimeout(function(){
+        if (!tNet.ws && !tNet.connected && !tNet.intentional && tourney && tourney.active && tNet.code === retryCode)
+          tourneyConnect(retryCode, null, true);
       }, 1500 * tNet.reconnects);
     } else if (tourney && tourney.active){
       toast("Lost the tournament lobby connection.", true);
@@ -12169,13 +12374,25 @@ function stopAllSfx(){
 }
 function toggleSound(){
   soundOn = !soundOn;
-  if (!soundOn) stopAllSfx(); /* mute silences in-flight sounds too */
+  if (!soundOn) stopAllSfx();
+  if(sfxBus && audioCtx) sfxBus.gain.setTargetAtTime(soundOn ? sfxVol : 0,audioCtx.currentTime,0.015);
   storeSet("crownpile-sfx-on", soundOn ? "1" : "0");
   syncSoundUi();
   if (soundOn) playSound("tap");
 }
 $("btn-sound").addEventListener("click", toggleSound);
 $("btn-settings-sound").addEventListener("click", toggleSound);
+function syncHapticUi(){
+ var b=$("btn-settings-haptic"); b.disabled=typeof navigator.vibrate!=="function";
+ b.textContent=b.disabled?"Vibration: Unavailable":"Vibration: "+(hapticOn?"On":"Off");
+ b.setAttribute("aria-pressed",String(hapticOn&&!b.disabled));
+}
+$("btn-settings-haptic").addEventListener("click",function(){
+ hapticOn=!hapticOn; storeSet("crownpile-haptic",hapticOn?"1":"0"); syncHapticUi();
+ try{navigator.vibrate(hapticOn?15:0);}catch(e){}
+});
+syncHapticUi();
+
 $("btn-settings-motion").addEventListener("click", function(){
   reduceMotionPref = !reduceMotionPref;
   storeSet("crownpile-reduced-motion", reduceMotionPref ? "1" : "0");
@@ -12560,9 +12777,13 @@ function loadCampaign(){
   try{
     var saved = JSON.parse(storeGet("crownpile-campaign") || "null");
     if (saved){
-      if (typeof saved.unlocked === "number")
-        campaignProgress.unlocked = Math.max(1, Math.min(20, saved.unlocked));
-      if (saved.stars && typeof saved.stars === "object") campaignProgress.stars = saved.stars;
+      if (typeof saved.unlocked === "number" && Number.isFinite(saved.unlocked))
+        campaignProgress.unlocked = Math.max(1, Math.min(20, Math.floor(saved.unlocked)));
+      if (saved.stars && typeof saved.stars === "object"){
+        var cleanStars = {};
+        for(var i=0;i<20;i++){ var n=saved.stars[i]; if(typeof n === "number" && Number.isFinite(n) && n>0) cleanStars[i]=Math.min(3,Math.floor(n)); }
+        campaignProgress.stars=cleanStars;
+      }
     }
   }catch(e){}
   campaignSelected = Math.min(campaignProgress.unlocked - 1, 19);
@@ -12604,9 +12825,10 @@ function matchModifiers(m){
 function renderCampaign(){
   $("campaign-total").textContent = "★ " + campaignTotalStars() + " / 60 stars" +
     (campaignComplete() ? " · Campaign complete 👑" : "");
-  var html = "";
+  var cleared = CAMPAIGN_MATCHES.filter(function(m,i){ return (campaignProgress.stars[i] || 0) > 0; }).length;
+  var html = '<div class="p12-progress"><strong>' + cleared + ' / 20 matches cleared</strong><progress max="60" value="' + campaignTotalStars() + '" aria-label="Campaign stars"></progress><span>' + (60-campaignTotalStars()) + ' stars remaining</span></div>';
   CAMPAIGN.forEach(function(ch, ci){
-    html += '<div class="chapter-title">' + esc(ch.name) +
+    html += '<div class="chapter-title">' + esc(ch.name) + " · " + ch.matches.reduce(function(n,m,i){ return n + (campaignProgress.stars[ci*5+i] || 0); },0) + "/15 ★" +
       (chapterCleared(ci) ? " ✓ · " + ch.backName + " card back unlocked" : "") + "</div>";
     html += '<div class="chapter-path">';
     ch.matches.forEach(function(m, mi){
@@ -12740,7 +12962,7 @@ function loadLocalStats(){
   try{
     var saved = JSON.parse(storeGet("crownpile-stats") || "null");
     if (saved) Object.keys(localStats).forEach(function(k){
-      if (typeof saved[k] === "number") localStats[k] = saved[k];
+      if (typeof saved[k] === "number" && Number.isFinite(saved[k]) && saved[k] >= 0) localStats[k] = Math.floor(saved[k]);
     });
   }catch(e){}
   cardBack = storeGet("crownpile-cardback") || "classic";
@@ -12806,6 +13028,9 @@ function achievements(){
     { icon: "💎", name: "Ten Crowns", desc: "Win 10 rounds", got: localStats.wins >= 10 },
     { icon: "🏰", name: "Court Climber", desc: "Clear a campaign chapter",
       got: chapterCleared(0) || chapterCleared(1) || chapterCleared(2) || chapterCleared(3) },
+    { icon: "★", name: "Star Collector", desc: "Earn 30 campaign stars (" + campaignTotalStars() + "/30)", got: campaignTotalStars() >= 30 },
+    { icon: "💎", name: "Perfect Court", desc: "Earn all 60 campaign stars", got: campaignTotalStars() >= 60 },
+    { icon: "🧱", name: "Master Builder", desc: "Complete 50 building piles (" + (localStats.pileCompletes || 0) + "/50)", got: localStats.pileCompletes >= 50 },
     { icon: "👑", name: "Crown Keeper", desc: "Complete the campaign", got: campaignComplete() },
     { icon: "🔥", name: "Three in a Row", desc: "Win 3 online games in a row",
       got: (localStats.onlineBestStreak | 0) >= 3 },
@@ -12827,7 +13052,8 @@ function renderLocalStats(){
   $("local-best").textContent = localStats.bestStreak;
   if ($("online-streak")) $("online-streak").textContent = localStats.onlineStreak | 0;
   if ($("online-best")) $("online-best").textContent = localStats.onlineBestStreak | 0;
-  $("ach-list").innerHTML = achievements().map(function(a){
+  var allAchievements = achievements();
+  $("ach-list").innerHTML = '<div class="p12-progress"><strong>' + allAchievements.filter(function(a){return a.got;}).length + ' / ' + allAchievements.length + ' achievements unlocked</strong><progress aria-label="Achievements unlocked" max="' + allAchievements.length + '" value="' + allAchievements.filter(function(a){return a.got;}).length + '"></progress></div>' + allAchievements.map(function(a){
     return '<div class="ach' + (a.got ? " got" : "") + '"><span class="ach-icon">' + a.icon +
       '</span><span><b>' + esc(a.name) + "</b> — " + esc(a.desc) +
       (a.got ? " ✓" : "") + "</span></div>";
@@ -13255,11 +13481,16 @@ function renderRematchUi(winner, inTourneyMatch){
   var firstName = seats[rematchState.firstSeat]
     ? seats[rematchState.firstSeat].name : playerName(rematchState.firstSeat);
   status.hidden = false;
-  status.innerHTML = "↻ <b>Rematch?</b> Same room, same settings. <b>" +
+  var humans = seats.filter(function(seat){ return !seat.cpu; }).length;
+  var readyCount = seats.filter(function(seat,i){ return !seat.cpu && seat.connected && ready[i]; }).length;
+  status.innerHTML = '<span class="rematch-progress">' + readyCount + ' / ' + humans + ' players ready</span>' +
+    '<div class="rematch-track" aria-hidden="true"><div class="rematch-fill" style="width:' + (humans ? Math.round(100*readyCount/humans) : 0) + '%"></div></div>' +
+    "↻ <b>Rematch?</b> Same room, same settings. <b>" +
     esc(firstName) + "</b> lost, so they deal and go first.<br>" + lines.join(" · ");
   var myReady = !!ready[mySeat];
   btn.hidden = false;
   btn.disabled = false;
+  btn.setAttribute("aria-pressed", String(myReady));
   btn.textContent = myReady ? "✓ Ready — tap to unready" :
     (winner === mySeat ? "↻ REMATCH — defend the crown" : "↻ REMATCH — revenge!");
   decline.hidden = false;
@@ -13455,9 +13686,10 @@ function tutCard(value, cls, glow, label){
 }
 function renderTutorial(){
   var progress = "";
-  for (var i = 0; i < 5; i++)
-    progress += '<i class="' + (i <= Math.min(tutStep, 4) ? "on" : "") + '"></i>';
+  for (var i = 0; i < 6; i++)
+    progress += '<i class="' + (i <= Math.min(tutStep, 5) ? "on" : "") + '"></i>';
   $("tut-progress").innerHTML = progress;
+  $("tut-step-label").textContent = "Step " + (tutStep + 1) + " of 6 · " + ["Goal", "Build", "Wild cards", "End your turn", "Stock pile", "Ready"][tutStep];
   var msg = $("tut-msg"), board = $("tut-board"), next = $("btn-tut-next"),
       skip = $("btn-tut-skip");
   next.hidden = true;
@@ -13502,7 +13734,7 @@ function renderTutorial(){
   } else if (tutStep === 4){
     msg.innerHTML = tutSelected
       ? "Tap the building pile to play your stock 3 — one card closer to the crown!"
-      : "Your <b>stock top</b> plays too. Tap the stock 3.";
+      : "On your next turn, your <b>stock top</b> can play too. Tap the stock 3.";
     board.innerHTML =
       '<div class="tut-zone">' + tutCard(3, "blue", !tutSelected, "stock card 3") +
         '<div class="tut-zone-label">Your stock · 20 left</div></div>' +
@@ -13510,7 +13742,7 @@ function renderTutorial(){
         '<div class="tut-zone-label">Building pile · needs a 3</div></div>';
   } else {
     msg.innerHTML = "👑 <b>That's the game!</b> Build 1–12, use wilds anywhere, " +
-      "discard to end your turn, and empty your stock first to take the crown.";
+      "discard to end your turn, and empty your stock first to take the crown. You can also play the top card of any of your four discard piles. A completed 12 clears its building pile.";
     board.innerHTML =
       '<div class="tut-zone">' + tutCard("✓", "slot", true, "stock empty") +
         '<div class="tut-zone-label">Stock empty = you win</div></div>';
@@ -13939,9 +14171,16 @@ window.addEventListener("online", function(){
     connect(net.room, true, { origin: "code",
       pass: storeGet("crownpile-roompass-" + net.room) || "" });
 });
+var lastViewportHeight = -1, viewportFrame = 0;
 function syncViewportVar(){
-  var h = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
-  document.documentElement.style.setProperty("--vvh", h + "px");
+  if (viewportFrame) return;
+  viewportFrame = requestAnimationFrame(function(){
+    viewportFrame = 0;
+    var h = Math.round((window.visualViewport && window.visualViewport.height) || window.innerHeight);
+    if (h === lastViewportHeight) return;
+    lastViewportHeight = h;
+    document.documentElement.style.setProperty("--vvh", h + "px");
+  });
 }
 if (window.visualViewport) window.visualViewport.addEventListener("resize", syncViewportVar);
 window.addEventListener("resize", syncViewportVar);
